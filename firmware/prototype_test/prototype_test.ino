@@ -1,5 +1,7 @@
 // =====================================================================
 //  RAI CAMP 2026 - Line-Maze Robot - PROTOTYPE TEST SKETCH
+//  STATUS: PROOF OF CONCEPT (2026-11-30). Tuned on ONE prototype only; the
+//  constants below still need tuning on more robots before the camp.
 // ---------------------------------------------------------------------
 //  Purpose: prove the robot design works BEFORE we buy parts for
 //  every team. Run the tests in order 1 -> 5 and write down PASS/FAIL.
