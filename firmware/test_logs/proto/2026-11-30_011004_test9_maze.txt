@@ -1,0 +1,5 @@
+MAZE LOG BEGIN used=8
+DRY RUN
+JUNCTION 1 type=DEAD_END black_ms=0 seen=00000 err=0 turn=B
+STOPPED: lost the line
+MAZE LOG END

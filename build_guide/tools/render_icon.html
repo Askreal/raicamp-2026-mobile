@@ -1,0 +1,120 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>html,body{margin:0;background:transparent;overflow:hidden}canvas{display:block}</style>
+<body>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+// One kit-card picture: CAD parts (exact name or prefix) or a hand-built part, framed from a 3/4 view.
+// Hash JSON: {parts:[...], custom:'battery'|'jumpers'|'bolt'|'nut', len:mm, size:px, dir:[x,y,z], fit:mm (fixed frame)}
+var P = JSON.parse(decodeURIComponent(location.hash.slice(1)));
+var T = THREE, SIZE = P.size || 320;
+var COLORS = [
+  ['Component8', '#4F9580'], ['Component11', '#4F9580'], ['Component9', '#4F9580'], ['Component14', '#3F8370'],
+  ['Component10', '#6C757B'], ['Component12', '#6C757B'], ['Component13', '#575E63'],
+  ['M3 Dome Nut', '#8E959C'], ['LEFT_MOTOR', '#C28A00'], ['RIGHT_MOTOR', '#C28A00'],
+  ['LEFT_WHEEL_HUB', '#B88200'], ['RIGHT_WHEEL_HUB', '#B88200']
+];
+function colorFor(n){for(var i=0;i<COLORS.length;i++) if(n.indexOf(COLORS[i][0])===0) return COLORS[i][1]; return null;}
+function lin(hex){return new T.Color(hex).convertSRGBToLinear();}
+function mat(hex, metal){return new T.MeshStandardMaterial({color: lin(hex), roughness: metal ? 0.35 : 0.55, metalness: metal ? 0.6 : 0.05});}
+function shieldColors(pos) {
+  var n = pos.length / 3, col = new Float32Array(pos.length);
+  var gold = lin('#D9B44A'), black = lin('#1E2124'), term = lin('#2F6BE0'), pcb = lin('#173A86'), silver = lin('#C8CDD2');
+  for (var i = 0; i < n; i++) {
+    var x = pos[i*3], y = pos[i*3+1], z = pos[i*3+2], c = pcb;
+    var inTerminal = x < -8 && x > -17.5 && z < -12.5 && z > -18.6;
+    if (inTerminal) c = y > 108.2 ? silver : (y > 102.6 ? term : pcb);
+    else if (y >= 109 && y <= 109.85) c = gold;
+    else if (y > 102.6) c = black;
+    col[i*3] = c.r; col[i*3+1] = c.g; col[i*3+2] = c.b;
+  }
+  return col;
+}
+var renderer = new T.WebGLRenderer({antialias:true, alpha:true, preserveDrawingBuffer:true});
+renderer.setPixelRatio(1); renderer.setSize(SIZE, SIZE); renderer.outputEncoding = T.sRGBEncoding; renderer.setClearColor(0, 0);
+document.body.appendChild(renderer.domElement);
+var scene = new T.Scene(), group = new T.Group(); scene.add(group);
+scene.add(new T.HemisphereLight(0xffffff, 0x8a8f9a, 0.75));
+var dir = new T.Vector3().fromArray(P.dir || [0.85, 0.95, 1.0]).normalize();
+
+function finish() {
+  var box = new T.Box3().setFromObject(group), c = box.getCenter(new T.Vector3());
+  var cam = new T.OrthographicCamera(-1, 1, 1, -1, -2000, 2000);
+  cam.position.copy(c).add(dir.clone().multiplyScalar(500)); cam.up.set(0, 1, 0); cam.lookAt(c); cam.updateMatrixWorld();
+  var half;
+  if (P.fit) half = P.fit / 2;
+  else {
+    var inv = cam.matrixWorldInverse, m = 0;
+    [box.min.x, box.max.x].forEach(function(x){[box.min.y, box.max.y].forEach(function(y){[box.min.z, box.max.z].forEach(function(z){
+      var p = new T.Vector3(x, y, z).applyMatrix4(inv); m = Math.max(m, Math.abs(p.x), Math.abs(p.y));
+    });});});
+    half = m * 1.08;
+  }
+  cam.left = -half; cam.right = half; cam.top = half; cam.bottom = -half; cam.updateProjectionMatrix();
+  var key = new T.DirectionalLight(0xffffff, 0.8); key.position.copy(c).add(new T.Vector3(dir.x - 0.6, dir.y + 1, dir.z + 0.3).multiplyScalar(300)); scene.add(key);
+  var fill = new T.DirectionalLight(0xffffff, 0.25); fill.position.copy(c).add(new T.Vector3(-dir.x, 0.3, dir.z).multiplyScalar(300)); scene.add(fill);
+  renderer.render(scene, cam);
+  document.title = 'done';
+}
+
+function tube(points, r, hex) {
+  var curve = new T.CatmullRomCurve3(points.map(function(p){return new T.Vector3(p[0], p[1], p[2]);}));
+  return new T.Mesh(new T.TubeGeometry(curve, 64, r, 10, false), mat(hex));
+}
+
+if (P.custom) {
+  if (P.custom === 'bolt') {          // pan-head M3 bolt lying along +x
+    var head = new T.Mesh(new T.CylinderGeometry(2.75, 2.75, 2, 24), mat('#9AA1A8', true)); head.rotation.z = Math.PI / 2; head.position.x = -1;
+    var shaft = new T.Mesh(new T.CylinderGeometry(1.45, 1.45, P.len, 16), mat('#B4BAC0', true)); shaft.rotation.z = Math.PI / 2; shaft.position.x = P.len / 2;
+    var slot = new T.Mesh(new T.BoxGeometry(0.6, 0.8, 4.2), mat('#5A6066')); slot.position.x = -2.05;
+    group.add(head, shaft, slot);
+    for (var t = 0.8; t < P.len - 0.3; t += 0.5) {      // thread rings so it reads as a screw
+      var ring = new T.Mesh(new T.TorusGeometry(1.45, 0.12, 6, 20), mat('#8C9399', true)); ring.rotation.y = Math.PI / 2; ring.position.x = t; group.add(ring);
+    }
+    group.position.x = -(P.len - 2) / 2;
+  } else if (P.custom === 'nut') {
+    var nut = new T.Mesh(new T.CylinderGeometry(3.2, 3.2, 2.4, 6), mat('#A6ADB3', true));
+    var hole = new T.Mesh(new T.CylinderGeometry(1.5, 1.5, 2.5, 20), mat('#2A2E33'));
+    group.add(nut, hole);
+  } else if (P.custom === 'battery') {
+    var pack = new T.Mesh(new T.BoxGeometry(48, 13, 23), mat('#2F383F')); group.add(pack);
+    var label = new T.Mesh(new T.BoxGeometry(30, 13.2, 23.2), mat('#C9A227')); group.add(label);
+    group.add(tube([[24, 3, 4], [34, 5, 6], [44, 2, 10], [52, 4, 4]], 0.9, '#D7263D'));
+    group.add(tube([[24, -3, 4], [34, -4, 8], [44, -6, 12], [56, -2, 8]], 0.9, '#222826'));
+    var sw = new T.Mesh(new T.BoxGeometry(7, 5, 10), mat('#8E1B1B')); sw.position.set(52, 4, 4); group.add(sw);
+    var plug = new T.Mesh(new T.BoxGeometry(5, 6, 8), mat('#E0C341')); plug.position.set(60, -1, 8); group.add(plug);
+  } else if (P.custom === 'jumpers') {
+    var cols = ['#D7263D', '#222826', '#1F6FEB', '#E26A00', '#2E9E4F'];
+    cols.forEach(function (c, i) {
+      var z = (i - 2) * 3.2;
+      group.add(tube([[-28, 0, z], [-12, 8 + i, z], [8, -6 + i, z], [28, 0, z]], 0.8, c));
+      [-28, 28].forEach(function (x) { var h = new T.Mesh(new T.BoxGeometry(7, 2.5, 2.5), mat('#1E2124')); h.position.set(x + (x < 0 ? -3 : 3), 0, z); group.add(h); });
+    });
+  }
+  finish();
+} else {
+  Promise.all([fetch('../robot.json').then(function(r){return r.json();}), fetch('../robot.b64.txt').then(function(r){return r.text();})]).then(function (res) {
+    var man = res[0], bin = atob(res[1].trim()), u8 = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+    var buf = u8.buffer;
+    man.parts.forEach(function (pd) {
+      if (!P.parts.some(function (k) { return pd.name === k || (k.slice(-1) !== '!' && pd.name.indexOf(k) === 0); })) return;
+      pd.prims.forEach(function (pr) {
+        var q = new Int16Array(buf, pr.vOff, pr.vCount * 3), pos = new Float32Array(q.length);
+        for (var i = 0; i < q.length; i++) pos[i] = q[i] * 0.01;
+        var idx = pr.i32 ? new Uint32Array(buf, pr.iOff, pr.iCount) : new Uint16Array(buf, pr.iOff, pr.iCount);
+        var g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(pos, 3)); g.setIndex(new T.BufferAttribute(idx.slice(), 1)); g.computeVertexNormals();
+        var isShield = pd.name.indexOf('Sensor Shield') === 0, m;
+        if (isShield) { g.setAttribute('color', new T.BufferAttribute(shieldColors(pos), 3)); m = new T.MeshStandardMaterial({vertexColors: true, roughness: 0.55}); }
+        else {
+          var c = colorFor(pd.name), col = new T.Color();
+          if (c) col.set(c).convertSRGBToLinear(); else if (pr.color) col.setRGB(pr.color[0], pr.color[1], pr.color[2]); else col.set('#8a8f94').convertSRGBToLinear();
+          m = new T.MeshStandardMaterial({color: col, roughness: 0.55, metalness: 0.05});
+        }
+        group.add(new T.Mesh(g, m));
+      });
+    });
+    finish();
+  });
+}
+</script>

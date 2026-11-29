@@ -1,0 +1,713 @@
+<title>Maze Familiar Spellbook</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout: one reading column like a lab worksheet; sticky section bar; steps = photo + instructions; wiring = diagram + connection table */
+:root {
+  --bg: #F5EFE0;          /* parchment */
+  --surface: #FFFBF1;
+  --ink: #241A3A;         /* deep violet ink */
+  --muted: #6A5E7E;
+  --line: #E0D3B8;
+  --accent: #5B2EA6;      /* arcane purple */
+  --accent-soft: #ECE3FA;
+  --gold: #A8740B;
+  --warn: #B3261E;
+  --warn-soft: #FBE7E5;
+  --ok: #2E7D5B;          /* emerald */
+  --mint: #D9CCEB;
+  --floor: #E8DFCB;
+  --hl: #7A3FE0;
+  --star: rgba(91, 46, 166, 0.10);
+  --w-gnd: #222826;
+  --w-vcc: #D7263D;
+  --w-sig: #C99700;
+  --w-ctl: #1F6FEB;
+  --w-mot: #E26A00;
+  --f-display: "Cinzel", Georgia, serif;
+  --f-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #110C21; --surface: #1B1531; --ink: #EEE8FF; --muted: #A99DC9; --line: #342A5C;
+    --accent: #C4A8FF; --accent-soft: #2B2152; --gold: #E9C25B; --warn: #FF8A80; --warn-soft: #3A1D27; --ok: #6FD3A2; --mint: #2E2550; --floor: #221A3D; --hl: #B48CFF;
+    --star: rgba(233, 194, 91, 0.55);
+    --w-gnd: #AEB7B4; --w-vcc: #FF6B7A; --w-sig: #F2C94C; --w-ctl: #6EA8FF; --w-mot: #FFA552;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #110C21; --surface: #1B1531; --ink: #EEE8FF; --muted: #A99DC9; --line: #342A5C;
+  --accent: #C4A8FF; --accent-soft: #2B2152; --gold: #E9C25B; --warn: #FF8A80; --warn-soft: #3A1D27; --ok: #6FD3A2; --mint: #2E2550; --floor: #221A3D; --hl: #B48CFF;
+  --star: rgba(233, 194, 91, 0.55);
+  --w-gnd: #AEB7B4; --w-vcc: #FF6B7A; --w-sig: #F2C94C; --w-ctl: #6EA8FF; --w-mot: #FFA552;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  background: var(--bg); color: var(--ink);
+  font: 16px/1.6 var(--f-body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+body {
+  background-image:
+    radial-gradient(1.2px 1.2px at 12% 18%, var(--star) 50%, transparent 51%),
+    radial-gradient(1px 1px at 68% 9%, var(--star) 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 85% 42%, var(--star) 50%, transparent 51%),
+    radial-gradient(1px 1px at 33% 61%, var(--star) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 52% 83%, var(--star) 50%, transparent 51%),
+    radial-gradient(1px 1px at 4% 92%, var(--star) 50%, transparent 51%);
+  background-size: 420px 420px;
+  background-attachment: fixed;
+}
+h1, h2 { letter-spacing: 0.02em; }
+h2::before { content: "\2726"; color: var(--gold); font-size: 0.7em; margin-right: 0.45em; vertical-align: 0.15em; }
+header { position: relative; border: 1px solid var(--line); border-radius: 14px; padding: 22px 22px 18px;
+  background: linear-gradient(160deg, var(--accent-soft), var(--surface) 60%); }
+header::after { content: "\2726  \2727  \2726"; position: absolute; top: 14px; right: 18px; color: var(--gold); letter-spacing: 0.3em; font-size: 0.9rem; }
+header .eyebrow { color: var(--gold); }
+.step-card, .rule, .kit div, ul.checklist li { box-shadow: inset 0 2px 0 0 color-mix(in srgb, var(--gold) 35%, transparent); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.wrap { max-width: 920px; margin: 0 auto; padding-block: 28px 64px; display: grid; gap: 44px; }
+h1, h2, h3 { font-family: var(--f-display); line-height: 1.15; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2rem, 6vw, 3rem); font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: 1.75rem; font-weight: 700; }
+h3 { font-size: 1.15rem; font-weight: 600; }
+p { margin: 0; }
+code, .mono { font-family: var(--f-mono); font-size: 0.92em; }
+.pin { font-family: var(--f-mono); font-weight: 600; background: var(--accent-soft); color: var(--accent); padding: 1px 6px; border-radius: 4px; white-space: nowrap; }
+.eyebrow { font-family: var(--f-mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.lede { color: var(--muted); max-width: 62ch; }
+
+/* header */
+header { display: grid; gap: 12px; }
+.draft { border: 1px dashed var(--warn); background: var(--warn-soft); border-radius: 8px; padding: 10px 14px; font-size: 0.9rem; }
+.draft b { color: var(--warn); }
+
+/* sticky nav */
+nav.bar {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+  background: var(--bg); border-bottom: 1px solid var(--line);
+  display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; padding-block: 10px;
+}
+nav.bar a { font-family: var(--f-display); font-weight: 600; color: var(--ink); text-decoration: none; }
+nav.bar a span { color: var(--muted); font-family: var(--f-mono); font-size: 0.8rem; margin-right: 4px; }
+nav.bar a:hover, nav.bar a:focus-visible { color: var(--accent); }
+.progress { margin-left: auto; font-family: var(--f-mono); font-size: 0.85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.progress b { color: var(--ok); }
+
+section { display: grid; gap: 20px; scroll-margin-top: 64px; }
+.sec-head { display: grid; gap: 6px; }
+
+/* kit */
+.kit { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.kit div { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px 12px; display: grid; grid-template-columns: auto 1fr; gap: 2px 8px; align-items: baseline; align-content: start; }
+.kit img { grid-column: 1 / -1; width: 100%; height: 96px; object-fit: contain; margin-bottom: 4px;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--accent-soft) 85%, transparent), transparent); }
+.kit .q { font-family: var(--f-mono); font-weight: 600; color: var(--accent); font-variant-numeric: tabular-nums; }
+.kit .q::after { content: "\00d7"; margin-left: 1px; opacity: .7; }
+.kit small { display: block; color: var(--muted); font-size: 0.8rem; }
+.note { border-left: 3px solid var(--accent); padding: 4px 0 4px 12px; color: var(--muted); }
+.note b { color: var(--ink); }
+
+/* build player: 3D viewer + step card */
+.player { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.viewer { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.v-canvas { width: 100%; aspect-ratio: 4 / 3.4; max-height: 70vh; touch-action: none; }
+.v-canvas canvas { display: block; width: 100% !important; height: 100% !important; cursor: grab; }
+.v-canvas canvas:active { cursor: grabbing; }
+.v-status { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 24px; color: var(--muted); font-family: var(--f-mono); font-size: 0.9rem; }
+.v-reset { position: absolute; right: 10px; bottom: 10px; font: 600 0.78rem var(--f-display); background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 5px 10px; cursor: pointer; }
+.v-reset:hover { border-color: var(--accent); color: var(--accent); }
+.step-panel { display: grid; gap: 14px; min-width: 0; }
+.step-nav { display: flex; flex-wrap: wrap; gap: 6px; }
+.step-nav button { font: 600 0.85rem var(--f-mono); min-width: 2.3em; height: 2.3em; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; font-variant-numeric: tabular-nums; }
+.step-nav button.done { border-color: var(--ok); color: var(--ok); }
+.step-nav button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+.step-card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: grid; gap: 10px; }
+.step-card.done { border-color: var(--ok); }
+.step-card ul { margin: 0; padding-left: 1.1em; display: grid; gap: 4px; }
+.parts { display: flex; flex-wrap: wrap; gap: 6px; }
+.parts span { font-family: var(--f-mono); font-size: 0.8rem; border: 1px solid var(--line); border-radius: 999px; padding: 1px 9px; color: var(--muted); }
+.tip { font-size: 0.92rem; color: var(--muted); }
+.tip b { color: var(--warn); }
+.check { display: inline-flex; gap: 8px; align-items: center; font-weight: 500; cursor: pointer; user-select: none; width: fit-content; }
+.check input { width: 20px; height: 20px; accent-color: var(--ok); }
+.step-buttons { display: flex; gap: 8px; }
+.btn { flex: 1; font: 600 0.95rem var(--f-display); padding: 10px 14px; border-radius: 8px; border: 1px solid var(--accent); background: var(--accent); color: var(--surface); cursor: pointer; }
+.btn.ghost { background: transparent; color: var(--accent); flex: 0 0 auto; }
+.btn:disabled { opacity: 0.4; cursor: default; }
+.btn:focus-visible, .step-nav button:focus-visible, .v-reset:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+/* wiring */
+.rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+.rule { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; display: grid; gap: 4px; }
+.rule.danger { border-color: var(--warn); background: var(--warn-soft); }
+.rule h3 { font-size: 1rem; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.88rem; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 22px; height: 4px; border-radius: 2px; display: inline-block; }
+.diagram-box { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px; overflow-x: auto; }
+.diagram-box svg { display: block; width: 100%; min-width: 640px; height: auto; }
+svg text { font-family: var(--f-mono); fill: var(--ink); }
+svg .t-title { font-family: var(--f-display); font-weight: 700; font-size: 17px; }
+svg .t-small { font-size: 11px; fill: var(--muted); }
+svg .t-pin { font-size: 12px; font-weight: 600; }
+svg .t-warn { font-size: 11.5px; fill: var(--warn); font-weight: 600; }
+svg .box { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; }
+svg .box-ard { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; }
+svg .box-drv { fill: var(--warn-soft); stroke: var(--warn); stroke-width: 2; }
+svg .box-bat { fill: var(--mint); stroke: var(--muted); stroke-width: 1.5; }
+svg .pinbox { fill: var(--surface); stroke: var(--ink); stroke-width: 1.2; }
+svg path, svg line { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.c-gnd { stroke: var(--w-gnd); } .c-vcc { stroke: var(--w-vcc); } .c-sig { stroke: var(--w-sig); }
+.c-ctl { stroke: var(--w-ctl); } .c-mot { stroke: var(--w-mot); }
+svg .wire { transition: opacity .15s; cursor: pointer; }
+svg .wire path { stroke-width: 3; }
+svg .wire .thick { stroke-width: 4.5; }
+svg .wire .hit { stroke: transparent; stroke-width: 14; }
+.diagram.real { min-width: 760px; }
+.diagram.real .wire path:not(.hit) { stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 1.2px var(--surface)) drop-shadow(0 0 1.2px var(--surface)); }
+.diagram.real .wire path { stroke-width: 2.4; }
+.diagram.real .wire .thick { stroke-width: 3.6; }
+.diagram.real image { filter: drop-shadow(0 1px 2px rgba(0,0,0,.45)); }
+svg .plug { fill: #1E2124; stroke: #000; stroke-width: .8; }
+svg .tag rect { fill: var(--surface); stroke: var(--ink); stroke-width: 1; opacity: .94; }
+svg .tag text { font-family: var(--f-mono); font-size: 11px; font-weight: 600; fill: var(--ink); }
+svg .tag.big text { font-size: 12.5px; }
+svg .tag.warn rect { fill: var(--warn-soft); stroke: var(--warn); }
+svg .tag.warn text { fill: var(--warn); }
+svg .compass path { stroke: var(--muted); stroke-width: 2; fill: none; }
+svg .arrowhead { fill: var(--muted); }
+.diagram.focus .tag { opacity: .35; }
+.diagram.focus .wire { opacity: 0.12; }
+.diagram.focus .wire.on { opacity: 1; }
+.diagram-hint { font-size: 0.85rem; color: var(--muted); }
+.wire-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.wire-viewer .v-canvas { aspect-ratio: 16 / 10; max-height: 72vh; }
+@media (max-width: 640px) { .wire-viewer .v-canvas { aspect-ratio: 1 / 1; max-height: 60vh; } }
+
+.table-box { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 0.93rem; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+thead th { font-family: var(--f-mono); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+tr.group th { font-family: var(--f-display); font-size: 1rem; background: var(--bg); color: var(--ink); }
+tr.group th small { font-family: var(--f-body); font-weight: 400; color: var(--muted); margin-left: 6px; }
+tbody tr[data-w] { cursor: pointer; }
+tbody tr[data-w]:hover td, tbody tr[data-w].on td { background: var(--accent-soft); }
+tbody tr[data-w]:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.sw { display: inline-block; width: 14px; height: 4px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
+.bg-gnd { background: var(--w-gnd); } .bg-vcc { background: var(--w-vcc); } .bg-sig { background: var(--w-sig); }
+.bg-ctl { background: var(--w-ctl); } .bg-mot { background: var(--w-mot); }
+
+/* test */
+ul.checklist { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+ul.checklist li { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; }
+ul.checklist li.done { border-color: var(--ok); }
+.code { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.code pre { margin: 0; padding: 16px; overflow-x: auto; font-family: var(--f-mono); font-size: 0.84rem; line-height: 1.55; }
+.code .cm { color: var(--muted); }
+.code button {
+  position: absolute; top: 10px; right: 10px; font: 600 0.8rem var(--f-display);
+  background: var(--accent); color: var(--surface); border: 0; border-radius: 6px; padding: 6px 12px; cursor: pointer;
+}
+.code button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+ol.expect { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; }
+footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--line); padding-top: 14px; }
+
+@media (max-width: 820px) { .player { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) {
+  .player { grid-template-columns: minmax(0, 1fr); }
+  .v-canvas { aspect-ratio: 1 / 1; max-height: 55vh; }
+  .progress { margin-left: 0; width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+html { scroll-behavior: smooth; }
+</style>
+
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">RAI CAMP 2026 · Mobile workshop · Day 1</p>
+  <h1>Summon Your Maze Familiar</h1>
+  <p class="lede">Every wizard needs a familiar. Today your team builds one: a small robot that follows a black line. Keep it safe, because tomorrow it races through the enchanted maze. Work through the four chapters in order: gather the parts, assemble the body, weave the wires, then check it. Tick each step when it's done.</p>
+  <p class="draft"><b>Staff draft.</b> The 3D steps come from the CAD file, but the CAD has no screws, so the screw counts are guesses. Check them against one test build before campers use this page.</p>
+</header>
+
+<nav class="bar" aria-label="Sections">
+  <a href="#kit"><span>1</span>Ingredients</a>
+  <a href="#build"><span>2</span>Assemble</a>
+  <a href="#wire"><span>3</span>Weave</a>
+  <a href="#test"><span>4</span>Check</a>
+  <p class="progress" id="progress"><b>0</b> / 0 done</p>
+</nav>
+
+<!-- ============ KIT ============ -->
+<section id="kit">
+  <div class="sec-head">
+    <p class="eyebrow">Chapter 1 · 3 minutes</p>
+    <h2>Gather your ingredients</h2>
+    <p class="lede">Lay everything out on the table and count it. If something is missing, raise your hand now, not halfway through.</p>
+  </div>
+  <div class="kit">
+    <div><img src="kit/bottom-plate.png" alt="" loading="lazy"><span class="q">1</span><p>Bottom plate<small>mint, 3D printed</small></p></div>
+    <div><img src="kit/top-plate.png" alt="" loading="lazy"><span class="q">1</span><p>Top plate<small>grey, 3D printed</small></p></div>
+    <div><img src="kit/tower.png" alt="" loading="lazy"><span class="q">4</span><p>Towers<small>printed posts that hold the top plate</small></p></div>
+    <div><img src="kit/holders.png" alt="" loading="lazy"><span class="q">3</span><p>Printed holders<small>motor holder, driver holder, battery cradle</small></p></div>
+    <div><img src="kit/spacer.png" alt="" loading="lazy"><span class="q">4</span><p>Skid spacers<small>short grey printed tubes</small></p></div>
+    <div><img src="kit/motor.png" alt="" loading="lazy"><span class="q">2</span><p>TT gear motors<small>wires already soldered</small></p></div>
+    <div><img src="kit/wheel.png" alt="" loading="lazy"><span class="q">2</span><p>Wheels</p></div>
+    <div><img src="kit/sensor.png" alt="" loading="lazy"><span class="q">5</span><p>Line sensors<small>each with a 3-wire cable</small></p></div>
+    <div><img src="kit/l298n.png" alt="" loading="lazy"><span class="q">1</span><p>L298N motor driver<small>red board, black heatsink</small></p></div>
+    <div><img src="kit/uno.png" alt="" loading="lazy"><span class="q">1</span><p>Arduino Uno</p></div>
+    <div><img src="kit/shield.png" alt="" loading="lazy"><span class="q">1</span><p>Sensor Shield V5<small>blue board that sits on the Uno</small></p></div>
+    <div><img src="kit/battery.png" alt="" loading="lazy"><span class="q">1</span><p>LiPo battery 2S 550 mAh<small>switch already on the lead</small></p></div>
+    <div><img src="kit/jumpers.png" alt="" loading="lazy"><span class="q">8</span><p>Jumper wires<small>for the driver and power</small></p></div>
+    <div><img src="kit/dome-nut.png" alt="" loading="lazy"><span class="q">4</span><p>M3 dome nuts<small>round top, these are the skids</small></p></div>
+    <div><img src="kit/bolt30.png" alt="" loading="lazy"><span class="q">4</span><p>M3 × 30 mm screws</p></div>
+    <div><img src="kit/bolt15.png" alt="" loading="lazy"><span class="q">4</span><p>M3 × 15 mm screws</p></div>
+    <div><img src="kit/bolt12.png" alt="" loading="lazy"><span class="q">27</span><p>M3 × 12 mm screws</p></div>
+    <div><img src="kit/nut.png" alt="" loading="lazy"><span class="q">23</span><p>M3 nuts</p></div>
+  </div>
+  <p class="note"><b>Front</b> of the robot is the sensor end. <b>Left</b> and <b>right</b> on this page always mean looking from behind the robot, facing the way it drives.</p>
+</section>
+
+<!-- ============ BUILD ============ -->
+<section id="build">
+  <div class="sec-head">
+    <p class="eyebrow">Chapter 2 · about 20 minutes</p>
+    <h2>Assemble your familiar</h2>
+    <p class="lede">The 3D model shows each step. The new parts glow purple and float into place. Drag the model to turn it, and pinch or scroll to zoom.</p>
+  </div>
+
+  <div class="player">
+    <div class="viewer" id="viewer">
+      <div class="v-canvas" aria-label="3D model of the robot for the current step"></div>
+      <p class="v-status" hidden></p>
+      <button type="button" class="v-reset" id="v-reset">Reset view</button>
+    </div>
+
+    <div class="step-panel">
+      <div class="step-nav" role="tablist" aria-label="Build steps" id="step-tabs"></div>
+
+      <div id="step-cards">
+        <article class="step-card" data-step="b0">
+          <p class="eyebrow">Overview</p>
+          <h3>What you're building</h3>
+          <ul>
+            <li>Two plates stacked like a sandwich: mint at the bottom, grey on top.</li>
+            <li>Motors, driver board, sensors and battery live between and below the plates.</li>
+            <li>The Arduino sits on top, where you can reach the pins for wiring.</li>
+          </ul>
+          <p class="tip">The <b>FRONT</b> tag on the floor marks the sensor end. Left and right always mean looking from behind the robot.</p>
+        </article>
+
+        <article class="step-card" data-step="b1" hidden>
+          <p class="eyebrow">Step 1 of 10</p>
+          <h3>Mount the motors</h3>
+          <ul>
+            <li>Start with the mint bottom plate, the big flat one.</li>
+            <li>Fix the motor holder in the middle of the plate.</li>
+            <li>Fix both yellow motors to the holder. The shafts point outward, one left and one right.</li>
+          </ul>
+          <div class="parts"><span>holder: 4 × M3 12 mm + 4 nuts</span><span>motors: 4 × M3 30 mm + 4 nuts</span></div>
+          <p class="tip">Holder bolts go in from under the plate. Motor bolts go in from the outside of each motor, with the nut inside the holder. Turn the motor wires toward the middle so they can reach the driver later.</p>
+          <label class="check"><input type="checkbox" id="chk-b1"> Done</label>
+        </article>
+
+        <article class="step-card" data-step="b2" hidden>
+          <p class="eyebrow">Step 2 of 10</p>
+          <h3>Add the four skids</h3>
+          <ul>
+            <li>Turn the plate over. At each corner, push a screw down through the plate and a short grey spacer.</li>
+            <li>Screw a dome nut on the end, round side down.</li>
+          </ul>
+          <div class="parts"><span>4 × M3 15 mm</span><span>4 × spacer</span><span>4 × dome nut</span></div>
+          <p class="tip">The round tops slide on the maze floor. Tighten all four the same amount so the robot sits level.</p>
+          <label class="check"><input type="checkbox" id="chk-b2"> Done</label>
+        </article>
+
+        <article class="step-card" data-step="b3" hidden>
+          <p class="eyebrow">Step 3 of 10</p>
+          <h3>Hang the five line sensors</h3>
+          <ul>
+            <li>Hold each sensor under the front edge of the plate, <b>LEDs facing down</b>.</li>
+            <li>Push a bolt down from the top through the plate and the sensor, and add a nut underneath.</li>
+            <li>Label the cables <span class="pin">S1</span> to <span class="pin">S5</span>, matching the tags on the model.</li>
+          </ul>
+          <div class="parts"><span>5 × M3 12 mm</span><span>5 × nut</span></div>
+          <p class="tip">The orange dashed lines show where each bolt goes in. All five sensors must sit flat against the plate.</p>
+          <label class="check"><input type="checkbox" id="chk-b3"> Done</label>
+        </article>
+
+        <article class="step-card" data-step="b4" hidden>
+          <p class="eyebrow">Step 4 of 10</p>
+          <h3>Mount the L298N motor driver</h3>
+          <ul>
+            <li>Fix the grey driver holder just behind the sensors.</li>
+            <li>Screw the red L298N board to it, standing up, with the blue screw terminals at the top.</li>
+          </ul>
+          <div class="parts"><span>holder: 2 × M3 12 mm + 2 nuts</span><span>board: 2 × M3 12 mm + 2 nuts</span></div>
+          <p class="tip">The black heatsink gets warm when the motors run. Keep wires away from its fins.</p>
+          <label class="check"><input type="checkbox" id="chk-b4"> Done</label>
+        </article>
+
+        <article class="step-card" data-step="b5" hidden>
+          <p class="eyebrow">Step 5 of 10</p>
+          <h3>Stand up the four towers</h3>
+          <ul>
+            <li>Fix a tower in each of the four tower holes, two in front of the motors and two behind.</li>
+            <li>Screw them from underneath the plate. The bolt threads straight into the printed tower, so no nut is needed.</li>
+          </ul>
+          <div class="parts"><span>4 × tower</span><span>4 × M3 12 mm</span></div>
+          <label class="check"><input type="checkbox" id="chk-b5"> Done</label>
+        </article>
+
+        <article class="step-card" data-step="b6" hidden>
+          <p class="eyebrow">Step 6 of 10</p>
+          <h3>Place the battery</h3>
+          <ul>
+            <li>Fix the battery cradle at the back of the plate: bolts from underneath, nuts inside the cradle.</li>
+            <li>Stand the battery on its edge in the cradle, with the plug and switch hanging out the side.</li>
+          </ul>
+          <div class="parts"><span>2 × M3 12 mm</span><span>2 × nut</span></div>
+          <p class="tip">The battery isn't in the CAD file, so the model shows it as a plain dark box. <b>Leave it unplugged</b> with the switch OFF until Chapter 4.</p>
+          <label class="check"><input type="checkbox" id="chk-b6"> Done</label>
+        </article>
+
+        <article class="step-card" data-step="b7" hidden>
+          <p class="eyebrow">Step 7 of 10</p>
+          <h3>Mount the Arduino Uno on the top plate</h3>
+          <ul>
+            <li>Keep the grey top plate off the robot for now. The model shows it floating above.</li>
+            <li>Put the Uno on it with the <b>USB port pointing to the back</b>.</li>
+            <li>Bolt it down from the top through its four mounting holes, with a nut under the plate.</li>
+          </ul>
+          <div class="parts"><span>4 × M3 12 mm</span><span>4 × nut</span></div>
+          <label class="check"><input type="checkbox" id="chk-b7"> Done</label>
+        </article>
+
+        <article class="step-card" data-step="b8" hidden>
+          <p class="eyebrow">Step 8 of 10</p>
+          <h3>Stack the Sensor Shield on the Uno</h3>
+          <ul>
+            <li>Line up every pin under the blue shield with the black sockets on the Uno.</li>
+            <li>Press down evenly with both thumbs.</li>
+            <li>Look along both sides: every pin must be inside a socket.</li>
+          </ul>
+          <p class="tip"><b>Most common mistake:</b> the shield sits one socket to the side. Then every pin is wrong. Check before you go on.</p>
+          <label class="check"><input type="checkbox" id="chk-b8"> Done</label>
+        </article>
+
+        <article class="step-card" data-step="b9" hidden>
+          <p class="eyebrow">Step 9 of 10</p>
+          <h3>Close the robot</h3>
+          <ul>
+            <li>Pull the motor wires, sensor cables and battery lead out to the sides, so nothing gets trapped.</li>
+            <li>Lower the top plate onto the four towers and screw down into each tower from the top.</li>
+          </ul>
+          <div class="parts"><span>4 × M3 12 mm</span></div>
+          <label class="check"><input type="checkbox" id="chk-b9"> Done</label>
+        </article>
+
+        <article class="step-card" data-step="b10" hidden>
+          <p class="eyebrow">Step 10 of 10</p>
+          <h3>Push on the wheels</h3>
+          <ul>
+            <li>Line up the flat sides of the motor shaft with the hole in the wheel.</li>
+            <li>Push straight on while you hold the motor from the other side.</li>
+          </ul>
+          <p class="tip">Spin each wheel by hand. It should turn freely without rubbing on the plate.</p>
+          <label class="check"><input type="checkbox" id="chk-b10"> Done</label>
+        </article>
+      </div>
+
+      <div class="step-buttons">
+        <button type="button" class="btn ghost" id="step-prev">← Back</button>
+        <button type="button" class="btn" id="step-next">Next step →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WIRE ============ -->
+<section id="wire">
+  <div class="sec-head">
+    <p class="eyebrow">Chapter 3 · about 15 minutes</p>
+    <h2>Weave the wires</h2>
+    <p class="lede">There are 18 connections. Wire them in the order of the table, one group at a time. Click any row to see that wire on the real boards in 3D. The plates are see-through so you can see the pins.</p>
+  </div>
+
+  <div class="rules">
+    <div class="rule danger"><h3>Battery goes in last</h3><p>Keep the battery unplugged and the switch OFF while you wire. Plug it in only in Chapter 4.</p></div>
+    <div class="rule"><h3>Black always goes on G</h3><p>Every sensor cable: <b>black → G</b>, <b>red → V</b>, <b>yellow → S</b>. Black on the wrong pin can damage the sensor.</p></div>
+    <div class="rule"><h3>Keep the SEL cap on</h3><p>On the blue shield, the small black cap marked <span class="pin">SEL</span> next to the screw terminal must stay on. It passes the 5V from the terminal to the Arduino.</p></div>
+    <div class="rule"><h3>Pull off the two caps</h3><p>The L298N has black jumper caps on <span class="pin">ENA</span> and <span class="pin">ENB</span>. Remove both. Keep the cap next to the screw terminals (5V jumper) on.</p></div>
+  </div>
+
+  <div class="legend" aria-label="Wire colour key">
+    <span><i class="bg-gnd"></i>GND (ground)</span>
+    <span><i class="bg-vcc"></i>Power (+)</span>
+    <span><i class="bg-sig"></i>Sensor signal</span>
+    <span><i class="bg-ctl"></i>Motor control</span>
+    <span><i class="bg-mot"></i>Motor wires</span>
+  </div>
+
+  <h3>Simple map of all connections</h3>
+  <div class="diagram-box">
+    <svg class="diagram real" id="diagram" viewBox="0 0 1160 770" role="img" aria-labelledby="dg-title">
+      <title id="dg-title">Wiring map drawn on the real boards from the CAD model, seen from above with the robot front to the right: five sensors to A0-A4, D5-D10 to the L298N control pins, motors to OUT1-OUT4, battery through the switch to 12V and GND, and L298N 5V and GND to the shield VCC/GND screw terminal.</title>
+      <image href="schem/motorL.png" x="560" y="18" width="272" height="156"/>
+      <image href="schem/motorR.png" x="560" y="612" width="272" height="160"/>
+      <image href="schem/board.png" x="150" y="200" width="474" height="366"/>
+      <image href="schem/driver.png" x="690" y="205" width="276" height="288"/>
+      <image href="schem/sensors.png" x="985" y="205" width="162" height="282"/>
+      <text x="367" y="660" text-anchor="middle" class="t-title">Arduino Uno + Sensor Shield</text>
+      <text x="778" y="517" text-anchor="end" class="t-title">L298N</text>
+      <text x="778" y="533" text-anchor="end" class="t-small">seen from the front</text>
+      <text x="1066" y="183" text-anchor="middle" class="t-title">Line sensors</text>
+      <text x="1066" y="198" text-anchor="middle" class="t-small">LEDs face down</text>
+      <g class="tag big"><rect x="1116.8" y="447.6" width="24.4" height="17" rx="4"/><text x="1129" y="460.1" text-anchor="middle">S1</text></g>
+      <g class="tag big"><rect x="1116.8" y="393.6" width="24.4" height="17" rx="4"/><text x="1129" y="406.1" text-anchor="middle">S2</text></g>
+      <g class="tag big"><rect x="1116.8" y="339.6" width="24.4" height="17" rx="4"/><text x="1129" y="352.1" text-anchor="middle">S3</text></g>
+      <g class="tag big"><rect x="1116.8" y="285.6" width="24.4" height="17" rx="4"/><text x="1129" y="298.1" text-anchor="middle">S4</text></g>
+      <g class="tag big"><rect x="1116.8" y="231.6" width="24.4" height="17" rx="4"/><text x="1129" y="244.1" text-anchor="middle">S5</text></g>
+      <text x="858" y="78" class="t-title">LEFT motor</text>
+      <text x="858" y="687" class="t-title">RIGHT motor</text>
+      <g class="compass"><path d="M30 40 H112" marker-end="url(#arr)"/><text x="30" y="30" class="t-small">FRONT this way</text><text x="30" y="62" class="t-small">top of the map = robot LEFT</text></g>
+      <defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="arrowhead"/></marker></defs>
+      <g class="wire" data-w="s1"><title>Sensor S1 to A0 (G, V, S)</title><path class="hit" d="M1030.2 452.5 L1011.6 452.5 Q1004.6 452.5 1004.6 459.5 L1004.6 610.4 Q1004.6 617.4 997.6 617.4 L376.2 617.4 Q369.2 617.4 369.2 610.4 L369.2 440.7"/><path class="hit" d="M1030.2 455.1 L1014.2 455.1 Q1007.2 455.1 1007.2 462.1 L1007.2 613 Q1007.2 620 1000.2 620 L373.6 620 Q366.6 620 366.6 613 L366.6 440.7"/><path class="hit" d="M1030.2 457.7 L1016.8 457.7 Q1009.8 457.7 1009.8 464.7 L1009.8 615.6 Q1009.8 622.6 1002.8 622.6 L371 622.6 Q364 622.6 364 615.6 L364 440.7"/><path class="c-gnd" d="M1030.2 452.5 L1011.6 452.5 Q1004.6 452.5 1004.6 459.5 L1004.6 610.4 Q1004.6 617.4 997.6 617.4 L376.2 617.4 Q369.2 617.4 369.2 610.4 L369.2 440.7"/><path class="c-vcc" d="M1030.2 455.1 L1014.2 455.1 Q1007.2 455.1 1007.2 462.1 L1007.2 613 Q1007.2 620 1000.2 620 L373.6 620 Q366.6 620 366.6 613 L366.6 440.7"/><path class="c-sig" d="M1030.2 457.7 L1016.8 457.7 Q1009.8 457.7 1009.8 464.7 L1009.8 615.6 Q1009.8 622.6 1002.8 622.6 L371 622.6 Q364 622.6 364 615.6 L364 440.7"/><rect class="plug" x="1031.2" y="436.4" width="12" height="37.4" rx="2"/><rect class="plug" x="361.1" y="392.7" width="11" height="48" rx="2"/></g>
+      <g class="wire" data-w="s2"><title>Sensor S2 to A1 (G, V, S)</title><path class="hit" d="M1030.2 398.5 L1001.6 398.5 Q994.6 398.5 994.6 405.5 L994.6 600.4 Q994.6 607.4 987.6 607.4 L391.2 607.4 Q384.2 607.4 384.2 600.4 L384.2 440.7"/><path class="hit" d="M1030.2 401.1 L1004.2 401.1 Q997.2 401.1 997.2 408.1 L997.2 603 Q997.2 610 990.2 610 L388.6 610 Q381.6 610 381.6 603 L381.6 440.7"/><path class="hit" d="M1030.2 403.7 L1006.8 403.7 Q999.8 403.7 999.8 410.7 L999.8 605.6 Q999.8 612.6 992.8 612.6 L386 612.6 Q379 612.6 379 605.6 L379 440.7"/><path class="c-gnd" d="M1030.2 398.5 L1001.6 398.5 Q994.6 398.5 994.6 405.5 L994.6 600.4 Q994.6 607.4 987.6 607.4 L391.2 607.4 Q384.2 607.4 384.2 600.4 L384.2 440.7"/><path class="c-vcc" d="M1030.2 401.1 L1004.2 401.1 Q997.2 401.1 997.2 408.1 L997.2 603 Q997.2 610 990.2 610 L388.6 610 Q381.6 610 381.6 603 L381.6 440.7"/><path class="c-sig" d="M1030.2 403.7 L1006.8 403.7 Q999.8 403.7 999.8 410.7 L999.8 605.6 Q999.8 612.6 992.8 612.6 L386 612.6 Q379 612.6 379 605.6 L379 440.7"/><rect class="plug" x="1031.2" y="382.4" width="12" height="37.4" rx="2"/><rect class="plug" x="376.1" y="392.7" width="11" height="48" rx="2"/></g>
+      <g class="wire" data-w="s3"><title>Sensor S3 to A2 (G, V, S)</title><path class="hit" d="M1030.2 344.5 L991.6 344.5 Q984.6 344.5 984.6 351.5 L984.6 590.4 Q984.6 597.4 977.6 597.4 L405.6 597.4 Q398.6 597.4 398.6 590.4 L398.6 440.7"/><path class="hit" d="M1030.2 347.1 L994.2 347.1 Q987.2 347.1 987.2 354.1 L987.2 593 Q987.2 600 980.2 600 L403 600 Q396 600 396 593 L396 440.7"/><path class="hit" d="M1030.2 349.7 L996.8 349.7 Q989.8 349.7 989.8 356.7 L989.8 595.6 Q989.8 602.6 982.8 602.6 L400.4 602.6 Q393.4 602.6 393.4 595.6 L393.4 440.7"/><path class="c-gnd" d="M1030.2 344.5 L991.6 344.5 Q984.6 344.5 984.6 351.5 L984.6 590.4 Q984.6 597.4 977.6 597.4 L405.6 597.4 Q398.6 597.4 398.6 590.4 L398.6 440.7"/><path class="c-vcc" d="M1030.2 347.1 L994.2 347.1 Q987.2 347.1 987.2 354.1 L987.2 593 Q987.2 600 980.2 600 L403 600 Q396 600 396 593 L396 440.7"/><path class="c-sig" d="M1030.2 349.7 L996.8 349.7 Q989.8 349.7 989.8 356.7 L989.8 595.6 Q989.8 602.6 982.8 602.6 L400.4 602.6 Q393.4 602.6 393.4 595.6 L393.4 440.7"/><rect class="plug" x="1031.2" y="328.4" width="12" height="37.4" rx="2"/><rect class="plug" x="390.5" y="392.7" width="11" height="48" rx="2"/></g>
+      <g class="wire" data-w="s4"><title>Sensor S4 to A3 (G, V, S)</title><path class="hit" d="M1030.2 290.5 L981.6 290.5 Q974.6 290.5 974.6 297.5 L974.6 580.4 Q974.6 587.4 967.6 587.4 L420.6 587.4 Q413.6 587.4 413.6 580.4 L413.6 440.7"/><path class="hit" d="M1030.2 293.1 L984.2 293.1 Q977.2 293.1 977.2 300.1 L977.2 583 Q977.2 590 970.2 590 L418 590 Q411 590 411 583 L411 440.7"/><path class="hit" d="M1030.2 295.7 L986.8 295.7 Q979.8 295.7 979.8 302.7 L979.8 585.6 Q979.8 592.6 972.8 592.6 L415.4 592.6 Q408.4 592.6 408.4 585.6 L408.4 440.7"/><path class="c-gnd" d="M1030.2 290.5 L981.6 290.5 Q974.6 290.5 974.6 297.5 L974.6 580.4 Q974.6 587.4 967.6 587.4 L420.6 587.4 Q413.6 587.4 413.6 580.4 L413.6 440.7"/><path class="c-vcc" d="M1030.2 293.1 L984.2 293.1 Q977.2 293.1 977.2 300.1 L977.2 583 Q977.2 590 970.2 590 L418 590 Q411 590 411 583 L411 440.7"/><path class="c-sig" d="M1030.2 295.7 L986.8 295.7 Q979.8 295.7 979.8 302.7 L979.8 585.6 Q979.8 592.6 972.8 592.6 L415.4 592.6 Q408.4 592.6 408.4 585.6 L408.4 440.7"/><rect class="plug" x="1031.2" y="274.4" width="12" height="37.4" rx="2"/><rect class="plug" x="405.5" y="392.7" width="11" height="48" rx="2"/></g>
+      <g class="wire" data-w="s5"><title>Sensor S5 to A4 (G, V, S)</title><path class="hit" d="M1030.2 236.5 L971.6 236.5 Q964.6 236.5 964.6 243.5 L964.6 570.4 Q964.6 577.4 957.6 577.4 L435.6 577.4 Q428.6 577.4 428.6 570.4 L428.6 440.7"/><path class="hit" d="M1030.2 239.1 L974.2 239.1 Q967.2 239.1 967.2 246.1 L967.2 573 Q967.2 580 960.2 580 L433 580 Q426 580 426 573 L426 440.7"/><path class="hit" d="M1030.2 241.7 L976.8 241.7 Q969.8 241.7 969.8 248.7 L969.8 575.6 Q969.8 582.6 962.8 582.6 L430.4 582.6 Q423.4 582.6 423.4 575.6 L423.4 440.7"/><path class="c-gnd" d="M1030.2 236.5 L971.6 236.5 Q964.6 236.5 964.6 243.5 L964.6 570.4 Q964.6 577.4 957.6 577.4 L435.6 577.4 Q428.6 577.4 428.6 570.4 L428.6 440.7"/><path class="c-vcc" d="M1030.2 239.1 L974.2 239.1 Q967.2 239.1 967.2 246.1 L967.2 573 Q967.2 580 960.2 580 L433 580 Q426 580 426 573 L426 440.7"/><path class="c-sig" d="M1030.2 241.7 L976.8 241.7 Q969.8 241.7 969.8 248.7 L969.8 575.6 Q969.8 582.6 962.8 582.6 L430.4 582.6 Q423.4 582.6 423.4 575.6 L423.4 440.7"/><rect class="plug" x="1031.2" y="220.4" width="12" height="37.4" rx="2"/><rect class="plug" x="420.5" y="392.7" width="11" height="48" rx="2"/></g>
+      <g class="tag pin"><rect x="330.2" y="407.7" width="24.4" height="17" rx="4"/><text x="342.4" y="420.2" text-anchor="middle">A0</text></g>
+      <g class="tag pin"><rect x="438" y="407.7" width="24.4" height="17" rx="4"/><text x="450.2" y="420.2" text-anchor="middle">A4</text></g>
+      <g class="wire" data-w="ena"><title>D5 to ENA</title><path class="hit" d="M480.6 348.7 L480.6 353.2 Q480.6 357.7 487.6 357.7 L642 357.7 Q649 357.7 649 359 L649 359 Q649 360.4 656 360.4 L720 360.4"/><path class="c-ctl" d="M480.6 348.7 L480.6 353.2 Q480.6 357.7 487.6 357.7 L642 357.7 Q649 357.7 649 359 L649 359 Q649 360.4 656 360.4 L720 360.4"/></g>
+      <g class="tag pin side"><rect x="746" y="352.9" width="31.6" height="17" rx="4"/><text x="761.8" y="365.4" text-anchor="middle">ENA</text></g>
+      <g class="wire" data-w="in1"><title>D6 to IN1</title><path class="hit" d="M465.6 348.7 L465.6 356.7 Q465.6 363.7 472.6 363.7 L633 363.7 Q640 363.7 640 369.7 L640 369.7 Q640 375.7 647 375.7 L720 375.7"/><path class="c-ctl" d="M465.6 348.7 L465.6 356.7 Q465.6 363.7 472.6 363.7 L633 363.7 Q640 363.7 640 369.7 L640 369.7 Q640 375.7 647 375.7 L720 375.7"/></g>
+      <g class="tag pin side"><rect x="746" y="368.2" width="31.6" height="17" rx="4"/><text x="761.8" y="380.7" text-anchor="middle">IN1</text></g>
+      <g class="wire" data-w="in2"><title>D7 to IN2</title><path class="hit" d="M451.2 348.7 L451.2 362.7 Q451.2 369.7 458.2 369.7 L606 369.7 Q613 369.7 613 376.7 L613 383.7 Q613 390.7 620 390.7 L720 390.7"/><path class="c-ctl" d="M451.2 348.7 L451.2 362.7 Q451.2 369.7 458.2 369.7 L606 369.7 Q613 369.7 613 376.7 L613 383.7 Q613 390.7 620 390.7 L720 390.7"/></g>
+      <g class="tag pin side"><rect x="746" y="383.2" width="31.6" height="17" rx="4"/><text x="761.8" y="395.7" text-anchor="middle">IN2</text></g>
+      <g class="wire" data-w="in3"><title>D8 to IN3</title><path class="hit" d="M421.2 348.7 L421.2 368.7 Q421.2 375.7 428.2 375.7 L615 375.7 Q622 375.7 622 382.7 L622 399 Q622 406 629 406 L720 406"/><path class="c-ctl" d="M421.2 348.7 L421.2 368.7 Q421.2 375.7 428.2 375.7 L615 375.7 Q622 375.7 622 382.7 L622 399 Q622 406 629 406 L720 406"/></g>
+      <g class="tag pin side"><rect x="746" y="398.5" width="31.6" height="17" rx="4"/><text x="761.8" y="411" text-anchor="middle">IN3</text></g>
+      <g class="wire" data-w="in4"><title>D9 to IN4</title><path class="hit" d="M406.8 348.7 L406.8 374.7 Q406.8 381.7 413.8 381.7 L624 381.7 Q631 381.7 631 388.7 L631 414.3 Q631 421.3 638 421.3 L720 421.3"/><path class="c-ctl" d="M406.8 348.7 L406.8 374.7 Q406.8 381.7 413.8 381.7 L624 381.7 Q631 381.7 631 388.7 L631 414.3 Q631 421.3 638 421.3 L720 421.3"/></g>
+      <g class="tag pin side"><rect x="746" y="413.8" width="31.6" height="17" rx="4"/><text x="761.8" y="426.3" text-anchor="middle">IN4</text></g>
+      <g class="wire" data-w="enb"><title>D10 to ENB</title><path class="hit" d="M391.8 348.7 L391.8 380.7 Q391.8 387.7 398.8 387.7 L597 387.7 Q604 387.7 604 394.7 L604 429.3 Q604 436.3 611 436.3 L720 436.3"/><path class="c-ctl" d="M391.8 348.7 L391.8 380.7 Q391.8 387.7 398.8 387.7 L597 387.7 Q604 387.7 604 394.7 L604 429.3 Q604 436.3 611 436.3 L720 436.3"/></g>
+      <g class="tag pin side"><rect x="746" y="428.8" width="31.6" height="17" rx="4"/><text x="761.8" y="441.3" text-anchor="middle">ENB</text></g>
+      <g class="tag pin"><rect x="468.4" y="292.2" width="24.4" height="17" rx="4"/><text x="480.6" y="304.7" text-anchor="middle">D5</text></g>
+      <g class="tag pin"><rect x="376" y="292.2" width="31.6" height="17" rx="4"/><text x="391.8" y="304.7" text-anchor="middle">D10</text></g>
+      <g class="wire" data-w="motL"><title>Left motor to OUT1 and OUT2</title><path class="hit" d="M822 86.8 L791.8 86.8 Q784.8 86.8 784.8 93.8 L784.8 218.2"/><path class="hit" d="M822 104.4 L818.4 104.4 Q814.8 104.4 814.8 111.4 L814.8 218.2"/><path class="c-mot" d="M822 86.8 L791.8 86.8 Q784.8 86.8 784.8 93.8 L784.8 218.2"/><path class="c-mot" d="M822 104.4 L818.4 104.4 Q814.8 104.4 814.8 111.4 L814.8 218.2"/></g>
+      <g class="tag pin"><rect x="755.2" y="239.7" width="89.2" height="17" rx="4"/><text x="799.8" y="252.2" text-anchor="middle">OUT1 + OUT2</text></g>
+      <g class="wire" data-w="motR"><title>Right motor to OUT3 and OUT4</title><path class="hit" d="M822 683.2 L791.8 683.2 Q784.8 683.2 784.8 676.2 L784.8 484"/><path class="hit" d="M822 700.8 L818.4 700.8 Q814.8 700.8 814.8 693.8 L814.8 484"/><path class="c-mot" d="M822 683.2 L791.8 683.2 Q784.8 683.2 784.8 676.2 L784.8 484"/><path class="c-mot" d="M822 700.8 L818.4 700.8 Q814.8 700.8 814.8 693.8 L814.8 484"/></g>
+      <g class="tag pin"><rect x="755.2" y="449.5" width="89.2" height="17" rx="4"/><text x="799.8" y="462" text-anchor="middle">OUT3 + OUT4</text></g>
+      <g class="wire" data-w="v5"><title>L298N 5V to shield VCC screw terminal</title><path class="hit" d="M706.8 337 L686.8 337 Q679.8 337 679.8 330 L679.8 193 Q679.8 186 672.8 186 L125 186 Q118 186 118 193 L118 525.4 Q118 532.4 125 532.4 L290.4 532.4"/><path class="c-vcc" d="M706.8 337 L686.8 337 Q679.8 337 679.8 330 L679.8 193 Q679.8 186 672.8 186 L125 186 Q118 186 118 193 L118 525.4 Q118 532.4 125 532.4 L290.4 532.4"/></g>
+      <g class="wire" data-w="gnd"><title>L298N GND to shield GND screw terminal</title><path class="hit" d="M706.8 307 L694.8 307 Q687.8 307 687.8 300 L687.8 182 Q687.8 175 680.8 175 L113 175 Q106 175 106 182 L106 494.2 Q106 501.2 113 501.2 L290.4 501.2"/><path class="c-gnd" d="M706.8 307 L694.8 307 Q687.8 307 687.8 300 L687.8 182 Q687.8 175 680.8 175 L113 175 Q106 175 106 182 L106 494.2 Q106 501.2 113 501.2 L290.4 501.2"/></g>
+      <g class="tag pin side"><rect x="322.4" y="523.9" width="31.6" height="17" rx="4"/><text x="338.2" y="536.4" text-anchor="middle">VCC</text></g>
+      <g class="tag pin side"><rect x="322.4" y="492.7" width="31.6" height="17" rx="4"/><text x="338.2" y="505.2" text-anchor="middle">GND</text></g>
+      <g class="tag pin"><rect x="758.8" y="268.5" width="31.6" height="17" rx="4"/><text x="774.6" y="281" text-anchor="middle">12V</text></g>
+      <g class="tag pin"><rect x="758.8" y="298.5" width="31.6" height="17" rx="4"/><text x="774.6" y="311" text-anchor="middle">GND</text></g>
+      <g class="tag pin"><rect x="758.8" y="328.5" width="24.4" height="17" rx="4"/><text x="771" y="341" text-anchor="middle">5V</text></g>
+      <g class="tag warn"><rect x="874.6" y="245.5" width="74.8" height="17" rx="4"/><text x="912" y="258" text-anchor="middle">5V cap ON</text></g>
+      <g class="tag warn"><rect x="314" y="450.3" width="82" height="17" rx="4"/><text x="355" y="462.8" text-anchor="middle">SEL cap ON</text></g>
+      <rect class="box-bat" x="14" y="300" width="84" height="150" rx="8"/>
+      <text x="56" y="375" text-anchor="middle" class="t-title">LiPo</text>
+      <text x="56" y="393" text-anchor="middle" class="t-small">2S 7.4 V</text>
+      <text x="36" y="320" text-anchor="middle" class="t-pin">+</text>
+      <text x="76" y="320" text-anchor="middle" class="t-pin">&#8722;</text>
+      <rect class="box" x="14" y="226" width="44" height="26" rx="5"/>
+      <text x="36" y="243" text-anchor="middle" class="t-small">switch</text>
+      <g class="wire" data-w="bat"><title>Battery + through the switch to L298N 12V</title><path class="hit" d="M36 300 L36 252"/><path class="hit" d="M36 226 L36 165 Q36 158 43 158 L692.8 158 Q699.8 158 699.8 165 L699.8 270 Q699.8 277 703.3 277 L706.8 277"/><path class="c-vcc thick" d="M36 300 L36 252"/><path class="c-vcc thick" d="M36 226 L36 165 Q36 158 43 158 L692.8 158 Q699.8 158 699.8 165 L699.8 270 Q699.8 277 703.3 277 L706.8 277"/></g>
+      <g class="wire" data-w="batg"><title>Battery - to L298N GND</title><path class="hit" d="M76 300 L76 173 Q76 166 83 166 L687.8 166 Q694.8 166 694.8 173 L694.8 304 Q694.8 311 700.8 311 L706.8 311"/><path class="c-gnd thick" d="M76 300 L76 173 Q76 166 83 166 L687.8 166 Q694.8 166 694.8 173 L694.8 304 Q694.8 311 700.8 311 L706.8 311"/></g>
+    </svg>
+  </div>
+  <p class="diagram-hint">The boards are pictures of the real parts from the CAD model, seen from above with the robot's front to the right. Each wire ends on its real pin. Click a wire or a table row to highlight it. The colours show what each wire does; your jumper wires may be a different colour.</p>
+
+  <h3>See each wire in 3D</h3>
+  <div class="wire-grid">
+  <div class="viewer wire-viewer" id="wiring-viewer">
+    <div class="v-canvas" aria-label="3D model of the real boards with every wire drawn between its pins"></div>
+    <p class="v-status" hidden></p>
+    <button type="button" class="v-reset" id="w-reset">Reset view</button>
+  </div>
+  <div class="table-box">
+    <table>
+      <thead><tr><th>From</th><th>To</th><th>How</th></tr></thead>
+      <tbody>
+        <tr class="group"><th colspan="3">A · Sensors<small>5 cables</small></th></tr>
+        <tr data-w="s1" tabindex="0"><td><span class="sw bg-sig"></span>S1 (right)</td><td>Shield <span class="pin">A0</span></td><td>black → G, red → V, yellow → S</td></tr>
+        <tr data-w="s2" tabindex="0"><td><span class="sw bg-sig"></span>S2</td><td>Shield <span class="pin">A1</span></td><td>same colour order</td></tr>
+        <tr data-w="s3" tabindex="0"><td><span class="sw bg-sig"></span>S3 (centre)</td><td>Shield <span class="pin">A2</span></td><td>same colour order</td></tr>
+        <tr data-w="s4" tabindex="0"><td><span class="sw bg-sig"></span>S4</td><td>Shield <span class="pin">A3</span></td><td>same colour order</td></tr>
+        <tr data-w="s5" tabindex="0"><td><span class="sw bg-sig"></span>S5 (left)</td><td>Shield <span class="pin">A4</span></td><td>same colour order</td></tr>
+
+        <tr class="group"><th colspan="3">B · Motors<small>screw terminals</small></th></tr>
+        <tr data-w="motL" tabindex="0"><td><span class="sw bg-mot"></span>Left motor, 2 wires</td><td>L298N <span class="pin">OUT1</span> <span class="pin">OUT2</span></td><td>loosen screw, insert wire, tighten, tug to check</td></tr>
+        <tr data-w="motR" tabindex="0"><td><span class="sw bg-mot"></span>Right motor, 2 wires</td><td>L298N <span class="pin">OUT3</span> <span class="pin">OUT4</span></td><td>if this wheel later spins backward, staff swap these two wires</td></tr>
+
+        <tr class="group"><th colspan="3">C · Motor control<small>6 jumpers, in order, no crossing</small></th></tr>
+        <tr data-w="ena" tabindex="0"><td><span class="sw bg-ctl"></span>Shield <span class="pin">D5</span> S pin</td><td>L298N <span class="pin">ENA</span></td><td>left motor speed · cap removed</td></tr>
+        <tr data-w="in1" tabindex="0"><td><span class="sw bg-ctl"></span>Shield <span class="pin">D6</span> S pin</td><td>L298N <span class="pin">IN1</span></td><td>left motor direction</td></tr>
+        <tr data-w="in2" tabindex="0"><td><span class="sw bg-ctl"></span>Shield <span class="pin">D7</span> S pin</td><td>L298N <span class="pin">IN2</span></td><td>left motor direction</td></tr>
+        <tr data-w="in3" tabindex="0"><td><span class="sw bg-ctl"></span>Shield <span class="pin">D8</span> S pin</td><td>L298N <span class="pin">IN3</span></td><td>right motor direction</td></tr>
+        <tr data-w="in4" tabindex="0"><td><span class="sw bg-ctl"></span>Shield <span class="pin">D9</span> S pin</td><td>L298N <span class="pin">IN4</span></td><td>right motor direction</td></tr>
+        <tr data-w="enb" tabindex="0"><td><span class="sw bg-ctl"></span>Shield <span class="pin">D10</span> S pin</td><td>L298N <span class="pin">ENB</span></td><td>right motor speed · cap removed</td></tr>
+
+        <tr class="group"><th colspan="3">D · Power to the Arduino<small>2 wires into screw terminals</small></th></tr>
+        <tr data-w="v5" tabindex="0"><td><span class="sw bg-vcc"></span>L298N <span class="pin">5V</span> terminal</td><td>Shield <span class="pin">VCC</span> screw terminal</td><td>blue terminal next to the SEL cap · powers the Arduino and sensors</td></tr>
+        <tr data-w="gnd" tabindex="0"><td><span class="sw bg-gnd"></span>L298N <span class="pin">GND</span> terminal</td><td>Shield <span class="pin">GND</span> screw terminal</td><td>shared ground. Without it, nothing works.</td></tr>
+
+        <tr class="group"><th colspan="3">E · Battery<small>in Chapter 4, switch OFF</small></th></tr>
+        <tr data-w="bat" tabindex="0"><td><span class="sw bg-vcc"></span>Battery + (red, via switch)</td><td>L298N <span class="pin">12V</span></td><td>7.4 V is fine on the "12V" terminal</td></tr>
+        <tr data-w="batg" tabindex="0"><td><span class="sw bg-gnd"></span>Battery − (black)</td><td>L298N <span class="pin">GND</span></td><td>same terminal as the GND jumper</td></tr>
+      </tbody>
+    </table>
+  </div>
+  </div>
+
+
+
+</section>
+
+<!-- ============ TEST ============ -->
+<section id="test">
+  <div class="sec-head">
+    <p class="eyebrow">Chapter 4 · about 5 minutes</p>
+    <h2>Cast the safety check</h2>
+    <p class="lede">Go through this list with a staff member. Tick each line only when you have looked at it yourself.</p>
+  </div>
+
+  <h3>Before switching on</h3>
+  <ul class="checklist">
+    <li data-step="t1"><label class="check"><input type="checkbox" id="chk-t1"> Every sensor cable has black on G</label></li>
+    <li data-step="t2"><label class="check"><input type="checkbox" id="chk-t2"> ENA and ENB caps are off, and the wires are on ENA/ENB, not the 5V pins beside them</label></li>
+    <li data-step="t3"><label class="check"><input type="checkbox" id="chk-t3"> Battery red goes through the switch to 12V, black goes to GND</label></li>
+    <li data-step="t4"><label class="check"><input type="checkbox" id="chk-t4"> No bare metal from one wire touches another</label></li>
+    <li data-step="t5"><label class="check"><input type="checkbox" id="chk-t5"> A staff member has checked the wiring</label></li>
+  </ul>
+
+</section>
+
+<footer>
+  Pin map v1: sensors A0–A4 (S1 on the right … S5 on the left) · driver D5–D10 (ENA, IN1, IN2, IN3, IN4, ENB) · power from the L298N 5V into the shield's VCC terminal. The Day 2 code uses the same pins.
+</footer>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="viewer.js"></script>
+<script src="wiring.js"></script>
+<script>
+(function () {
+  var KEY = 'mazebot-guide-v1';
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
+
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('input[type=checkbox][id^="chk-"]'));
+  var progress = document.getElementById('progress');
+
+  function render() {
+    var done = 0;
+    boxes.forEach(function (b) {
+      var holder = b.closest('[data-step]');
+      if (holder) holder.classList.toggle('done', b.checked);
+      if (b.checked) done++;
+    });
+    progress.innerHTML = '<b>' + done + '</b> / ' + boxes.length + ' done';
+  }
+  boxes.forEach(function (b) {
+    if (saved[b.id]) b.checked = true;
+    b.addEventListener('change', function () {
+      saved[b.id] = b.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+      render();
+    });
+  });
+  render();
+
+  // Build step player
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.step-card'));
+  var tabs = document.getElementById('step-tabs');
+  var prevBtn = document.getElementById('step-prev'), nextBtn = document.getElementById('step-next');
+  var cur = 0;
+  cards.forEach(function (c, i) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.setAttribute('role', 'tab'); b.textContent = i === 0 ? '3D' : String(i);
+    b.setAttribute('aria-label', i === 0 ? 'Overview' : 'Step ' + i);
+    b.addEventListener('click', function () { show(i); });
+    tabs.appendChild(b);
+  });
+  var tabBtns = Array.prototype.slice.call(tabs.children);
+  function syncTabs() {
+    tabBtns.forEach(function (b, i) {
+      var box = cards[i].querySelector('input[type=checkbox]');
+      b.classList.toggle('done', !!(box && box.checked));
+      b.setAttribute('aria-selected', i === cur ? 'true' : 'false');
+    });
+  }
+  function show(i) {
+    cur = Math.max(0, Math.min(cards.length - 1, i));
+    cards.forEach(function (c, k) { c.hidden = k !== cur; });
+    prevBtn.disabled = cur === 0;
+    nextBtn.textContent = cur === 0 ? 'Start building →' : (cur === cards.length - 1 ? 'Go to wiring →' : 'Next step →');
+    syncTabs();
+    if (window.robotViewer) window.robotViewer.goTo(cur);
+    try { localStorage.setItem(KEY + '-step', String(cur)); } catch (e) {}
+  }
+  prevBtn.addEventListener('click', function () { show(cur - 1); });
+  nextBtn.addEventListener('click', function () {
+    if (cur === cards.length - 1) { document.getElementById('wire').scrollIntoView(); return; }
+    show(cur + 1);
+  });
+  document.getElementById('v-reset').addEventListener('click', function () { if (window.robotViewer) window.robotViewer.resetView(); });
+  boxes.forEach(function (b) { b.addEventListener('change', syncTabs); });
+  var startStep = 0;
+  try { startStep = parseInt(localStorage.getItem(KEY + '-step') || '0', 10) || 0; } catch (e) {}
+  function fromHash() { var m = /^#step-(\d+)$/.exec(location.hash); return m ? parseInt(m[1], 10) : null; }
+  if (fromHash() !== null) startStep = fromHash();
+  show(startStep);
+  window.addEventListener('hashchange', function () { var h = fromHash(); if (h !== null) { show(h); document.getElementById('build').scrollIntoView(); } });
+
+  // Wire highlighting: table rows <-> diagram groups
+  var svg = document.getElementById('diagram');
+  var rows = Array.prototype.slice.call(document.querySelectorAll('tbody tr[data-w]'));
+  var active = null;
+  var fromRow = false;
+  function setActive(w) {
+    active = (active === w) ? null : w;
+    svg.classList.toggle('focus', !!active);
+    svg.querySelectorAll('.wire').forEach(function (g) { g.classList.toggle('on', g.getAttribute('data-w') === active); });
+    rows.forEach(function (r) { r.classList.toggle('on', r.getAttribute('data-w') === active); });
+    if (window.wiringViewer) window.wiringViewer.select(active);
+    var wv = document.getElementById('wiring-viewer');
+    if (active && wv && fromRow) {
+      var r = wv.getBoundingClientRect();
+      if (r.bottom < 80 || r.top > window.innerHeight - 120) wv.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    fromRow = false;
+  }
+  window.selectWire = function (w) { if (w === active) return; setActive(w === null ? active : w); };
+  document.getElementById('w-reset').addEventListener('click', function () { if (window.wiringViewer) window.wiringViewer.reset(); });
+  function wireFromHash() {
+    var m = /^#wire-([A-Za-z0-9]+)$/.exec(location.hash);
+    if (m && rows.some(function (r) { return r.getAttribute('data-w') === m[1]; })) { setActive(m[1]); document.getElementById('wire').scrollIntoView(); }
+  }
+  wireFromHash();
+  window.addEventListener('hashchange', wireFromHash);
+  rows.forEach(function (r) {
+    r.addEventListener('click', function () { fromRow = true; setActive(r.getAttribute('data-w')); });
+    r.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setActive(r.getAttribute('data-w')); } });
+  });
+  svg.querySelectorAll('.wire').forEach(function (g) {
+    g.addEventListener('click', function () { setActive(g.getAttribute('data-w')); });
+  });
+
+})();
+</script>

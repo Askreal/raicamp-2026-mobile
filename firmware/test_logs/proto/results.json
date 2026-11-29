@@ -1,0 +1,546 @@
+{
+  "robot": "proto",
+  "tests": {
+    "1": [
+      {
+        "date": "2026-11-29T18:09:59",
+        "log": "2026-11-29_180959_test1.csv",
+        "verdict": "FAIL",
+        "method": "sensor_gui",
+        "sensors": [
+          {
+            "sensor": "S1",
+            "white": 965.5,
+            "black": 961,
+            "contrast": 4.5,
+            "black_is_low": true,
+            "neighbours_percent": [
+              0
+            ]
+          },
+          {
+            "sensor": "S2",
+            "white": 977.0,
+            "black": 174.0,
+            "contrast": 803.0,
+            "black_is_low": true,
+            "neighbours_percent": [
+              13967,
+              77
+            ]
+          },
+          {
+            "sensor": "S3",
+            "white": 976.0,
+            "black": 164,
+            "contrast": 812.0,
+            "black_is_low": true,
+            "neighbours_percent": [
+              60,
+              67
+            ]
+          },
+          {
+            "sensor": "S4",
+            "white": 968.0,
+            "black": 169.0,
+            "contrast": 799.0,
+            "black_is_low": true,
+            "neighbours_percent": [
+              70,
+              75
+            ]
+          },
+          {
+            "sensor": "S5",
+            "white": 978.0,
+            "black": 192.0,
+            "contrast": 786.0,
+            "black_is_low": true,
+            "neighbours_percent": [
+              15
+            ]
+          }
+        ],
+        "air": [
+          105.0,
+          106.5,
+          120.0,
+          123.5,
+          123.0
+        ],
+        "BLACK_GIVES_LOW_NUMBER": true
+      },
+      {
+        "date": "2026-11-29T18:10:05",
+        "log": "2026-11-29_181005_test1.csv",
+        "verdict": "FAIL",
+        "method": "sensor_gui",
+        "sensors": [
+          {
+            "sensor": "S1",
+            "white": 965.5,
+            "black": 961,
+            "contrast": 4.5,
+            "black_is_low": true,
+            "neighbours_percent": [
+              0
+            ]
+          },
+          {
+            "sensor": "S2",
+            "white": 977.0,
+            "black": 174.0,
+            "contrast": 803.0,
+            "black_is_low": true,
+            "neighbours_percent": [
+              13967,
+              77
+            ]
+          },
+          {
+            "sensor": "S3",
+            "white": 976.0,
+            "black": 164,
+            "contrast": 812.0,
+            "black_is_low": true,
+            "neighbours_percent": [
+              60,
+              67
+            ]
+          },
+          {
+            "sensor": "S4",
+            "white": 968.0,
+            "black": 169.0,
+            "contrast": 799.0,
+            "black_is_low": true,
+            "neighbours_percent": [
+              70,
+              75
+            ]
+          },
+          {
+            "sensor": "S5",
+            "white": 978.0,
+            "black": 192.0,
+            "contrast": 786.0,
+            "black_is_low": true,
+            "neighbours_percent": [
+              15
+            ]
+          }
+        ],
+        "air": [
+          105.0,
+          106.5,
+          120.0,
+          123.5,
+          123.0
+        ],
+        "BLACK_GIVES_LOW_NUMBER": true
+      }
+    ],
+    "2": [
+      {
+        "date": "2026-11-29T18:26:45",
+        "log": "2026-11-29_182645_test2.csv",
+        "verdict": "PASS",
+        "calibration": [
+          {
+            "sensor": "S1",
+            "min": 94,
+            "max": 970,
+            "contrast": 876,
+            "result": "PASS"
+          },
+          {
+            "sensor": "S2",
+            "min": 124,
+            "max": 980,
+            "contrast": 856,
+            "result": "PASS"
+          },
+          {
+            "sensor": "S3",
+            "min": 126,
+            "max": 978,
+            "contrast": 852,
+            "result": "PASS"
+          },
+          {
+            "sensor": "S4",
+            "min": 112,
+            "max": 972,
+            "contrast": 860,
+            "result": "PASS"
+          },
+          {
+            "sensor": "S5",
+            "min": 170,
+            "max": 981,
+            "contrast": 811,
+            "result": "PASS"
+          }
+        ],
+        "sweep_jumps": 0,
+        "gap_frames": 0
+      },
+      {
+        "date": "2026-11-29T18:27:36",
+        "log": "2026-11-29_182736_test2.csv",
+        "verdict": "PASS",
+        "calibration": [
+          {
+            "sensor": "S1",
+            "min": 98,
+            "max": 970,
+            "contrast": 872,
+            "result": "PASS"
+          },
+          {
+            "sensor": "S2",
+            "min": 112,
+            "max": 980,
+            "contrast": 868,
+            "result": "PASS"
+          },
+          {
+            "sensor": "S3",
+            "min": 124,
+            "max": 979,
+            "contrast": 855,
+            "result": "PASS"
+          },
+          {
+            "sensor": "S4",
+            "min": 116,
+            "max": 973,
+            "contrast": 857,
+            "result": "PASS"
+          },
+          {
+            "sensor": "S5",
+            "min": 137,
+            "max": 982,
+            "contrast": 845,
+            "result": "PASS"
+          }
+        ],
+        "sweep_jumps": 0,
+        "gap_frames": 0
+      }
+    ],
+    "3": [
+      {
+        "date": "2026-11-29T18:32:31",
+        "log": "2026-11-29_183231_test3.csv",
+        "verdict": "FAIL",
+        "left_forward": true,
+        "left_backward": true,
+        "right_forward": false,
+        "right_backward": false,
+        "straight": true
+      },
+      {
+        "date": "2026-11-29T18:37:34",
+        "log": "2026-11-29_183734_test3.csv",
+        "verdict": "PASS",
+        "left_forward": true,
+        "left_backward": true,
+        "right_forward": true,
+        "right_backward": true,
+        "straight": true
+      }
+    ],
+    "4": [
+      {
+        "date": "2026-11-29T18:42:37",
+        "log": null,
+        "verdict": "FAIL",
+        "notes": ""
+      }
+    ],
+    "6": [
+      {
+        "date": "2026-11-29T19:06:54",
+        "log": "2026-11-29_190654_test6.csv",
+        "verdict": "FAIL",
+        "kp": 0.0274,
+        "kd": 0.232,
+        "speed": 20,
+        "runs": [
+          {
+            "kp": 0.0274,
+            "kd": 0.232,
+            "speed": 34,
+            "seconds": 4.87,
+            "avg_error": 1082,
+            "max_error": 2000,
+            "wobbles": 12,
+            "lost": 5,
+            "end": "line_end"
+          },
+          {
+            "kp": 0.0274,
+            "kd": 0.232,
+            "speed": 34,
+            "seconds": 1.33,
+            "avg_error": 859,
+            "max_error": 2000,
+            "wobbles": 5,
+            "lost": 1,
+            "end": "line_end"
+          },
+          {
+            "kp": 0.0274,
+            "kd": 0.232,
+            "speed": 20,
+            "seconds": 10.0,
+            "avg_error": 554,
+            "max_error": 2000,
+            "wobbles": 81,
+            "lost": 3,
+            "end": "time"
+          },
+          {
+            "kp": 0.0274,
+            "kd": 0.232,
+            "speed": 20,
+            "seconds": 5.5,
+            "avg_error": 464,
+            "max_error": 2000,
+            "wobbles": 29,
+            "lost": 1,
+            "end": "stopped"
+          },
+          {
+            "kp": 0.0274,
+            "kd": 0.232,
+            "speed": 20,
+            "seconds": 6.36,
+            "avg_error": 232,
+            "max_error": 1067,
+            "wobbles": 45,
+            "lost": 0,
+            "end": "line_end"
+          }
+        ]
+      },
+      {
+        "date": "2026-11-29T19:11:27",
+        "log": "2026-11-29_191127_test6.csv",
+        "verdict": "FAIL",
+        "kp": 0.025,
+        "kd": 0.05,
+        "speed": 35,
+        "runs": [
+          {
+            "kp": 0.0274,
+            "kd": 0.232,
+            "speed": 34,
+            "seconds": 4.87,
+            "avg_error": 1082,
+            "max_error": 2000,
+            "wobbles": 12,
+            "lost": 5,
+            "end": "line_end"
+          },
+          {
+            "kp": 0.0274,
+            "kd": 0.232,
+            "speed": 34,
+            "seconds": 1.33,
+            "avg_error": 859,
+            "max_error": 2000,
+            "wobbles": 5,
+            "lost": 1,
+            "end": "line_end"
+          },
+          {
+            "kp": 0.0274,
+            "kd": 0.232,
+            "speed": 20,
+            "seconds": 10.0,
+            "avg_error": 554,
+            "max_error": 2000,
+            "wobbles": 81,
+            "lost": 3,
+            "end": "time"
+          },
+          {
+            "kp": 0.0274,
+            "kd": 0.232,
+            "speed": 20,
+            "seconds": 5.5,
+            "avg_error": 464,
+            "max_error": 2000,
+            "wobbles": 29,
+            "lost": 1,
+            "end": "stopped"
+          },
+          {
+            "kp": 0.0274,
+            "kd": 0.232,
+            "speed": 20,
+            "seconds": 6.36,
+            "avg_error": 232,
+            "max_error": 1067,
+            "wobbles": 45,
+            "lost": 0,
+            "end": "line_end"
+          },
+          {
+            "kp": 0.0274,
+            "kd": 0.589,
+            "speed": 20,
+            "seconds": 2.89,
+            "avg_error": 439,
+            "max_error": 1269,
+            "wobbles": 18,
+            "lost": 0,
+            "end": "line_end"
+          },
+          {
+            "kp": 0.0179,
+            "kd": 0.375,
+            "speed": 20,
+            "seconds": 3.25,
+            "avg_error": 490,
+            "max_error": 2000,
+            "wobbles": 16,
+            "lost": 1,
+            "end": "line_end"
+          },
+          {
+            "kp": 0.025,
+            "kd": 0.05,
+            "speed": 35,
+            "seconds": 2.01,
+            "avg_error": 338,
+            "max_error": 693,
+            "wobbles": 5,
+            "lost": 0,
+            "end": "line_end"
+          },
+          {
+            "kp": 0.025,
+            "kd": 0.05,
+            "speed": 35,
+            "seconds": 2.41,
+            "avg_error": 338,
+            "max_error": 2000,
+            "wobbles": 2,
+            "lost": 1,
+            "end": "line_end"
+          },
+          {
+            "kp": 0.025,
+            "kd": 0.05,
+            "speed": 35,
+            "seconds": 2.82,
+            "avg_error": 682,
+            "max_error": 2000,
+            "wobbles": 5,
+            "lost": 4,
+            "end": "line_end"
+          }
+        ]
+      },
+      {
+        "date": "2026-11-29T19:12:24",
+        "log": "2026-11-29_191127_test6.csv",
+        "verdict": "PASS",
+        "kp": 0.025,
+        "kd": 0.05,
+        "speed": 35,
+        "runs": [
+          {
+            "kp": 0.025,
+            "kd": 0.05,
+            "speed": 35,
+            "run": 8,
+            "seconds": 2.01,
+            "avg_error": 338,
+            "max_error": 693,
+            "wobbles": 5,
+            "lost": 0,
+            "slams": 0,
+            "end": "line_end"
+          },
+          {
+            "kp": 0.025,
+            "kd": 0.05,
+            "speed": 35,
+            "run": 9,
+            "seconds": 2.24,
+            "avg_error": 226,
+            "max_error": 612,
+            "wobbles": 1,
+            "lost": 0,
+            "slams": 0,
+            "end": "line_end"
+          },
+          {
+            "kp": 0.025,
+            "kd": 0.05,
+            "speed": 35,
+            "run": 10,
+            "seconds": 2.2,
+            "avg_error": 325,
+            "max_error": 877,
+            "wobbles": 4,
+            "lost": 0,
+            "slams": 0,
+            "end": "line_end"
+          }
+        ],
+        "note": "Rescored runs 8-10 of the 19:11 session after fixing end-of-line trimming in tune_gui.py"
+      }
+    ],
+    "9": [
+      {
+        "date": "2026-11-30T00:50:40",
+        "log": "2026-11-30_005040_test9_maze.txt",
+        "verdict": "FAIL",
+        "runs": [
+          {
+            "kind": "DRY RUN",
+            "finished": false,
+            "junctions": 1
+          }
+        ]
+      },
+      {
+        "date": "2026-11-30T00:54:04",
+        "log": "2026-11-30_005404_test9_maze.txt",
+        "verdict": "FAIL",
+        "runs": [
+          {
+            "kind": "DRY RUN",
+            "finished": false,
+            "junctions": 1
+          }
+        ]
+      },
+      {
+        "date": "2026-11-30T01:10:04",
+        "log": "2026-11-30_011004_test9_maze.txt",
+        "verdict": "FAIL",
+        "runs": [
+          {
+            "kind": "DRY RUN",
+            "finished": false,
+            "junctions": 1
+          }
+        ]
+      },
+      {
+        "date": "2026-11-30T01:15:15",
+        "log": "2026-11-30_011515_test9_maze.txt",
+        "verdict": "FAIL",
+        "runs": []
+      }
+    ]
+  }
+}

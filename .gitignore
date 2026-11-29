@@ -1,0 +1,9 @@
+# CAD files are too big for git (~86 MB); keep them on the shared drive
+robot_design/
+# the junior's original code, kept only as a local reference
+*.zip
+pre_ws/
+__pycache__/
+*.pyc
+.venv/
+venv/

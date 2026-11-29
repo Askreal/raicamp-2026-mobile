@@ -1,0 +1,10 @@
+seconds,step,line
+1.495,start,"RAI CAMP prototype test, TEST_MODE = 3"
+1.497,start,Put the robot on the line now...
+4.501,start,Lift the wheels off the table. Watch which wheel turns.
+6.5,start,LEFT wheel FORWARD
+8.503,start,LEFT wheel BACKWARD
+10.506,start,RIGHT wheel FORWARD
+12.509,start,RIGHT wheel BACKWARD
+14.014,start,Put the robot on the floor. Driving straight in 5 s...
+21.023,start,Done. PASS if it drifted less than a hand width.
