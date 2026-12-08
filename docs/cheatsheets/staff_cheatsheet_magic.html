@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Keeper's Grimoire · Staff cheat sheet</title>
+<!-- Print version of staff_cheatsheet.md (magic theme). Keep the two in step.
+     Make the PDF:  python3 make_pdf.py  -->
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="magic_theme.css">
+<style>
+  /* staff sheet: a bit denser than the student one */
+  body { font-size: 10.6pt; }
+  table { font-size: 9.4pt; }
+  td { padding: 0.9mm 2mm; }
+  .staff-seal {
+    font-family: 'Cinzel', serif; font-weight: 800; font-size: 8pt; letter-spacing: .2em;
+    color: var(--parchment); background: var(--warn); border-radius: 1.2mm; padding: .8mm 2.5mm;
+    display: inline-block; margin-left: 2mm; transform: translateY(-1mm);
+  }
+  .ladder td:first-child { font-family: 'Cinzel', serif; font-weight: 800; color: var(--gold); text-align: center; width: 7mm; }
+  .checklist { list-style: none; padding-left: 1mm; }
+  .checklist li::before { content: "☐ "; color: var(--gold); font-size: 11pt; }
+  .tight p { margin: .6mm 0; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="corner" viewBox="0 0 20 20">
+      <path d="M10 1 L12 8 L19 10 L12 12 L10 19 L8 12 L1 10 L8 8 Z" fill="currentColor"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ======================= PAGE 1 ======================= -->
+<section class="page">
+  <svg class="corner tl"><use href="#corner"/></svg><svg class="corner tr"><use href="#corner"/></svg>
+  <svg class="corner bl"><use href="#corner"/></svg><svg class="corner br"><use href="#corner"/></svg>
+
+  <div class="title">
+    <svg viewBox="0 0 100 100" aria-hidden="true">
+      <circle cx="50" cy="50" r="46" fill="none" stroke="#a8792a" stroke-width="1.2"/>
+      <circle cx="50" cy="50" r="40" fill="none" stroke="#a8792a" stroke-width=".6" stroke-dasharray="2 3"/>
+      <polygon points="50,12 83,31 83,69 50,88 17,69 17,31" fill="none" stroke="#a8792a" stroke-width=".8"/>
+      <path d="M50 18 L56 44 L82 50 L56 56 L50 82 L44 56 L18 50 L44 44 Z" fill="#4a2759"/>
+      <circle cx="50" cy="50" r="5" fill="#e9d6a8"/>
+    </svg>
+    <div>
+      <p class="kicker">RAI CAMP 2026 · DAY II · STAFF CHEAT SHEET <span class="staff-seal">STAFF ONLY</span></p>
+      <h1>The Keeper's Grimoire</h1>
+      <p class="subtitle">For 2nd-years, 1st-years and every helper on Day 2.</p>
+    </div>
+  </div>
+  <div class="draft"><b>Draft · 8 Dec 2026.</b> The firmware is a proof of concept, tuned on one prototype. Items marked <em>(check 11 Dec)</em> are not yet proven on hardware.
+    Sketches: <code>firmware/solution/maze_robot/</code> (full brain) and <code>firmware/starter/maze_robot/</code> (fallback). Both use the <b>same</b> <code>robot_basics.ino</code>.</div>
+
+  <h2><span class="num">1</span>Laptop setup per team <span class="rune">before Day 2</span></h2>
+  <ul class="checklist">
+    <li>Arduino IDE 2.x installed, <b>Board: Arduino Uno</b></li>
+    <li>USB driver works: plug in a robot and a port appears (CH340 clones need the CH340 driver) <em>(check which Unos we bought)</em></li>
+    <li><code>robot_basics.ino</code> on the laptop (Desktop), and the student cheat sheet open</li>
+    <li>A test upload of the <b>solution</b> works on that laptop</li>
+  </ul>
+
+  <h2><span class="num">2</span>Pin map v1 + 30-second wiring check</h2>
+<pre class="plain"><code>Sensors  S1 (RIGHT) A0 · S2 A1 · S3 A2 · S4 A3 · S5 (LEFT) A4    from behind: S5 S4 S3 S2 S1
+L298N    ENA D5 · IN1 D6 · IN2 D7 · IN3 D8 · IN4 D9 · ENB D10    (ENA/ENB jumper caps OFF)
+Motors   left -> OUT1/OUT2 · right -> OUT3/OUT4
+Power    LiPo+ -> switch -> 12V · LiPo- -> GND · L298N 5V -> shield VCC
+         L298N GND -> shield GND · SEL jumper ON</code></pre>
+  <p><span class="check">Check:</span> yellow sensor wires in A0–A4 in the right order · six signal wires in D5–D10 without crossing · ENA/ENB caps off · SEL jumper on.</p>
+
+  <h2><span class="num">3</span>The power rule</h2>
+  <div class="box warn">
+    <div class="box-title">⚠ USB and the L298N 5V must never both feed the Uno</div>
+    <p style="margin:0"><b>USB in:</b> battery OFF + 5V wire off the shield VCC. &nbsp; <b>USB out:</b> 5V wire back on, then battery ON.<br>
+    40 teams uploading again and again <b>will</b> forget this. Watch for it. A hardware fix (a plug on the 5V wire) should be decided before camp <em>(open)</em>.</p>
+  </div>
+
+  <h2><span class="num">4</span>Triage ladder <span class="rune">top to bottom, stop at the first "no"</span></h2>
+  <table class="ladder">
+    <tr><th>#</th><th style="width:44%">Question</th><th>If NO</th></tr>
+    <tr><td>1</td><td>Does it compile?</td><td>Read the error (student sheet, section VIII). Two tabs? A stray <code>#include</code>?</td></tr>
+    <tr><td>2</td><td>Does it upload?</td><td>Port, cable, driver, power rule</td></tr>
+    <tr><td>3</td><td>Does the Serial Monitor print "awake" at 115200?</td><td>Wrong baud, or the sketch crashes (blank <code>loop</code>?)</td></tr>
+    <tr><td>4</td><td>Does calibration end with "Calibration OK"?</td><td>Slow blink = failed: not on the line, a sensor unplugged, or the wrong sensor order</td></tr>
+    <tr><td>5</td><td>Does it follow a straight line?</td><td>Run the <b>swap test</b> (5). Tune <code>KP</code> / <code>KD</code> / <code>BASE_SPEED</code></td></tr>
+    <tr><td>6</td><td>Does it stop at junctions?</td><td><code>isAtJunction()</code> (see 7, step 1)</td></tr>
+    <tr><td>7</td><td>Does it turn the right way?</td><td>Wheel wires swapped? <code>chooseTurn()</code> order? <code>DRIVE_TO_AXLE_MS</code>?</td></tr>
+  </table>
+
+  <div class="folio"><span>✦ I ✦</span></div>
+</section>
+
+<!-- ======================= PAGE 2 ======================= -->
+<section class="page">
+  <svg class="corner tl"><use href="#corner"/></svg><svg class="corner tr"><use href="#corner"/></svg>
+  <svg class="corner bl"><use href="#corner"/></svg><svg class="corner br"><use href="#corner"/></svg>
+
+  <h2 style="margin-top:0"><span class="num">5</span>Swap test <span class="rune">hardware or code?</span></h2>
+  <div class="box tight">
+    <p>Upload the <b>solution</b> <code>maze_robot.ino</code> + <code>robot_basics.ino</code> to the team's robot.</p>
+    <p>✦ <b>Works with the solution</b> → the problem is in the team's tab. Compare it function by function.</p>
+    <p>✦ <b>Fails with the solution too</b> → <b>hardware</b>: wiring, sensors, motors, battery. Then re-upload their code.</p>
+  </div>
+
+  <h2><span class="num">6</span>Staff-only constants <span class="rune">in robot_basics.ino, "STAFF SETTINGS"</span></h2>
+  <table>
+    <tr><th style="width:30%">Constant</th><th style="width:13%">Default</th><th>Change it when…</th></tr>
+    <tr><td><code>BLACK_THRESHOLD</code></td><td>400</td><td>It sees black where there is none (raise) or misses thin lines (lower)</td></tr>
+    <tr><td><code>MIN_CONTRAST</code></td><td>300</td><td>Calibration fails on a dim board (lower, ≥ 150)</td></tr>
+    <tr><td><code>CALIBRATION_SPEED</code></td><td>40</td><td>Calibration spins too far (lower) or stalls (raise)</td></tr>
+    <tr><td><code>STRAIGHT_ERROR_LIMIT</code></td><td>800</td><td>Fake junctions while wobbling (lower) or real ones missed (raise)</td></tr>
+    <tr><td><code>BRANCH_LOOK_MS</code></td><td>150</td><td>The second branch of a crooked junction is missed (raise)</td></tr>
+    <tr><td><code>FINISH_BLACK_MS</code></td><td>150</td><td>A normal cross is taken as the finish (raise) or the bar is missed (lower) <em>(check 11 Dec, needs a finish bar)</em></td></tr>
+    <tr><td><code>TURN_SPEED</code> / <code>TURN_SLOW_SPEED</code></td><td>35 / 30</td><td>Turns overshoot (lower) or stall (raise)</td></tr>
+    <tr><td><code>TURN_ESCAPE_MS</code></td><td>200</td><td>The turn stops on the old line (raise)</td></tr>
+    <tr><td><code>LOST_MS</code> / <code>MAX_RUN_MS</code></td><td>2000 / 180000</td><td>Safety stops</td></tr>
+  </table>
+  <p>Campers' knobs (their own tab): <code>BASE_SPEED 35</code>, <code>KP 0.025</code>, <code>KD 0.05</code>, <code>DRIVE_TO_AXLE_MS 300</code> <em>(check 11 Dec)</em>.</p>
+
+  <h2><span class="num">7</span>Per step: the answer + common mistakes</h2>
+  <table>
+    <tr><th style="width:6%">Step</th><th style="width:52%">Solution (see <code>firmware/solution</code>)</th><th>Common mistakes</th></tr>
+    <tr><td class="pick">1</td><td><code>isAtJunction</code>: all black → true; not <code>drivingStraight()</code> → false; else middle &amp;&amp; (left || right). <code>isAtDeadEnd</code>: <code>!lineIsVisible() &amp;&amp; drivingStraight()</code></td><td>Only checks the left; forgets the middle (stops on wobble); <code>=</code> instead of <code>==</code></td></tr>
+    <tr><td class="pick">2</td><td><code>driveToAxle()</code>, then the three <code>canGo…</code> from <code>leftBranchSeen()</code>, <code>rightBranchSeen()</code>, <code>middleSeesLine()</code></td><td>Reads straight <b>before</b> <code>driveToAxle()</code> (still on the junction)</td></tr>
+    <tr><td class="pick">3</td><td><code>if L → 'L'; if S → 'S'; if R → 'R'; return 'B'</code></td><td>Wrong order; forgets <code>return 'B'</code></td></tr>
+    <tr><td class="pick">4</td><td>Store, then <code>pathLength = pathLength + 1</code></td><td>Increments first (skips index 0); no full-list check</td></tr>
+    <tr><td class="pick">5</td><td>Last 3 with <code>B</code> in the middle → one turn by angle sum <code>% 360</code></td><td>Checks <code>path[pathLength-1]</code> for B; forgets <code>pathLength - 2</code></td></tr>
+    <tr><td class="pick">6</td><td>In <code>loop</code>: fast run reads <code>path[fastStep]</code>; path used up = finish. <code>endRun</code> saves, then <code>waitForStart()</code></td><td>Forgets <code>fastStep = 0</code>; keeps calling <code>addToPath</code> in the fast run</td></tr>
+  </table>
+  <p class="hint">Not a junction: if only "straight" is found (no left, no right), the line just wobbled. The solution ignores it (<code>return</code>) and records nothing.</p>
+
+  <div class="folio"><span>✦ II ✦</span></div>
+</section>
+
+<!-- ======================= PAGE 3 ======================= -->
+<section class="page">
+  <svg class="corner tl"><use href="#corner"/></svg><svg class="corner tr"><use href="#corner"/></svg>
+  <svg class="corner bl"><use href="#corner"/></svg><svg class="corner br"><use href="#corner"/></svg>
+
+  <h2 style="margin-top:0"><span class="num">8</span>Reading the memory printout <span class="rune">the crystal ball</span></h2>
+  <p>Open the Serial Monitor at 115200 (<b>power rule!</b>). The robot resets and prints the last run.</p>
+  <table>
+    <tr><th style="width:38%">Line</th><th>Meaning / action</th></tr>
+    <tr><td><code>No run saved yet.</code></td><td>Fresh Uno, or the run never ended. Normal on the first use</td></tr>
+    <tr><td><code>Stopped because: FINISH</code></td><td>Good. If the fast run fails anyway, compare the <b>Path</b> with the maze by hand</td></tr>
+    <tr><td><code>Stopped because: LOST …</code></td><td>Line gone 2 s, or more than 3 min. The <b>last</b> of "Turns made" is where it went wrong</td></tr>
+    <tr><td>"Turns made" has a <code>B</code> where there's no dead end</td><td>Missed a branch: <code>BRANCH_LOOK_MS</code>, sensor height, or <code>DRIVE_TO_AXLE_MS</code></td></tr>
+    <tr><td>"Path" still contains <code>B</code></td><td>Shortening (step 5) is broken, or the maze really needs it</td></tr>
+  </table>
+  <p class="hint">Only the <b>newest</b> run is kept: a fast run overwrites the dry run's record.</p>
+
+  <h2><span class="num">9</span>Competition procedure <span class="rune">the trial of the labyrinth</span></h2>
+  <ol>
+    <li>The team puts the robot on <b>START</b> and switches on. It waits 3 s, blinks 3×, calibrates (wiggles), then explores = <b>dry run</b>. No touching.</li>
+    <li>At the <b>FINISH bar</b> it stops with the LED on. (If it gets lost, it blinks slowly: dry run failed, RESET, and try again if time allows.)</li>
+    <li>The team lifts it and puts it on START. After 2 s standing on the line it blinks 3× and does the <b>fast run</b>. <b>Time this run.</b></li>
+    <li>Another fast run: lift and put back again. Power off = the path is gone (a new dry run is needed).</li>
+  </ol>
+  <div class="box">
+    <div class="box-title">✦ What counts as a finish</div>
+    The robot stops on the finish bar by itself, with nobody touching it. <em>(Rules: to be fixed by the head.)</em>
+  </div>
+
+  <h2><span class="num">10</span>Known limits</h2>
+  <ul>
+    <li>Tuned on <b>one</b> prototype. Every new robot, board or battery may need <code>KP</code> / <code>KD</code> / <code>DRIVE_TO_AXLE_MS</code> changes.</li>
+    <li>The full maze run with a finish bar and a fast run is <b>not proven yet</b> <em>(check 11 Dec)</em>.</li>
+    <li>The looped practice board: the left-hand rule can circle forever in a loop; the competition maze must reach the finish with the left-hand rule from START.</li>
+    <li>The path is lost when switched off (only the printout is saved).</li>
+  </ul>
+
+  <p class="closing">✦ Keep the robots rolling ✦</p>
+
+  <div class="folio"><span>✦ III ✦</span></div>
+</section>
+
+<script src="magic_theme.js"></script>
+</body>
+</html>

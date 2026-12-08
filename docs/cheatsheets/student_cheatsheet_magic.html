@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Maze Robot Spellbook · Student cheat sheet</title>
+<!-- Print version of student_cheatsheet.md (magic theme). Keep the two in step.
+     Make the PDF:  python3 make_pdf.py  -->
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="magic_theme.css">
+</head>
+<body>
+
+<!-- reusable ornaments -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="corner" viewBox="0 0 20 20">
+      <path d="M10 1 L12 8 L19 10 L12 12 L10 19 L8 12 L1 10 L8 8 Z" fill="currentColor"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ======================= PAGE 1 ======================= -->
+<section class="page">
+  <svg class="corner tl"><use href="#corner"/></svg><svg class="corner tr"><use href="#corner"/></svg>
+  <svg class="corner bl"><use href="#corner"/></svg><svg class="corner br"><use href="#corner"/></svg>
+
+  <div class="title">
+    <svg viewBox="0 0 100 100" aria-hidden="true">
+      <circle cx="50" cy="50" r="46" fill="none" stroke="#a8792a" stroke-width="1.2"/>
+      <circle cx="50" cy="50" r="40" fill="none" stroke="#a8792a" stroke-width=".6" stroke-dasharray="2 3"/>
+      <rect x="22" y="22" width="56" height="56" fill="none" stroke="#a8792a" stroke-width=".8" transform="rotate(15 50 50)"/>
+      <path d="M50 14 L57 43 L86 50 L57 57 L50 86 L43 57 L14 50 L43 43 Z" fill="#4a2759"/>
+      <circle cx="50" cy="50" r="5" fill="#e9d6a8"/>
+    </svg>
+    <div>
+      <p class="kicker">RAI CAMP 2026 · DAY II · STUDENT CHEAT SHEET</p>
+      <h1>The Maze Robot Spellbook</h1>
+      <p class="subtitle">Keep this scroll! It holds everything you need to build your robot again at home.</p>
+    </div>
+  </div>
+  <div class="draft"><b>Draft · 8 Dec 2026.</b> Numbers marked <em>(check 11 Dec)</em> are still being tested on the real robot.</div>
+
+  <h2><span class="num">I</span>Your sketch = two tabs <span class="rune">two tomes, one spell</span></h2>
+  <div class="grid2">
+    <pre class="plain"><code>maze_robot/         <span class="c">&lt;- the folder</span>
+  maze_robot.ino    <span class="c">&lt;- YOUR tab: BRAIN</span>
+  robot_basics.ino  <span class="c">&lt;- our tab: BODY</span></code></pre>
+    <div>
+      <ul>
+        <li>The folder has the <b>same name</b> as the main file.</li>
+        <li>Make it: <b>File → New</b>, <b>Save As</b> <code>maze_robot</code>. Drag <code>robot_basics.ino</code> into the <code>maze_robot</code> folder and open the sketch again.</li>
+        <li><span class="check">Check:</span> do you see <b>two tabs</b> at the top? If not, the file is in the wrong folder.</li>
+      </ul>
+    </div>
+  </div>
+  <p>You write the brain. The body is ours: <b>read it, don't change it</b>. You can call any function from the other tab. <b>Never</b> write <code>#include "robot_basics.ino"</code>.</p>
+
+  <h2><span class="num">II</span>Upload safely <span class="rune">sending the spell</span></h2>
+  <ol>
+    <li><b>Tools → Board → Arduino Uno</b>. <b>Tools → Port →</b> the one that appears when you plug in USB.</li>
+    <li><b>✓ Verify</b> (does it compile?) → <b>→ Upload</b>.</li>
+  </ol>
+  <div class="box warn">
+    <div class="box-title">⚠ The power rule: never both at once</div>
+    <p style="margin:0 0 1mm">USB and the battery must not power the Arduino at the same time.</p>
+    <table style="margin:0">
+      <tr><th style="width:32%">Plugging in USB?</th><td>1. Battery switch <b>OFF</b> &nbsp; 2. Unplug the red <b>5V</b> wire from the shield's VCC screw <em>(check 11 Dec)</em></td></tr>
+      <tr><th>Back to battery?</th><td>1. Unplug USB &nbsp; 2. Reconnect the 5V wire &nbsp; 3. Switch <b>ON</b></td></tr>
+    </table>
+  </div>
+
+  <h2><span class="num">III</span>Tuning knobs <span class="rune">potions, at the top of YOUR tab</span></h2>
+  <table>
+    <tr><th>Robot does this…</th><th>Change</th><th>Which way</th></tr>
+    <tr><td>Wobbles left-right a lot</td><td><code>KP</code></td><td>smaller</td></tr>
+    <tr><td>Wobble grows and grows</td><td><code>KD</code></td><td>bigger</td></tr>
+    <tr><td>Drifts off in curves, reacts too late</td><td><code>KP</code></td><td>bigger</td></tr>
+    <tr><td>Wheels hum but don't move</td><td><code>BASE_SPEED</code></td><td>bigger</td></tr>
+    <tr><td>Turns too early (cuts corners)</td><td><code>DRIVE_TO_AXLE_MS</code></td><td>bigger</td></tr>
+    <tr><td>Turns too late (goes past the line)</td><td><code>DRIVE_TO_AXLE_MS</code></td><td>smaller</td></tr>
+  </table>
+  <p class="hint">Brew carefully: change <b>one</b> number at a time, upload, test.</p>
+
+  <div class="folio"><span>✦ I ✦</span></div>
+</section>
+
+<!-- ======================= PAGE 2 ======================= -->
+<section class="page">
+  <svg class="corner tl"><use href="#corner"/></svg><svg class="corner tr"><use href="#corner"/></svg>
+  <svg class="corner bl"><use href="#corner"/></svg><svg class="corner br"><use href="#corner"/></svg>
+
+  <h2 style="margin-top:0"><span class="num">IV</span>The toolbox <span class="rune">the spells in robot_basics</span></h2>
+  <table>
+    <tr><th style="width:12%">Part</th><th style="width:44%">Function</th><th>What it does</th></tr>
+    <tr><td>Start</td><td><code>setupRobot()</code></td><td>Gets pins and Serial Monitor ready</td></tr>
+    <tr><td>Eyes</td><td><code>calibrateSensors()</code></td><td>Wiggles over the line to learn black and white</td></tr>
+    <tr><td></td><td><code>leftSensorSeesBlack()</code> / <code>rightSensorSeesBlack()</code></td><td>Far-left / far-right sensor sees the line?</td></tr>
+    <tr><td></td><td><code>middleSensorSeesBlack()</code></td><td>Centre sensor sees the line?</td></tr>
+    <tr><td></td><td><code>middleSeesLine()</code></td><td>Any of the 3 middle sensors sees the line?</td></tr>
+    <tr><td></td><td><code>allSensorsBlack()</code> / <code>lineIsVisible()</code></td><td>All 5 see black? / At least 1 sees black?</td></tr>
+    <tr><td></td><td><code>drivingStraight()</code></td><td>Is the robot going nicely straight (not wobbling)?</td></tr>
+    <tr><td>Wheels</td><td><code>setMotors(left, right)</code> / <code>stopMotors()</code></td><td>Speed −100 … 100</td></tr>
+    <tr><td>Steering</td><td><code>followLineStep()</code></td><td>One small correction to stay on the line</td></tr>
+    <tr><td>Moves</td><td><code>driveToAxle()</code></td><td>Roll until the <b>wheels</b> sit on the junction</td></tr>
+    <tr><td></td><td><code>leftBranchSeen()</code> / <code>rightBranchSeen()</code> / <code>sawFinishBar()</code></td><td>What did it see while rolling?</td></tr>
+    <tr><td></td><td><code>doTurn('L')</code> … <code>'S'</code> <code>'R'</code> <code>'B'</code></td><td>Turn left / go straight / turn right / U-turn</td></tr>
+    <tr><td>Start</td><td><code>waitForStart()</code></td><td>Waits until you lift the robot and put it back on START</td></tr>
+    <tr><td>Safety</td><td><code>robotIsLost()</code></td><td>No line for 2 s?</td></tr>
+    <tr><td>Memory</td><td><code>saveToMemory(...)</code> / <code>printMemory()</code></td><td>Save the run / show it in the Serial Monitor</td></tr>
+  </table>
+
+  <h2><span class="num">V</span>Junction picture table <span class="rune">reading the runes</span></h2>
+  <p>Sensors seen from <b>behind</b> the robot: <code>S5 S4 S3 S2 S1</code> (filled = sees black).</p>
+  <table>
+    <tr><th>What it sees while rolling</th><th>Then ahead…</th><th>left</th><th>straight</th><th>right</th><th>Name</th><th>Left-hand rule</th></tr>
+    <tr><td class="dots"><i class="b"></i><i></i><i class="b"></i><i></i><i></i></td><td class="ahead">line</td><td>1</td><td>1</td><td>0</td><td>left + straight</td><td class="pick">L</td></tr>
+    <tr><td class="dots"><i></i><i></i><i class="b"></i><i></i><i class="b"></i></td><td class="ahead">nothing</td><td>0</td><td>0</td><td>1</td><td>right corner</td><td class="pick">R</td></tr>
+    <tr><td class="dots"><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i></td><td class="ahead">nothing</td><td>1</td><td>0</td><td>1</td><td>T</td><td class="pick">L</td></tr>
+    <tr><td class="dots"><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i></td><td class="ahead">line</td><td>1</td><td>1</td><td>1</td><td>cross</td><td class="pick">L</td></tr>
+    <tr><td class="dots"><i></i><i></i><i class="b"></i><i></i><i class="b"></i></td><td class="ahead">line</td><td>0</td><td>1</td><td>1</td><td>right + straight</td><td class="pick">S</td></tr>
+    <tr><td class="dots"><i></i><i></i><i></i><i></i><i></i></td><td class="ahead">nothing</td><td>0</td><td>0</td><td>0</td><td>dead end</td><td class="pick">B</td></tr>
+    <tr><td class="dots"><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i></td><td class="ahead">a long time</td><td colspan="3"></td><td><b>FINISH bar</b></td><td class="pick">stop</td></tr>
+  </table>
+
+  <div class="box">
+    <div class="box-title">✦ The left-hand rule</div>
+    Put your left hand on the wall of a maze and never let go, and you'll get out. For the robot:
+    <b>L</b>eft if you can, else <b>S</b>traight, else <b>R</b>ight, else <b>B</b>ack.
+  </div>
+
+  <div class="folio"><span>✦ II ✦</span></div>
+</section>
+
+<!-- ======================= PAGE 3 ======================= -->
+<section class="page">
+  <svg class="corner tl"><use href="#corner"/></svg><svg class="corner tr"><use href="#corner"/></svg>
+  <svg class="corner bl"><use href="#corner"/></svg><svg class="corner br"><use href="#corner"/></svg>
+
+  <h2 style="margin-top:0"><span class="num">VI</span>The six steps <span class="rune">the six trials</span></h2>
+  <table class="steps-table">
+    <tr><th></th><th>You write</th><th>Your robot should now…</th></tr>
+    <tr><td>1</td><td><code>isAtJunction()</code>, <code>isAtDeadEnd()</code></td><td><b>stop</b> at every junction and dead end</td></tr>
+    <tr><td>2</td><td><code>lookAtJunction()</code></td><td><b>print</b> <code>left=1 straight=0 right=1</code> in the Serial Monitor</td></tr>
+    <tr><td>3</td><td><code>chooseTurn()</code></td><td><b>explore</b> the maze with the left-hand rule</td></tr>
+    <tr><td>4</td><td><code>addToPath()</code></td><td><b>print the path</b> at the finish</td></tr>
+    <tr><td>5</td><td><code>shortenPath()</code></td><td>print a path <b>without dead ends</b></td></tr>
+    <tr><td>6</td><td><code>endRun()</code> + fast run</td><td><b>race</b> the short path after you put it back on START</td></tr>
+  </table>
+
+  <h3><span class="trial">Step 1 ·</span>Stop at junctions</h3>
+<pre><code>void loop() {
+  readSensors();
+  if (isAtJunction() || isAtDeadEnd()) {
+    stopMotors();
+    while (true) { }           // stand still: found one! (press RESET to go again)
+  }
+  followLineStep();
+}
+
+bool isAtJunction() {
+  return leftSensorSeesBlack();    // simple version: only sees LEFT turns. Improve it!
+}</code></pre>
+  <p>Improve it one idea at a time:</p>
+  <ol>
+    <li>Also see right turns: <code>leftSensorSeesBlack() || rightSensorSeesBlack()</code></li>
+    <li>A branch only counts if the <b>middle</b> is on the line too: <code>middleSensorSeesBlack() &amp;&amp; (...)</code></li>
+    <li>Don't trust it while wobbling: <code>if (!drivingStraight()) return false;</code></li>
+    <li>All 5 black is always a junction (T or cross): <code>if (allSensorsBlack()) return true;</code></li>
+  </ol>
+<pre><code>bool isAtDeadEnd() {
+  return !lineIsVisible() &amp;&amp; drivingStraight();   // line gone, and we weren't wobbling
+}</code></pre>
+
+  <h3><span class="trial">Step 2 ·</span>Which ways can I go?</h3>
+<pre><code>bool canGoLeft = false;      // put these 3 at the top of your tab
+bool canGoStraight = false;
+bool canGoRight = false;
+
+void lookAtJunction() {
+  driveToAxle();                     // roll the wheels onto the junction, looking left and right
+  canGoLeft = leftBranchSeen();
+  canGoRight = rightBranchSeen();
+  canGoStraight = middleSeesLine();  // still line ahead? then straight on is possible
+}</code></pre>
+
+  <div class="folio"><span>✦ III ✦</span></div>
+</section>
+
+<!-- ======================= PAGE 4 ======================= -->
+<section class="page">
+  <svg class="corner tl"><use href="#corner"/></svg><svg class="corner tr"><use href="#corner"/></svg>
+  <svg class="corner bl"><use href="#corner"/></svg><svg class="corner br"><use href="#corner"/></svg>
+
+  <h3 style="margin-top:0"><span class="trial">Step 3 ·</span>The left-hand rule</h3>
+<pre><code>char chooseTurn() {
+  return 'S';                        // simple version: always straight. Improve it!
+}</code></pre>
+  <p class="hint">Use the rule from page II: Left, else Straight, else Right, else Back.</p>
+
+  <h3><span class="trial">Step 4 ·</span>Remember the path</h3>
+<pre><code>const int MAX_PATH = 100;
+char path[MAX_PATH];
+int  pathLength = 0;
+
+void addToPath(char turn) {
+  if (pathLength &gt;= MAX_PATH) return;   // list full
+  path[pathLength] = turn;
+  pathLength = pathLength + 1;
+}</code></pre>
+
+  <h3><span class="trial">Step 5 ·</span>Shorten the path</h3>
+  <p>A <b>B</b> means "I went into a dead end and came back". The 3 turns around it are really <b>one</b> turn. Add their angles:</p>
+  <div class="grid2" style="align-items:center">
+    <table class="angle-table" style="margin:0">
+      <tr><th>Turn</th><th>S</th><th>R</th><th>B</th><th>L</th></tr>
+      <tr><td><b>Angle</b></td><td>0</td><td>90</td><td>180</td><td>270</td></tr>
+    </table>
+    <div>
+      <b>L B R</b> = 270 + 180 + 90 = 540 → − 360 → <b>180 = B</b><br>
+      <b>S B L</b> = 0 + 180 + 270 = 450 → − 360 → <b>90 = R</b>
+    </div>
+  </div>
+<pre><code>void shortenPath() {                  // call it at the end of addToPath()
+  if (pathLength &lt; 3) return;
+  if (path[pathLength - 2] != 'B') return;
+  int total = turnAngle(path[pathLength - 3]) + turnAngle(path[pathLength - 2]) +
+              turnAngle(path[pathLength - 1]);
+  path[pathLength - 3] = angleToTurn(total % 360);   // % 360 = "wrap around"
+  pathLength = pathLength - 2;        // 3 turns became 1
+}</code></pre>
+
+  <h3><span class="trial">Step 6 ·</span>Fast run</h3>
+  <p>At the finish, save the path, wait to be put back on START, then use <code>path[]</code> instead of <code>chooseTurn()</code>. The full code is in the solution file you get at the end of the day.</p>
+
+  <h2><span class="num">VII</span>Reading the robot's memory <span class="rune">the crystal ball</span></h2>
+  <p>Plug in USB (<b>power rule!</b>), open <b>Tools → Serial Monitor</b>, set <b>115200 baud</b>. The robot restarts and prints:</p>
+<pre class="plain"><code>--- Last run (from memory) ---
+Stopped because: FINISH
+Turns made (9): L L B L S R B L L
+Path (3):       L S R</code></pre>
+  <ul>
+    <li><b>Turns made</b>: everything the robot really did.</li>
+    <li><b>Path</b>: what it remembered after shortening. That's the fast-run route.</li>
+    <li><b>LOST</b>: it lost the line for 2 seconds. Look at the last turn: that's where things went wrong.</li>
+  </ul>
+
+  <div class="folio"><span>✦ IV ✦</span></div>
+</section>
+
+<!-- ======================= PAGE 5 ======================= -->
+<section class="page">
+  <svg class="corner tl"><use href="#corner"/></svg><svg class="corner tr"><use href="#corner"/></svg>
+  <svg class="corner bl"><use href="#corner"/></svg><svg class="corner br"><use href="#corner"/></svg>
+
+  <h2 style="margin-top:0"><span class="num">VIII</span>Error messages in plain words <span class="rune">curses, decoded</span></h2>
+  <table>
+    <tr><th style="width:34%">Message</th><th style="width:28%">Means</th><th>Fix</th></tr>
+    <tr><td><code>'xyz' was not declared in this scope</code></td><td>The computer doesn't know that name</td><td>Check the spelling (capitals count!), or the second tab is missing</td></tr>
+    <tr><td><code>expected ';' before ...</code></td><td>You forgot a <code>;</code></td><td>Look at the line <b>above</b> the one shown</td></tr>
+    <tr><td><code>redefinition of ...</code></td><td>Something exists twice</td><td>You wrote <code>#include</code> or pasted a function twice</td></tr>
+    <tr><td><code>expected '}' at end of input</code></td><td>A <code>{</code> has no <code>}</code></td><td>Count your brackets</td></tr>
+    <tr><td><code>avrdude: ... not in sync</code> / port greyed out</td><td>Can't reach the Arduino</td><td>Pick the right port, try another cable</td></tr>
+  </table>
+
+  <h2><span class="num">IX</span>The robot does X → check Y <span class="rune">when the familiar misbehaves</span></h2>
+  <table>
+    <tr><th style="width:40%">Robot does…</th><th>Check</th></tr>
+    <tr><td>Blinks slowly right after calibrating</td><td>It wasn't on the line. Put it on START and press RESET</td></tr>
+    <tr><td>Spins and never stops</td><td>One sensor wire is loose, or the line is too far away</td></tr>
+    <tr><td>Drives past junctions</td><td><code>isAtJunction()</code>: are you checking both sides?</td></tr>
+    <tr><td>Stops on a straight line</td><td>Wobble looks like a junction: add the <code>drivingStraight()</code> check, or lower <code>KP</code></td></tr>
+    <tr><td>Turns the wrong way</td><td><code>chooseTurn()</code> order: L, then S, then R, then B</td></tr>
+    <tr><td>A wheel runs backward</td><td>Swap that motor's two wires. Never change the code</td></tr>
+    <tr><td>Fast run goes wrong at once</td><td>Did the dry run reach the FINISH? Read the memory</td></tr>
+  </table>
+
+  <div class="box">
+    <div class="box-title">✦ Building it again at home</div>
+    <ol style="margin:0">
+      <li>Install the free <b>Arduino IDE</b>. Nothing else is needed.</li>
+      <li>Make the <code>maze_robot</code> sketch with two tabs (page I).</li>
+      <li>Write the six steps in order (pages III–IV). After each one, upload and check that the robot does the new thing.</li>
+      <li>Stuck? Read the memory (page IV) and the two tables above.</li>
+    </ol>
+  </div>
+
+  <p class="closing">✦ May your robot always find the finish ✦</p>
+
+  <div class="folio"><span>✦ V ✦</span></div>
+</section>
+
+<script src="magic_theme.js"></script>
+</body>
+</html>

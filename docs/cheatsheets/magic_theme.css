@@ -1,0 +1,132 @@
+/* Shared magic theme for the RAI CAMP cheat sheets (student + staff). */
+  :root {
+    --ink: #2a1d33;        /* body text: deep plum-black */
+    --plum: #4a2759;       /* headings */
+    --plum-soft: #ede3ef;  /* table stripes, chips */
+    --gold: #a8792a;       /* accents, rules */
+    --gold-soft: #e9d6a8;
+    --parchment: #faf5e9;
+    --code-bg: #2b1d36;
+    --code-ink: #f3e9d2;
+    --warn: #8f2d2d;
+  }
+  * { box-sizing: border-box; }
+  @page { size: A4; margin: 0; }
+  html, body { margin: 0; padding: 0; background: #ccc; }
+  body {
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 11.2pt; line-height: 1.32; color: var(--ink);
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+
+  /* ---------- one A4 page ---------- */
+  .page {
+    width: 210mm; height: 297mm; margin: 0 auto 8mm; position: relative; overflow: hidden;
+    background:
+      radial-gradient(ellipse at 50% 40%, rgba(255,255,255,0) 55%, rgba(168,121,42,0.13) 100%),
+      var(--parchment);
+    padding: 15mm 15mm 14mm;
+    page-break-after: always; break-after: page;
+  }
+  .page:last-child { page-break-after: auto; break-after: auto; margin-bottom: 0; }
+  @media print { html, body { background: none; } .page { margin: 0; } }
+  /* double gold frame */
+  .page::before, .page::after {
+    content: ""; position: absolute; pointer-events: none; border: 1.2pt solid var(--gold);
+  }
+  .page::before { inset: 6mm; border-radius: 2mm; }
+  .page::after  { inset: 7.4mm; border-width: 0.5pt; border-radius: 1.4mm; opacity: .7; }
+  .corner { position: absolute; width: 7mm; height: 7mm; color: var(--gold); }
+  .corner.tl { top: 3.6mm; left: 3.6mm; } .corner.tr { top: 3.6mm; right: 3.6mm; }
+  .corner.bl { bottom: 3.6mm; left: 3.6mm; } .corner.br { bottom: 3.6mm; right: 3.6mm; }
+  .folio {
+    position: absolute; bottom: 8.6mm; left: 0; right: 0; text-align: center;
+    font-family: 'Cinzel', serif; font-size: 7.5pt; letter-spacing: .18em; color: var(--gold);
+  }
+  .folio span { background: var(--parchment); padding: 0 3mm; }
+
+  /* ---------- title block ---------- */
+  .title { display: flex; align-items: center; gap: 6mm; margin-bottom: 3mm; }
+  .title svg { width: 24mm; height: 24mm; flex: none; }
+  .kicker { font-family: 'Cinzel', serif; font-size: 8pt; letter-spacing: .28em; color: var(--gold); margin: 0; }
+  h1 { font-family: 'Cinzel', serif; font-weight: 800; font-size: 25pt; color: var(--plum); margin: 1mm 0 1mm; line-height: 1.05; }
+  .subtitle { font-style: italic; margin: 0; font-size: 12pt; }
+  .draft {
+    font-size: 9pt; border: 0.6pt dashed var(--gold); border-radius: 1.5mm;
+    padding: 1.2mm 3mm; margin: 2mm 0 1mm; background: rgba(233,214,168,.25);
+  }
+
+  /* ---------- sections ---------- */
+  h2 {
+    font-family: 'Cinzel', serif; font-weight: 800; font-size: 14pt; color: var(--plum);
+    margin: 4.5mm 0 1.5mm; display: flex; align-items: baseline; gap: 2.5mm;
+  }
+  h2 .num {
+    font-size: 9pt; color: var(--parchment); background: var(--plum); border-radius: 50%;
+    width: 7mm; height: 7mm; display: inline-flex; align-items: center; justify-content: center;
+    flex: none; transform: translateY(-.6mm);
+  }
+  h2 .rune { font-family: 'EB Garamond', serif; font-style: italic; font-weight: 400; font-size: 11pt; color: var(--gold); }
+  h2::after { content: ""; flex: 1; border-bottom: 0.6pt solid var(--gold-soft); transform: translateY(-1.2mm); }
+  h3 {
+    font-family: 'Cinzel', serif; font-weight: 600; font-size: 11pt; color: var(--plum);
+    margin: 3.2mm 0 1mm;
+  }
+  h3 .trial { color: var(--gold); margin-right: 1.5mm; }
+  p { margin: 1mm 0 1.5mm; }
+  ul, ol { margin: 1mm 0 1.5mm; padding-left: 6mm; }
+  li { margin: .4mm 0; }
+  b, strong { color: var(--plum); }
+  code {
+    font-family: 'JetBrains Mono', monospace; font-size: 8.6pt;
+    font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0;
+    background: var(--plum-soft); padding: .2mm 1mm; border-radius: 1mm; color: var(--plum);
+  }
+
+  pre {
+    font-family: 'JetBrains Mono', monospace; font-size: 8.3pt; line-height: 1.42;
+    font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0;
+    background: var(--code-bg); color: var(--code-ink); border-radius: 2mm;
+    padding: 2.6mm 3.5mm; margin: 1.5mm 0 2.5mm; white-space: pre; overflow: hidden;
+    border-left: 1.6mm solid var(--gold); break-inside: avoid;
+  }
+  pre code { background: none; padding: 0; color: inherit; font-size: inherit; }
+  pre .c  { color: #b9a3c6; font-style: italic; }   /* comment */
+  pre .k  { color: #f0c46b; }                        /* keyword */
+  pre .s  { color: #9fd8b5; }                        /* 'L' "text" */
+  pre .n  { color: #f2a37b; }                        /* number */
+  pre.plain { background: #fff8e6; color: var(--ink); border: 0.6pt solid var(--gold-soft); border-left: 1.6mm solid var(--gold); }
+
+  table { width: 100%; border-collapse: collapse; margin: 1.5mm 0 2.5mm; font-size: 10pt; break-inside: avoid; }
+  th {
+    font-family: 'Cinzel', serif; font-weight: 600; font-size: 8pt; letter-spacing: .08em;
+    color: var(--parchment); background: var(--plum); text-align: left; padding: 1.3mm 2.2mm;
+  }
+  td { padding: 1.1mm 2.2mm; border-bottom: 0.5pt solid var(--gold-soft); vertical-align: top; }
+  tr:nth-child(even) td { background: rgba(237,227,239,.55); }
+  td code { font-size: 8.2pt; }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+  .box {
+    border: 0.8pt solid var(--gold); border-radius: 2mm; padding: 2.5mm 3.5mm; margin: 2mm 0;
+    background: rgba(255,255,255,.55); break-inside: avoid;
+  }
+  .box.warn { border-color: var(--warn); background: rgba(143,45,45,.05); }
+  .box.warn .box-title { color: var(--warn); }
+  .box-title { font-family: 'Cinzel', serif; font-weight: 800; font-size: 9.5pt; color: var(--plum); letter-spacing: .06em; margin-bottom: 1mm; }
+  .hint { font-style: italic; color: #5d4a66; }
+  .check { color: var(--gold); font-weight: 600; }
+
+  /* sensor dots for the junction table */
+  .dots { white-space: nowrap; font-size: 0; }
+  .dots i {
+    display: inline-block; width: 3.2mm; height: 3.2mm; margin-right: .9mm; border-radius: .6mm;
+    border: 0.7pt solid var(--plum); vertical-align: middle;
+  }
+  .dots i.b { background: var(--plum); }
+  .ahead { font-size: 9pt; color: #5d4a66; font-style: italic; }
+  .pick { font-family: 'Cinzel', serif; font-weight: 800; color: var(--gold); font-size: 11pt; }
+
+  .steps-table td:first-child { font-family: 'Cinzel', serif; font-weight: 800; color: var(--gold); width: 9mm; text-align: center; }
+  .angle-table td, .angle-table th { text-align: center; }
+  .closing { text-align: center; font-style: italic; color: var(--plum); margin-top: 4mm; font-size: 12pt; }
