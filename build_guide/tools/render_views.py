@@ -3,7 +3,7 @@ import json, subprocess, urllib.parse, sys
 VIEWS = {
   # All top views share one frame: robot front to the right (R=+Z), robot left up (U=+X).
   "board":   dict(parts=["arduino uno", "Sensor Shield"], R=[0,0,1], U=[1,0,0], u=[-42,37], v=[-21,40], s=12),
-  "sensors": dict(parts=["Sensor:"], R=[0,0,1], U=[1,0,0], u=[71,98], v=[-12,35], s=12),
+  "sensors": dict(parts=["Sensor:"], R=[0,0,1], U=[1,0,0], u=[57,87], v=[-14,39], s=12),
   "motorL":  dict(parts=["RIGHT_MOTOR"], R=[0,0,1], U=[1,0,0], u=[-31,37], v=[31,70], s=8),
   "motorR":  dict(parts=["LEFT_MOTOR"],  R=[0,0,1], U=[1,0,0], u=[-31,37], v=[-48,-8], s=8),
   # The driver stands up facing the front: seen from the front, turned so robot-left is up and its top edge faces the Arduino.

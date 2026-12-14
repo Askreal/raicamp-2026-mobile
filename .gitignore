@@ -7,3 +7,5 @@ __pycache__/
 *.pyc
 .venv/
 venv/
+# the 35 MB CAD copy for the build guide; it stays on the shared drive, like robot_design/
+build_guide/*.step

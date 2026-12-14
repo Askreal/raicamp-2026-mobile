@@ -16,7 +16,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 # name: (screen-right axis, screen-up axis, u-range, v-range, px per mm in the PNG), and where it goes
 VIEWS = {
     "board":   dict(R=(0, 0, 1), U=(1, 0, 0), u=(-42, 37), v=(-21, 40), s=12, at=(150, 200), k=0.5),
-    "sensors": dict(R=(0, 0, 1), U=(1, 0, 0), u=(71, 98), v=(-12, 35), s=12, at=(985, 205), k=0.5),
+    "sensors": dict(R=(0, 0, 1), U=(1, 0, 0), u=(57, 87), v=(-14, 39), s=12, at=(978, 205), k=0.5),
     "motorL":  dict(R=(0, 0, 1), U=(1, 0, 0), u=(-31, 37), v=(31, 70), s=8, at=(560, 18), k=0.5),
     "motorR":  dict(R=(0, 0, 1), U=(1, 0, 0), u=(-31, 37), v=(-48, -8), s=8, at=(560, 612), k=0.5),
     "driver":  dict(R=(0, -1, 0), U=(1, 0, 0), u=(-107, -61), v=(-11, 37), s=12, at=(690, 205), k=0.5),
@@ -43,7 +43,7 @@ PIN_Y = 109.6
 A_Z = [-5.9, -3.4, -1.0, 1.5, 4.0]
 D_Z = {5: 13.1, 6: 10.6, 7: 8.2, 8: 3.2, 9: 0.8, 10: -1.7}
 L_X = {"ENA": 11.1, "IN1": 8.55, "IN2": 6.05, "IN3": 3.5, "IN4": 0.95, "ENB": -1.55}
-SENSOR_X = [-6.69, 2.31, 11.31, 20.31, 29.31]   # S1 (robot RIGHT, -X) ... S5 (robot LEFT, +X)
+SENSOR_X = [-8.69, 1.31, 11.31, 21.31, 31.31]   # S1 (robot RIGHT, -X) ... S5 (robot LEFT, +X); 2026-12-14 CAD
 ANALOG_X = {"G": 6.71, "V": 3.96, "S": 1.21}
 
 def analog(i, c): return P("board", ANALOG_X[c], PIN_Y, A_Z[i])
@@ -53,7 +53,7 @@ def term(x): return P("driver", x, 104.2, 41.5)          # L298N power terminal,
 def out(x, y): return P("driver", x, y, 42)
 def sensor_pad(i, c):
     off = {"G": 1.95, "V": 0, "S": -1.95}[c]
-    return P("sensors", SENSOR_X[i] + off, 52, 79.7)
+    return P("sensors", SENSOR_X[i] + off, 50, 68.1)
 SHIELD_VCC = P("board", -15.4, PIN_Y, -18.6)
 SHIELD_GND = P("board", -10.2, PIN_Y, -18.6)
 
@@ -113,7 +113,7 @@ def build():
     out_svg.append('      <text x="%g" y="%g" text-anchor="middle" class="t-title">Line sensors</text>\n' % (sx_ + sw / 2, sy_ - 22))
     out_svg.append('      <text x="%g" y="%g" text-anchor="middle" class="t-small">LEDs face down</text>\n' % (sx_ + sw / 2, sy_ - 7))
     for i in range(5):
-        p = P("sensors", SENSOR_X[i], 52, 92)
+        p = P("sensors", SENSOR_X[i], 50, 80)
         out_svg.append(tag(p[0] + 18, p[1] + 5, "S%d" % (i + 1), cls="tag big"))
     mL = VIEWS["motorL"]["at"]; mR = VIEWS["motorR"]["at"]
     out_svg.append('      <text x="%g" y="%g" class="t-title">LEFT motor</text>\n' % (858, mL[1] + 60))

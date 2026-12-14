@@ -1,6 +1,6 @@
 /* 3D build-step player for the maze robot.
 * Loads robot.json (part manifest) + robot.b64.txt (base64 of: int16 positions in 0.01 mm, uint16/uint32 indices)
- * exported from robot_design/Line_Maze_v2.step by the CAD exporter.
+ * exported from Line_maze_final_v2.step (2026-12-14 CAD) by tools/export_step.py (names mapped to the ones used below).
  * CAD frame: Y up, +Z = robot front, +X = robot LEFT (seen from behind). Floor at y = 41.1 mm.
  */
 (function () {
@@ -15,13 +15,13 @@
     { cam: 'iso' },                                                            // 0 overview
     { base: ['Component8'], add: [['Component11', [0, 50, 0]], ['LEFT_MOTOR', [-40, 40, 0]], ['RIGHT_MOTOR', [40, 40, 0]]], cam: 'iso' },
     { add: [['Component13', [0, -35, 0]], ['M3 Dome Nut', [0, -55, 0]]], cam: 'below' },
-    { add: [['Sensor:', [0, -30, 25]]], cam: 'sensors', labels: true },
+    { add: [['Temp', [0, -30, 25]], ['Sensor:', [0, -30, 25]]], cam: 'sensors', labels: true },
     { add: [['Component12', [0, 50, 0]], ['L298N Driver', [0, 80, 0]]], cam: 'front' },
     { add: [['Component14', [0, 60, 0]]], cam: 'iso' },
     { add: [['Component9', [0, 0, -60]], ['BATTERY', [0, 0, -90]]], cam: 'rear' },
     { add: [['Component10', [0, 130, 0]], ['arduino uno', [0, 160, 0]]], pose: { 'Component10': LIFT, 'arduino uno': LIFT, 'BOLT-uno': LIFT, 'NUT-uno': LIFT }, cam: 'above' },
     { add: [['Sensor Shield', [0, 120, 0]]], pose: { 'Component10': LIFT, 'arduino uno': LIFT, 'Sensor Shield': LIFT, 'BOLT-uno': LIFT, 'NUT-uno': LIFT }, cam: 'above' },
-    { hl: ['Component10', 'arduino uno', 'Sensor Shield'], cam: 'top' },
+    { add: [['Button Module', [0, 60, 0]], ['Lock_button', [0, 60, 0]]], hl: ['Component10', 'arduino uno', 'Sensor Shield'], cam: 'top' },
     { add: [['LEFT_WHEEL', [-60, 0, 0]], ['RIGHT_WHEEL', [60, 0, 0]]], cam: 'side' }
   ];
   // Camera presets in robot-centred coordinates (origin = floor under the robot's middle)
@@ -52,7 +52,7 @@
     { g: 'motor',  step: 1, a: 'x', at: [[64.92, 1.77], [82.42, 1.77]], head: 60.0, dir: -1, len: 30, nut: 35.2 },
     { g: 'holder', step: 1, a: 'y', at: [[-7.58, -10.23], [30.2, -10.23], [-7.58, 13.77], [30.2, 13.77]], head: 54.42, dir: 1, len: 12, nut: 62.42 },
     { g: 'skid',   step: 2, a: 'y', at: [[-30, -48.83], [52.62, -48.83], [-42.38, 81.17], [65, 81.17]], head: 57.42, dir: -1, len: 15, nut: null },
-    { g: 'sensor', step: 3, a: 'y', at: [[29.31, 83.27], [20.31, 83.27], [11.31, 83.27], [2.31, 83.27], [-6.69, 83.27]], head: 57.42, dir: -1, len: 12, nut: 52.42 },
+    { g: 'sensor', step: 3, a: 'y', at: [[31.31, 71.6], [21.31, 71.6], [11.31, 71.6], [1.31, 71.6], [-8.69, 71.6]], head: 57.42, dir: -1, len: 12, nut: 50.42 },
     { g: 'drvbase', step: 4, a: 'y', at: [[-5.73, 30.89], [30.97, 30.89]], head: 54.42, dir: 1, len: 12, nut: 60.42 },
     { g: 'drv',    step: 4, a: 'z', at: [[-5.73, 65.82], [30.97, 65.82]], head: 40.57, dir: -1, len: 12, nut: 36.37 },
     { g: 'tower',  step: 5, a: 'y', at: [[-31.88, -41.06], [54.5, -41.06], [-31.88, 42.61], [54.5, 42.61]], head: 54.42, dir: 1, len: 12, nut: null },
@@ -140,8 +140,8 @@
     var at = [48 - 24 * i, 0, i % 2 ? 140 : 116];
     var s = makeLabel('S' + (5 - i), at, 0.042);
     s.visible = false;
-    // thin leader line from the tag down to its sensor (sensor centres at x = 18 - 9i)
-    var g = new T.BufferGeometry().setFromPoints([new T.Vector3(18 - 9 * i, 6, 86), new T.Vector3(at[0], 0, at[2] - 6)]);
+    // thin leader line from the tag down to its sensor (sensor centres at x = 20 - 10i, 10 mm pitch)
+    var g = new T.BufferGeometry().setFromPoints([new T.Vector3(20 - 10 * i, 4, 74.4), new T.Vector3(at[0], 0, at[2] - 6)]);
     var l = new T.Line(g, new T.LineBasicMaterial({ color: 0x1F6FEB, depthTest: false, transparent: true }));
     l.renderOrder = 9; l.visible = false; scene.add(l); leaders.push(l);
     return s;

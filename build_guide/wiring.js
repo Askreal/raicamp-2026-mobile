@@ -23,7 +23,7 @@
   var A_Z = [-5.9, -3.4, -1.0, 1.5, 4.0];
   var D_Z = { 5: 13.1, 6: 10.6, 7: 8.2, 8: 3.2, 9: 0.8, 10: -1.7 };
   var L_X = { ENA: 11.1, IN1: 8.55, IN2: 6.05, IN3: 3.5, IN4: 0.95, ENB: -1.55 };
-  var SENSOR_X = [-6.69, 2.31, 11.31, 20.31, 29.31];   // S1 (robot RIGHT, -X) ... S5 (robot LEFT, +X)
+  var SENSOR_X = [-8.69, 1.31, 11.31, 21.31, 31.31];   // S1 (robot RIGHT, -X) ... S5 (robot LEFT, +X); 10 mm pitch in the 2026-12-14 CAD
   var C = { gnd: '--w-gnd', vcc: '--w-vcc', sig: '--w-sig', ctl: '--w-ctl', mot: '--w-mot' };
 
   function v(a) { return new T.Vector3(a[0], a[1], a[2]); }
@@ -33,7 +33,7 @@
   SENSOR_X.forEach(function (sx, i) {
     var z = A_Z[i], mx = (sx + 4) / 2;
     var strands = [['gnd', 6.71, 1.3], ['vcc', 3.96, 0], ['sig', 1.21, -1.3]].map(function (s) {
-      return { color: s[0], pts: [[sx + s[2] * 1.5, 52, 79.7], [sx + s[2] * 1.5, 53, 72], [sx + s[2], 62, 69], [sx + s[2], 100, 70], [mx + s[2], 124, 50], [s[1], 120, z], [s[1], PIN_Y, z]] };
+      return { color: s[0], pts: [[sx + s[2] * 1.5, 50, 68.1], [sx + s[2] * 1.5, 51, 60.4], [sx + s[2], 60, 58.4], [sx + s[2], 98, 58.4], [mx + s[2], 124, 50], [s[1], 120, z], [s[1], PIN_Y, z]] };
     });
     WIRES.push({ id: 's' + (i + 1), strands: strands, cam: 'sensors',
       labels: [['S' + (i + 1), [sx, 44, 82]], ['A' + i, [3.96, 126, z]]] });
@@ -88,7 +88,7 @@
   function cssVar(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
 
   // parts drawn see-through so the wires stay visible
-  var GHOST = ['Component8', 'Component9', 'Component10', 'Component11', 'Component12', 'Component13', 'Component14', 'M3 Dome Nut', 'LEFT_WHEEL', 'RIGHT_WHEEL', 'arduino uno'];
+  var GHOST = ['Component8', 'Component9', 'Component10', 'Component11', 'Component12', 'Component13', 'Component14', 'Temp', 'M3 Dome Nut', 'LEFT_WHEEL', 'RIGHT_WHEEL', 'arduino uno'];
   function isGhost(n) { return GHOST.some(function (k) { return n.indexOf(k) === 0; }); }
 
   var wires = [], labelSprites = [], selected = null;

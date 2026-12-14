@@ -99,14 +99,48 @@ roots = Sequence_TDF_Label(); ST.GetFreeShapes(roots)
 root = roots.Value(1)
 comps = Sequence_TDF_Label(); XCAFDoc_ShapeTool.GetComponents_s(root, comps, False)
 
-parts = []
-blob = bytearray()
-tot_tris = 0
+# The 2026-12-14 CAD (Line_maze_final_v2) groups some parts inside two sub-assemblies.
+# Open these up so each motor, wheel, nut and tower becomes its own part again.
+FLATTEN = ("MotorCOMP", "pole")
+# The viewer (viewer.js, wiring.js) knows parts by their old names. Map the new names to them.
+RENAME = {"Body1 (4)": "Component8",      # bottom plate
+          "Lock_batt": "Component9",      # battery cradle
+          "Component76": "Component10",   # top plate
+          "Lock_motor": "Component11",    # motor holder
+          "Lock_drive": "Component12",    # L298N holder
+          "Button Module v1": "Button Module v1",
+          "Temp": "Temp"}                 # sensor bar (new in this CAD)
+
+def rename(pname):
+    base, _, num = pname.partition(":")
+    base = RENAME.get(base, base)
+    return base + (":" + num if num else "")
+
+# Build the list of (part name, items) pairs: one per top-level part, or one per child of a flattened one
+sources = []
 for i in range(1, comps.Length() + 1):
     lab = comps.Value(i)
     pname = name(lab)
-    items = []
-    leaves(lab, TopLoc_Location(), None, items)
+    base = pname.partition(":")[0]
+    if base in FLATTEN:
+        target = TDF_Label()
+        XCAFDoc_ShapeTool.GetReferredShape_s(lab, target)
+        kids = Sequence_TDF_Label(); XCAFDoc_ShapeTool.GetComponents_s(target, kids, False)
+        here = TopLoc_Location().Multiplied(XCAFDoc_ShapeTool.GetLocation_s(lab))
+        for k in range(1, kids.Length() + 1):
+            kitems = []
+            leaves(kids.Value(k), here, None, kitems)
+            sources.append((name(kids.Value(k)), kitems))
+    else:
+        kitems = []
+        leaves(lab, TopLoc_Location(), None, kitems)
+        sources.append((pname, kitems))
+
+parts = []
+blob = bytearray()
+tot_tris = 0
+for src_name, items in sources:
+    pname = rename(src_name)
     groups = {}
     elec = any(k in pname for k in ("Shield", "arduino", "L298N Driver"))
     lin, ang, minsize = (0.9, 1.0, 2.2) if elec else (LIN, 0.5, 1.2)
