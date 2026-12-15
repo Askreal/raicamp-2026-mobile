@@ -180,13 +180,13 @@
   }
   function switchMeshes() {
     // Not in the CAD: a simple SPST rocker switch spliced into the battery + lead, behind the battery
-    var body = new T.Mesh(new T.BoxGeometry(8, 9, 12), new T.MeshStandardMaterial({ color: 0x2A2D31, roughness: 0.6 }));
-    body.position.set(46, 61.9, -44.5);   // sits on the base plate (top at y 57.4)
-    var rocker = new T.Mesh(new T.BoxGeometry(6, 2.5, 8), new T.MeshStandardMaterial({ color: 0xC62828, roughness: 0.4 }));
-    rocker.position.set(46, 67.4, -44.5); rocker.rotation.z = 0.35;   // rocker tilted up: switch ON
+    var body = new T.Mesh(new T.BoxGeometry(12, 5, 8), new T.MeshStandardMaterial({ color: 0x2A2D31, roughness: 0.6 }));
+    body.position.set(46, 59.9, -44.5);   // lies flat on the base plate (top at y 57.4)
+    var rocker = new T.Mesh(new T.BoxGeometry(8, 1.5, 5), new T.MeshStandardMaterial({ color: 0xC62828, roughness: 0.4 }));
+    rocker.position.set(46, 62.6, -44.5); rocker.rotation.z = 0.2;   // rocker lying on top, tipped slightly: switch ON
     var metal = new T.MeshStandardMaterial({ color: 0xB8BEC4, metalness: 0.6, roughness: 0.3 });
-    var t1 = new T.Mesh(new T.BoxGeometry(3, 3, 3), metal); t1.position.set(40.5, 61.9, -44.5);   // + lead side
-    var t2 = new T.Mesh(new T.BoxGeometry(3, 3, 3), metal); t2.position.set(51.5, 61.9, -44.5);   // to 12V side
+    var t1 = new T.Mesh(new T.BoxGeometry(3, 3, 3), metal); t1.position.set(39.5, 59.9, -44.5);   // + lead side
+    var t2 = new T.Mesh(new T.BoxGeometry(3, 3, 3), metal); t2.position.set(52.5, 59.9, -44.5);   // to 12V side
     return [body, rocker, t1, t2];
   }
   var AX = { x: new T.Vector3(1, 0, 0), y: new T.Vector3(0, 1, 0), z: new T.Vector3(0, 0, 1) };

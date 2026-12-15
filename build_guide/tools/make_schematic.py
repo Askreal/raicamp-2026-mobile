@@ -41,6 +41,7 @@ def size(view):
 # ---- pins (CAD mm, same numbers as wiring.js) ----
 PIN_Y = 109.6
 A_Z = [-5.9, -3.4, -1.0, 1.5, 4.0]
+SENS_A = [4, 3, 2, 1, 0]   # sensor S1..S5 -> analog pin A4..A0 (S5 on A0, S1 on A4)
 D_Z = {2: 20.5, 3: 18.0, 4: 15.6, 5: 13.1, 6: 10.6, 7: 8.2, 8: 3.23}   # pin map of the final firmware; D3 is estimated (no D3 row in the CAD)
 L_X = {"ENA": 11.1, "IN1": 8.55, "IN2": 6.05, "IN3": 3.5, "IN4": 0.95, "ENB": -1.55}
 SENSOR_X = [-8.69, 1.31, 11.31, 21.31, 31.31]   # S1 (robot RIGHT, -X) ... S5 (robot LEFT, +X); 2026-12-14 CAD
@@ -127,7 +128,7 @@ def build():
     OFF = {"G": -2.6, "V": 0.0, "S": 2.6}
     for i in range(5):
         pg, ps = sensor_pad(i, "G"), sensor_pad(i, "S")
-        ag, as_ = analog(i, "G"), analog(i, "S")
+        ag, as_ = analog(SENS_A[i], "G"), analog(SENS_A[i], "S")
         start_x = pg[0] - 7                       # left edge of the sensor plug
         mid_y = sensor_pad(i, "V")[1]
         xa = pg[0] - 30 - 10 * i                  # S5 (top of the map) turns down furthest left
@@ -141,7 +142,7 @@ def build():
                             path((start_x, mid_y + o), (xa + o, mid_y + o), (xa + o, ly + o), (rx - o, ly + o), (rx - o, plug_bottom))))
         plugs = ('<rect class="plug" x="%g" y="%g" width="12" height="%g" rx="2"/>' % (pg[0] - 6, pg[1] - 7, ps[1] - pg[1] + 14) +
                  '<rect class="plug" x="%g" y="%g" width="11" height="%g" rx="2"/>' % (ag[0] - 5.5, ag[1] - 7, as_[1] - ag[1] + 15))
-        out_svg.append(wire("s%d" % (i + 1), strands, "Sensor S%d to A%d (G, V, S)" % (i + 1, i)).replace("</g>\n", plugs + "</g>\n"))
+        out_svg.append(wire("s%d" % (i + 1), strands, "Sensor S%d to A%d (G, V, S)" % (i + 1, SENS_A[i])).replace("</g>\n", plugs + "</g>\n"))
     a0, a4 = analog(0, "V"), analog(4, "V")
     out_svg.append(tag(a0[0] - 12, a0[1] + 4, "A0", anchor="end", cls="tag pin"))
     out_svg.append(tag(a4[0] + 12, a4[1] + 4, "A4", anchor="start", cls="tag pin"))
