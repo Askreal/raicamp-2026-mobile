@@ -41,7 +41,7 @@ def size(view):
 # ---- pins (CAD mm, same numbers as wiring.js) ----
 PIN_Y = 109.6
 A_Z = [-5.9, -3.4, -1.0, 1.5, 4.0]
-D_Z = {2: 20.5, 3: 18.0, 4: 15.6, 5: 13.1, 6: 10.6, 7: 8.2}   # pin map of the final firmware; D3 is estimated (no D3 row in the CAD)
+D_Z = {2: 20.5, 3: 18.0, 4: 15.6, 5: 13.1, 6: 10.6, 7: 8.2, 8: 3.23}   # pin map of the final firmware; D3 is estimated (no D3 row in the CAD)
 L_X = {"ENA": 11.1, "IN1": 8.55, "IN2": 6.05, "IN3": 3.5, "IN4": 0.95, "ENB": -1.55}
 SENSOR_X = [-8.69, 1.31, 11.31, 21.31, 31.31]   # S1 (robot RIGHT, -X) ... S5 (robot LEFT, +X); 2026-12-14 CAD
 ANALOG_X = {"G": 6.71, "V": 3.96, "S": 1.21}
@@ -199,20 +199,25 @@ def build():
     out_svg.append(wire("bat", bat, "Battery + through the switch to L298N 12V"))
     out_svg.append(wire("batg", batg, "Battery - to L298N GND"))
 
-    # ---- START switch (logic switch module, on the top plate): D2 S pin and its G (GND) pin, both on the shield's D2 row ----
-    S2 = P("board", 15.21, PIN_Y, 20.5)     # D2 signal pin
-    G2 = P("board", 20.71, PIN_Y, 20.5)     # D2 row GND pin
-    sw_x, sw_y, sw_w, sw_h = 290, 92, 92, 26
+    # ---- START switch: 3-pin module (S signal, + 5V, - GND) on the shield's D8 row: S, V (5V), G pins ----
+    S8 = P("board", 15.21, PIN_Y, 3.23)    # D8 signal pin
+    V8 = P("board", 17.96, PIN_Y, 3.23)    # 5V pin of the same row
+    G8 = P("board", 20.71, PIN_Y, 3.23)    # GND pin of the same row
+    box_x, box_y, box_w, box_h = 104, 500, 92, 26   # rear-right of the top plate: left (rear) side of the map, bottom (right) edge
     out_svg.append('      <rect class="box" x="%g" y="%g" width="%g" height="%g" rx="5"/>\n'
                    '      <text x="%g" y="%g" text-anchor="middle" class="t-small">START switch</text>\n'
-                   % (sw_x, sw_y, sw_w, sw_h, sw_x + sw_w / 2, sw_y + 17))
-    sig_end = (sw_x + sw_w, sw_y + 13)        # right side of the switch
-    gnd_end = (sw_x + sw_w / 2, sw_y + sw_h)   # bottom of the switch
-    s_path = path(S2, (S2[0] + 27, S2[1]), (S2[0] + 27, sig_end[1]), sig_end)
-    g_path = path(G2, (G2[0] - 15, G2[1]), (G2[0] - 15, gnd_end[1] + 14), (gnd_end[0], gnd_end[1] + 14), gnd_end)
-    out_svg.append(wire("start", [("c-sig", s_path), ("c-gnd", g_path)], "Start switch: D2 to one side, GND to the other side"))
-    out_svg.append(tag(S2[0] + 8, S2[1] + 4, "D2", anchor="start", cls="tag pin side"))
-    out_svg.append(tag(G2[0] + 8, G2[1] + 4, "GND", anchor="start", cls="tag pin side"))
+                   % (box_x, box_y, box_w, box_h, box_x + box_w / 2, box_y + 17))
+    # module pins along the bottom edge: G at the left, then 5V, then S at the right
+    tG, tV, tS = (box_x + 22, box_y + box_h), (box_x + 46, box_y + box_h), (box_x + 70, box_y + box_h)
+    # lanes and lanes' heights are chosen so no two wires cross
+    g_path = path(G8, (G8[0] + 12, G8[1]), (G8[0] + 12, 578), (tG[0], 578), (tG[0], tG[1] + 2), tG)
+    v_path = path(V8, (V8[0] + 12, V8[1]), (V8[0] + 12, 584), (tV[0], 584), (tV[0], tV[1] + 2), tV)
+    s_path = path(S8, (S8[0] + 12, S8[1]), (S8[0] + 12, 590), (tS[0], 590), (tS[0], tS[1] + 2), tS)
+    out_svg.append(wire("start", [("c-gnd", g_path), ("c-vcc", v_path), ("c-sig", s_path)],
+                        "Start switch: S to D8 signal, + to the 5V pin, - to GND"))
+    out_svg.append(tag(S8[0] + 8, S8[1] + 4, "D8", anchor="start", cls="tag pin side"))
+    out_svg.append(tag(V8[0] + 8, V8[1] + 4, "5V", anchor="start", cls="tag pin side"))
+    out_svg.append(tag(G8[0] + 8, G8[1] + 4, "GND", anchor="start", cls="tag pin side"))
     out_svg.append('    </svg>\n')
     return "".join(out_svg)
 

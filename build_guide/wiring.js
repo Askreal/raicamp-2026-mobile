@@ -21,7 +21,7 @@
 
   var PIN_Y = 109.6, TIP_L = 48.6;
   var A_Z = [-5.9, -3.4, -1.0, 1.5, 4.0];
-  var D_Z = { 2: 20.5, 3: 18.0, 4: 15.6, 5: 13.1, 6: 10.6, 7: 8.2 };   // final firmware pins; D3 estimated
+  var D_Z = { 2: 20.5, 3: 18.0, 4: 15.6, 5: 13.1, 6: 10.6, 7: 8.2, 8: 3.23 };   // final firmware pins; D3 estimated
   var L_X = { ENA: 11.1, IN1: 8.55, IN2: 6.05, IN3: 3.5, IN4: 0.95, ENB: -1.55 };
   var SENSOR_X = [-8.69, 1.31, 11.31, 21.31, 31.31];   // S1 (robot RIGHT, -X) ... S5 (robot LEFT, +X); 10 mm pitch in the 2026-12-14 CAD
   var C = { gnd: '--w-gnd', vcc: '--w-vcc', sig: '--w-sig', ctl: '--w-ctl', mot: '--w-mot' };
@@ -54,10 +54,12 @@
     strands: [{ color: 'vcc', pts: [[15, 104.2, 41.5], [15, 114, 41], [0, 126, 10], [-15.4, 118, -26], [-15.4, 105, -24], [-15.4, 104.5, -18.6]] }] });
   WIRES.push({ id: 'gnd', cam: 'power', labels: [['L298N GND', [22, 116, 50]], ['GND', [-10.2, 112, -24]]],
     strands: [{ color: 'gnd', pts: [[20, 104.2, 41.5], [20, 116, 41], [5, 129, 10], [-10.2, 120, -27], [-10.2, 105, -24], [-10.2, 104.5, -18.6]] }] });
-  // START switch (logic switch module on the top plate): wired between the D2 row's S pin and its G (GND) pin
-  WIRES.push({ id: 'start', cam: 'control', labels: [['D2 start', [22, 124, 20.5]], ['START switch', [50, 106, -30]]],
-    strands: [{ color: 'sig', pts: [[15.21, PIN_Y, 20.5], [15.21, 118, 20.5], [30, 122, 4], [40, 118, -20], [46, 104, -28], [46, 99.5, -30]] },
-              { color: 'gnd', pts: [[20.71, PIN_Y, 20.5], [20.71, 116, 20.5], [34, 120, 6], [50, 112, -14], [52, 104, -20], [52, 99.5, -22]] }] });
+  // START switch: 3-pin module (S signal, + 5V, - GND) plugged into the shield's D8 row (S, V = 5V, G pins).
+  // Rear-right corner of the top plate: rear = -Z, right = -X. Module pin positions are estimates (verify on screen).
+  WIRES.push({ id: 'start', cam: 'control', labels: [['D8 start', [22, 124, 3.23]], ['START switch', [-18, 106, -30]]],
+    strands: [{ color: 'sig', pts: [[15.21, PIN_Y, 3.23], [15.21, 120, 3.23], [5, 124, -4], [-10, 118, -18], [-20, 104, -24], [-22, 99.4, -26]] },
+              { color: 'vcc', pts: [[17.96, PIN_Y, 3.23], [17.96, 122, 3.23], [3, 126, -2], [-8, 118, -14], [-18, 104, -22], [-18, 99.4, -26]] },
+              { color: 'gnd', pts: [[20.71, PIN_Y, 3.23], [20.71, 116, 3.23], [0, 120, 0], [-4, 112, -10], [-14, 104, -18], [-14, 99.4, -26]] }] });
   WIRES.push({ id: 'bat', cam: 'battery', labels: [['battery +', [40, 92, -56]], ['switch', [62, 72, -40]], ['12V', [25, 112, 46]]],
     strands: [{ color: 'vcc', pts: [[35.5, 78, -44.5], [40, 78, -44.5], [52, 78, -44.5], [60, 92, -10], [38, 114, 32], [25, 110, 41.5], [25, 104.2, 41.5]] }] });
   WIRES.push({ id: 'batg', cam: 'battery', labels: [['battery -', [40, 60, -56]], ['GND', [20, 96, 52]]],
