@@ -191,8 +191,8 @@ def build():
                    '      <text x="56" y="393" text-anchor="middle" class="t-small">2S 7.4 V</text>\n'
                    '      <text x="36" y="320" text-anchor="middle" class="t-pin">+</text>\n'
                    '      <text x="76" y="320" text-anchor="middle" class="t-pin">&#8722;</text>\n'
-                   '      <rect class="box" x="14" y="226" width="44" height="26" rx="5"/>\n'
-                   '      <text x="36" y="243" text-anchor="middle" class="t-small">switch</text>\n')
+                   '      <rect class="box" x="14" y="226" width="130" height="26" rx="5"/>\n'
+                   '      <text x="79" y="243" text-anchor="middle" class="t-small">POWER switch (SPST)</text>\n')
     bat = [("c-vcc thick", path((36, 300), (36, 252))),
            ("c-vcc thick", path((36, 226), (36, 158), (t12[0] - 7, 158), (t12[0] - 7, t12[1]), t12))]
     batg = [("c-gnd thick", path((76, 300), (76, 166), (tg[0] - 12, 166), (tg[0] - 12, tg[1] + 4), (tg[0], tg[1] + 4)))]
