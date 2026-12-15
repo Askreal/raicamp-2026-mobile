@@ -32,9 +32,9 @@ Final bill of materials: the `new_version_components` tab of the budget sheet (G
 - The Sensor Shield's POWER and ANALOG IN headers are bare pads with no pins on top, so power goes into its blue **VCC/GND screw terminal**, and the **SEL** jumper must stay on.
 - Staff pre-do: soldering the motor wires and splicing the switch. Campers do everything else.
 
-**Pin map v1** (single source; every sketch uses it):
-- Sensors S1 (**right**) to S5 (**left**) → `A0`–`A4`. Seen from behind the robot the order is S5 S4 S3 S2 S1. Changed on 2026-11-29 to match how the prototype was wired. In code, line position 0 = under S1 (right) and 4000 = under S5 (left).
-- L298N `ENA IN1 IN2 IN3 IN4 ENB` → `D5 D6 D7 D8 D9 D10`. This matches the header order so wires never cross. ENA and ENB are PWM; their jumper caps get removed.
+**Pin map (final firmware, 2026-12-15)** (single source; the final firmware in `firmware/final_version/` uses it):
+- Sensors S1 (**right**) to S5 (**left**) → `A0`–`A4`. Seen from behind the robot the order is S5 S4 S3 S2 S1. Changed on 2026-11-29 to match how the prototype was wired. In the final firmware the array is `{A4, A3, A2, A1, A0}`, so index 0 = S5 (left) and line position 0 = under S5 (left), 4000 = under S1 (right).
+- L298N `ENA IN1 IN2 IN3 IN4 ENB` → `D5 D2 D3 D4 D7 D6`. ENA and ENB are PWM; their jumper caps get removed. The jumper order does not match the header order, so the wires cross.
 - Left motor → OUT1/OUT2, right motor → OUT3/OUT4. "Forward" = IN1 HIGH/IN2 LOW (left) and IN3 HIGH/IN4 LOW (right). A wheel that runs backward gets its wires swapped; the code never changes.
 - Power: LiPo + → switch → L298N `12V`, LiPo − → L298N `GND`. L298N `5V` (5V jumper on) → shield `VCC` screw terminal, and L298N `GND` → shield `GND` screw terminal. SEL jumper stays on.
 

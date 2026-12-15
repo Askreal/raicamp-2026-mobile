@@ -41,7 +41,7 @@ def size(view):
 # ---- pins (CAD mm, same numbers as wiring.js) ----
 PIN_Y = 109.6
 A_Z = [-5.9, -3.4, -1.0, 1.5, 4.0]
-D_Z = {5: 13.1, 6: 10.6, 7: 8.2, 8: 3.2, 9: 0.8, 10: -1.7}
+D_Z = {2: 20.5, 3: 18.0, 4: 15.6, 5: 13.1, 6: 10.6, 7: 8.2}   # pin map of the final firmware; D3 is estimated (no D3 row in the CAD)
 L_X = {"ENA": 11.1, "IN1": 8.55, "IN2": 6.05, "IN3": 3.5, "IN4": 0.95, "ENB": -1.55}
 SENSOR_X = [-8.69, 1.31, 11.31, 21.31, 31.31]   # S1 (robot RIGHT, -X) ... S5 (robot LEFT, +X); 2026-12-14 CAD
 ANALOG_X = {"G": 6.71, "V": 3.96, "S": 1.21}
@@ -147,7 +147,7 @@ def build():
     out_svg.append(tag(a4[0] + 12, a4[1] + 4, "A4", anchor="start", cls="tag pin"))
 
     # ---- control wires D5..D10 -> ENA..ENB ----
-    names = [(5, "ENA", "ena"), (6, "IN1", "in1"), (7, "IN2", "in2"), (8, "IN3", "in3"), (9, "IN4", "in4"), (10, "ENB", "enb")]
+    names = [(5, "ENA", "ena"), (2, "IN1", "in1"), (3, "IN2", "in2"), (4, "IN3", "in3"), (7, "IN4", "in4"), (6, "ENB", "enb")]
     for k, (n, hn, wid) in enumerate(names):
         a = dpin(n); b = header(hn)
         ly = a[1] + 9 + 6 * k            # D5 turns first, D10 last: no crossings in the D row
@@ -155,7 +155,7 @@ def build():
         tx = [649, 640, 613, 622, 631, 604][k]
         out_svg.append(wire(wid, [("c-ctl", path(a, (a[0], ly), (tx, ly), (tx, b[1]), b))], "D%d to %s" % (n, hn)))
         out_svg.append(tag(b[0] + 26, b[1] + 5, hn, anchor="start", cls="tag pin side"))
-    for n in [5, 10]:
+    for n in [5, 6]:
         a = dpin(n)
         out_svg.append(tag(a[0], a[1] - 44, "D%d" % n, cls="tag pin"))
 

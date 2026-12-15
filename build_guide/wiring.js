@@ -3,7 +3,7 @@
  * CAD frame: Y up, +Z = robot front, +X = robot LEFT. All pin coordinates below are CAD world mm.
  *
  * Pin positions come from the STEP file:
- *  - Shield digital G-V-S block: columns G x=20.71, V 17.96, S 15.21; rows (z) D10 -1.7, D9 0.8, D8 3.2, D7 8.2, D6 10.6, D5 13.1
+ *  - Shield digital G-V-S block: columns G x=20.71, V 17.96, S 15.21; rows (z) D7 8.2, D6 10.6, D5 13.1, D4 15.6, D3 18.0 (estimated), D2 20.5
  *  - Shield analog G-V-S block: columns G x=6.71, V 3.96, S 1.21; rows (z) A0 -5.9, A1 -3.4, A2 -1.0, A3 1.5, A4 4.0
  *  - Shield VCC/GND screw terminal: openings face the rear at z -18.6; VCC x -15.4, GND x -10.2; SEL jumper at x -5.8
  *  - L298N control row (pins face the front): ENA x 11.1, IN1 8.55, IN2 6.05, IN3 3.5, IN4 0.95, ENB -1.55
@@ -21,7 +21,7 @@
 
   var PIN_Y = 109.6, TIP_L = 48.6;
   var A_Z = [-5.9, -3.4, -1.0, 1.5, 4.0];
-  var D_Z = { 5: 13.1, 6: 10.6, 7: 8.2, 8: 3.2, 9: 0.8, 10: -1.7 };
+  var D_Z = { 2: 20.5, 3: 18.0, 4: 15.6, 5: 13.1, 6: 10.6, 7: 8.2 };   // final firmware pins; D3 estimated
   var L_X = { ENA: 11.1, IN1: 8.55, IN2: 6.05, IN3: 3.5, IN4: 0.95, ENB: -1.55 };
   var SENSOR_X = [-8.69, 1.31, 11.31, 21.31, 31.31];   // S1 (robot RIGHT, -X) ... S5 (robot LEFT, +X); 10 mm pitch in the 2026-12-14 CAD
   var C = { gnd: '--w-gnd', vcc: '--w-vcc', sig: '--w-sig', ctl: '--w-ctl', mot: '--w-mot' };
@@ -38,7 +38,7 @@
     WIRES.push({ id: 's' + (i + 1), strands: strands, cam: 'sensors',
       labels: [['S' + (i + 1), [sx, 44, 82]], ['A' + i, [3.96, 126, z]]] });
   });
-  [['ena', 5, 'ENA'], ['in1', 6, 'IN1'], ['in2', 7, 'IN2'], ['in3', 8, 'IN3'], ['in4', 9, 'IN4'], ['enb', 10, 'ENB']].forEach(function (c, i) {
+  [['ena', 5, 'ENA'], ['in1', 2, 'IN1'], ['in2', 3, 'IN2'], ['in3', 4, 'IN3'], ['in4', 7, 'IN4'], ['enb', 6, 'ENB']].forEach(function (c, i) {
     var z = D_Z[c[1]], lx = L_X[c[2]];
     WIRES.push({ id: c[0], cam: 'control',
       strands: [{ color: 'ctl', pts: [[15.21, PIN_Y, z], [15.21, 117 + i, z + 4], [(15.21 + lx) / 2, 119 + i, 38], [lx, 110, 56], [lx, 102, 52], [lx, 102, TIP_L]] }],
