@@ -1,4 +1,6 @@
+<!DOCTYPE html>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Maze Familiar Spellbook</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -239,7 +241,6 @@ html { scroll-behavior: smooth; }
   <p class="eyebrow">RAI CAMP 2026 · Mobile workshop · Day 1</p>
   <h1>Summon Your Maze Familiar</h1>
   <p class="lede">Every wizard needs a familiar. Today your team builds one: a small robot that follows a black line. Keep it safe, because tomorrow it races through the enchanted maze. Work through the four chapters in order: gather the parts, assemble the body, weave the wires, then check it. Tick each step when it's done.</p>
-  <p class="draft"><b>Staff draft.</b> The 3D steps come from the CAD file, but the CAD has no screws, so the screw counts are guesses. Check them against one test build before campers use this page.</p>
 </header>
 
 <nav class="bar" aria-label="Sections">
@@ -477,7 +478,7 @@ html { scroll-behavior: smooth; }
   <h3>Simple map of all connections</h3>
   <div class="diagram-box">
     <svg class="diagram real" id="diagram" viewBox="0 0 1160 770" role="img" aria-labelledby="dg-title">
-      <title id="dg-title">Wiring map drawn on the real boards from the CAD model, seen from above with the robot front to the right: five sensors to A0-A4, D5-D10 to the L298N control pins, motors to OUT1-OUT4, battery through the switch to 12V and GND, and L298N 5V and GND to the shield VCC/GND screw terminal.</title>
+      <title id="dg-title">Wiring map drawn on the real boards from the CAD model, seen from above with the robot front to the right: five sensors to A0-A4 (S5 on A0, S1 on A4), D5, D2, D3, D4, D7, D6 to the L298N ENA, IN1, IN2, IN3, IN4, ENB pins, motors to OUT1-OUT4, battery through the switch to 12V and GND, and L298N 5V and GND to the shield VCC/GND screw terminal.</title>
       <image href="schem/motorL.png" x="560" y="18" width="272" height="156"/>
       <image href="schem/motorR.png" x="560" y="612" width="272" height="160"/>
       <image href="schem/board.png" x="150" y="200" width="474" height="366"/>
@@ -622,7 +623,7 @@ html { scroll-behavior: smooth; }
 </section>
 
 <footer>
-  Pin map v1: sensors S5 (left) on A0 … S1 (right) on A4 · driver D5–D10 (ENA, IN1, IN2, IN3, IN4, ENB) · power from the L298N 5V into the shield's VCC terminal. The Day 2 code uses the same pins.
+  Pin map: sensors S5 (left) on A0 … S1 (right) on A4 · driver ENA D5, IN1 D2, IN2 D3, IN3 D4, IN4 D7, ENB D6 · start switch on D8 · power from the L298N 5V into the shield's VCC terminal.
 </footer>
 
 </div>

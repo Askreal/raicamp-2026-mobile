@@ -96,7 +96,7 @@ def build():
     W, H = 1160, 770
     out_svg.append('    <svg class="diagram real" id="diagram" viewBox="0 0 %d %d" role="img" aria-labelledby="dg-title">\n' % (W, H))
     out_svg.append('      <title id="dg-title">Wiring map drawn on the real boards from the CAD model, seen from above with the robot front to the right: '
-                   'five sensors to A0-A4, D5-D10 to the L298N control pins, motors to OUT1-OUT4, battery through the switch to 12V and GND, '
+                   'five sensors to A0-A4 (S5 on A0, S1 on A4), D5, D2, D3, D4, D7, D6 to the L298N ENA, IN1, IN2, IN3, IN4, ENB pins, motors to OUT1-OUT4, battery through the switch to 12V and GND, '
                    'and L298N 5V and GND to the shield VCC/GND screw terminal.</title>\n')
     # pictures
     for name in ["motorL", "motorR", "board", "driver", "sensors"]:
