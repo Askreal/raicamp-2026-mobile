@@ -229,9 +229,6 @@
       });
       robot.add(g);
     });
-    // the battery switch is not in the CAD: a small red block on the + lead
-    var sw = new T.Mesh(new T.BoxGeometry(10, 7, 12), new T.MeshStandardMaterial({ color: new T.Color('#8E1B1B').convertSRGBToLinear(), roughness: 0.5 }));
-    sw.position.set(46, 78, -44.5); scene.add(sw);
     buildWires(); buildBoardLabels();
     setStatus(''); resize();
     var c = CAMS.all; camera.position.copy(v(c.pos)); controls.target.copy(v(c.target));

@@ -18,7 +18,7 @@
     { add: [['Sensor:', [0, -30, 25]]], cam: 'sensors', labels: true },
     { add: [['Component12', [0, 50, 0]], ['L298N Driver', [0, 80, 0]]], cam: 'front' },
     { add: [['Component14', [0, 60, 0]]], cam: 'iso' },
-    { add: [['Component9', [0, 0, -60]], ['BATTERY', [0, 0, -90]]], cam: 'rear' },
+    { add: [['Component9', [0, 0, -60]], ['BATTERY', [0, 0, -90]], ['POWER SWITCH', [0, 0, -90]]], cam: 'rear' },
     { add: [['Component10', [0, 130, 0]], ['arduino uno', [0, 160, 0]]], pose: { 'Component10': LIFT, 'arduino uno': LIFT, 'BOLT-uno': LIFT, 'NUT-uno': LIFT }, cam: 'above' },
     { add: [['Sensor Shield', [0, 120, 0]]], pose: { 'Component10': LIFT, 'arduino uno': LIFT, 'Sensor Shield': LIFT, 'BOLT-uno': LIFT, 'NUT-uno': LIFT }, cam: 'above' },
     { add: [['Button Module', [0, 60, 0]], ['Lock_button', [0, 60, 0]]], pose: { 'Component10': LIFT, 'arduino uno': LIFT, 'Sensor Shield': LIFT, 'Button Module': LIFT, 'Lock_button': LIFT, 'BOLT-uno': LIFT, 'NUT-uno': LIFT }, hl: ['Button Module', 'Lock_button'], cam: 'top' },
@@ -177,6 +177,17 @@
     var m = new T.Mesh(geo, makeMaterial('BATTERY'));
     m.position.set(11.5, 73.2, -44.5);
     return m;
+  }
+  function switchMeshes() {
+    // Not in the CAD: a simple SPST rocker switch spliced into the battery + lead, behind the battery
+    var body = new T.Mesh(new T.BoxGeometry(8, 9, 12), new T.MeshStandardMaterial({ color: 0x2A2D31, roughness: 0.6 }));
+    body.position.set(46, 78, -44.5);
+    var rocker = new T.Mesh(new T.BoxGeometry(6, 2.5, 8), new T.MeshStandardMaterial({ color: 0xC62828, roughness: 0.4 }));
+    rocker.position.set(46, 83.5, -44.5); rocker.rotation.z = 0.35;   // rocker tilted up: switch ON
+    var metal = new T.MeshStandardMaterial({ color: 0xB8BEC4, metalness: 0.6, roughness: 0.3 });
+    var t1 = new T.Mesh(new T.BoxGeometry(3, 3, 3), metal); t1.position.set(40.5, 78, -44.5);   // + lead side
+    var t2 = new T.Mesh(new T.BoxGeometry(3, 3, 3), metal); t2.position.set(51.5, 78, -44.5);   // to 12V side
+    return [body, rocker, t1, t2];
   }
   var AX = { x: new T.Vector3(1, 0, 0), y: new T.Vector3(0, 1, 0), z: new T.Vector3(0, 0, 1) };
   function axisPoint(b, at, t) {
@@ -389,6 +400,7 @@
       addPart(pd.name, meshes);
     });
     addPart('BATTERY', [batteryMesh()]);
+    addPart('POWER SWITCH', switchMeshes());
     // share the CAD parts (no bolts) with the wiring viewer before anything moves
     window.robotModel = parts.map(function (p) { return { name: p.name, group: p.group }; });
     window.dispatchEvent(new Event('robotmodel'));
