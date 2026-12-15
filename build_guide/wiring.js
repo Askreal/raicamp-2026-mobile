@@ -55,11 +55,11 @@
   WIRES.push({ id: 'gnd', cam: 'power', labels: [['L298N GND', [22, 116, 50]], ['GND', [-10.2, 112, -24]]],
     strands: [{ color: 'gnd', pts: [[20, 104.2, 41.5], [20, 116, 41], [5, 129, 10], [-10.2, 120, -27], [-10.2, 105, -24], [-10.2, 104.5, -18.6]] }] });
   // START switch: 3-pin module (S signal, + 5V, - GND) plugged into the shield's D8 row (S, V = 5V, G pins).
-  // Rear-right corner of the top plate: rear = -Z, right = -X. Module pin positions are estimates (verify on screen).
-  WIRES.push({ id: 'start', cam: 'control', labels: [['D8 start', [22, 124, 3.23]], ['START switch', [-18, 106, -30]]],
-    strands: [{ color: 'sig', pts: [[15.21, PIN_Y, 3.23], [15.21, 120, 3.23], [5, 124, -4], [-10, 118, -18], [-20, 104, -24], [-22, 99.4, -26]] },
-              { color: 'vcc', pts: [[17.96, PIN_Y, 3.23], [17.96, 122, 3.23], [3, 126, -2], [-8, 118, -14], [-18, 104, -22], [-18, 99.4, -26]] },
-              { color: 'gnd', pts: [[20.71, PIN_Y, 3.23], [20.71, 116, 3.23], [0, 120, 0], [-4, 112, -10], [-14, 104, -18], [-14, 99.4, -26]] }] });
+  // Ends sit on the real CAD module 'Button Module v1' (x 43..56, y 88..99, z -38..-15), pins at y 92.
+  WIRES.push({ id: 'start', cam: 'control', labels: [['D8 start', [22, 124, 3.23]], ['START switch', [49, 104, -26]]],
+    strands: [{ color: 'sig', pts: [[15.21, PIN_Y, 3.23], [15.21, 120, 3.23], [28, 124, -4], [38, 116, -16], [45, 104, -22], [45, 92, -26]] },
+              { color: 'vcc', pts: [[17.96, PIN_Y, 3.23], [17.96, 122, 3.23], [30, 126, -2], [42, 116, -14], [49, 104, -22], [49, 92, -26]] },
+              { color: 'gnd', pts: [[20.71, PIN_Y, 3.23], [20.71, 116, 3.23], [34, 120, 0], [46, 112, -10], [53, 104, -18], [53, 92, -26]] }] });
   WIRES.push({ id: 'bat', cam: 'battery', labels: [['battery +', [40, 92, -56]], ['switch', [62, 72, -40]], ['12V', [25, 112, 46]]],
     strands: [{ color: 'vcc', pts: [[35.5, 78, -44.5], [40, 78, -44.5], [52, 78, -44.5], [60, 92, -10], [38, 114, 32], [25, 110, 41.5], [25, 104.2, 41.5]] }] });
   WIRES.push({ id: 'batg', cam: 'battery', labels: [['battery -', [40, 60, -56]], ['GND', [20, 96, 52]]],
