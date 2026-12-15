@@ -319,7 +319,7 @@ html { scroll-behavior: smooth; }
             <li>Fix the motor holder in the middle of the plate.</li>
             <li>Fix both yellow motors to the holder. The shafts point outward, one left and one right.</li>
           </ul>
-          <div class="parts"><span>holder: 4 × M3 12 mm + 4 nuts</span><span>motors: 4 × M3 30 mm + 4 nuts</span></div>
+          <div class="parts"><span>holder: 4 × M3 15 mm + 4 nuts</span><span>motors: 4 × M3 30 mm + 4 nuts</span></div>
           <p class="tip">Holder bolts go in from under the plate. Motor bolts go in from the outside of each motor, with the nut inside the holder. Turn the motor wires toward the middle so they can reach the driver later.</p>
           <label class="check"><input type="checkbox" id="chk-b1"> Done</label>
         </article>
@@ -331,7 +331,7 @@ html { scroll-behavior: smooth; }
             <li>Turn the plate over. At each corner, push a screw down through the plate and a short grey spacer.</li>
             <li>Screw a dome nut on the end, round side down.</li>
           </ul>
-          <div class="parts"><span>4 × M3 15 mm</span><span>4 × spacer</span><span>4 × dome nut</span></div>
+          <div class="parts"><span>4 × M3 12 mm</span><span>4 × spacer</span><span>4 × dome nut</span></div>
           <p class="tip">The round tops slide on the maze floor. Tighten all four the same amount so the robot sits level.</p>
           <label class="check"><input type="checkbox" id="chk-b2"> Done</label>
         </article>
@@ -445,7 +445,7 @@ html { scroll-behavior: smooth; }
   <div class="sec-head">
     <p class="eyebrow">Chapter 3 · about 15 minutes</p>
     <h2>Weave the wires</h2>
-    <p class="lede">There are 18 connections. Wire them in the order of the table, one group at a time. Click any row to see that wire on the real boards in 3D. The plates are see-through so you can see the pins.</p>
+    <p class="lede">There are 19 connections. Wire them in the order of the table, one group at a time. Click any row to see that wire on the real boards in 3D. The plates are see-through so you can see the pins.</p>
   </div>
 
   <div class="rules">
@@ -529,6 +529,11 @@ html { scroll-behavior: smooth; }
       <text x="36" y="243" text-anchor="middle" class="t-small">switch</text>
       <g class="wire" data-w="bat"><title>Battery + through the switch to L298N 12V</title><path class="hit" d="M36 300 L36 252"/><path class="hit" d="M36 226 L36 165 Q36 158 43 158 L692.8 158 Q699.8 158 699.8 165 L699.8 270 Q699.8 277 703.3 277 L706.8 277"/><path class="c-vcc thick" d="M36 300 L36 252"/><path class="c-vcc thick" d="M36 226 L36 165 Q36 158 43 158 L692.8 158 Q699.8 158 699.8 165 L699.8 270 Q699.8 277 703.3 277 L706.8 277"/></g>
       <g class="wire" data-w="batg"><title>Battery - to L298N GND</title><path class="hit" d="M76 300 L76 173 Q76 166 83 166 L687.8 166 Q694.8 166 694.8 173 L694.8 304 Q694.8 311 700.8 311 L706.8 311"/><path class="c-gnd thick" d="M76 300 L76 173 Q76 166 83 166 L687.8 166 Q694.8 166 694.8 173 L694.8 304 Q694.8 311 700.8 311 L706.8 311"/></g>
+      <rect class="box" x="290" y="92" width="92" height="26" rx="5"/>
+      <text x="336" y="109" text-anchor="middle" class="t-small">START switch</text>
+      <g class="wire" data-w="start"><title>Start switch: D2 to one side, GND to the other side</title><path class="hit" d="M525 348.7 L545 348.7 Q552 348.7 552 341.7 L552 112 Q552 105 545 105 L382 105"/><path class="hit" d="M525 315.7 L517 315.7 Q510 315.7 510 308.7 L510 139 Q510 132 503 132 L343 132 Q336 132 336 125 L336 118"/><path class="c-sig" d="M525 348.7 L545 348.7 Q552 348.7 552 341.7 L552 112 Q552 105 545 105 L382 105"/><path class="c-gnd" d="M525 315.7 L517 315.7 Q510 315.7 510 308.7 L510 139 Q510 132 503 132 L343 132 Q336 132 336 125 L336 118"/></g>
+      <g class="tag pin side"><rect x="533" y="340.2" width="24.4" height="17" rx="4"/><text x="545.2" y="352.7" text-anchor="middle">D2</text></g>
+      <g class="tag pin side"><rect x="533" y="307.2" width="31.6" height="17" rx="4"/><text x="548.8" y="319.7" text-anchor="middle">GND</text></g>
     </svg>
   </div>
   <p class="diagram-hint">The boards are pictures of the real parts from the CAD model, seen from above with the robot's front to the right. Each wire ends on its real pin. Click a wire or a table row to highlight it. The colours show what each wire does; your jumper wires may be a different colour.</p>
@@ -570,6 +575,10 @@ html { scroll-behavior: smooth; }
         <tr class="group"><th colspan="3">E · Battery<small>in Chapter 4, switch OFF</small></th></tr>
         <tr data-w="bat" tabindex="0"><td><span class="sw bg-vcc"></span>Battery + (red, via switch)</td><td>L298N <span class="pin">12V</span></td><td>7.4 V is fine on the "12V" terminal</td></tr>
         <tr data-w="batg" tabindex="0"><td><span class="sw bg-gnd"></span>Battery − (black)</td><td>L298N <span class="pin">GND</span></td><td>same terminal as the GND jumper</td></tr>
+
+        <tr class="group"><th colspan="3">F · Start switch<small>logic switch on the top plate, rear right</small></th></tr>
+        <tr data-w="start" tabindex="0"><td><span class="sw bg-sig"></span>Start switch, one side</td><td>Shield <span class="pin">D2</span> S pin</td><td>yellow → the S pin of the D2 row</td></tr>
+        <tr data-w="start" tabindex="0"><td><span class="sw bg-gnd"></span>Start switch, other side</td><td>Shield <span class="pin">GND</span> (G pin of the same row)</td><td>black → the G pin of the same row</td></tr>
       </tbody>
     </table>
   </div>

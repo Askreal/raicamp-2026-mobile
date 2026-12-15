@@ -54,6 +54,10 @@
     strands: [{ color: 'vcc', pts: [[15, 104.2, 41.5], [15, 114, 41], [0, 126, 10], [-15.4, 118, -26], [-15.4, 105, -24], [-15.4, 104.5, -18.6]] }] });
   WIRES.push({ id: 'gnd', cam: 'power', labels: [['L298N GND', [22, 116, 50]], ['GND', [-10.2, 112, -24]]],
     strands: [{ color: 'gnd', pts: [[20, 104.2, 41.5], [20, 116, 41], [5, 129, 10], [-10.2, 120, -27], [-10.2, 105, -24], [-10.2, 104.5, -18.6]] }] });
+  // START switch (logic switch module on the top plate): wired between the D2 row's S pin and its G (GND) pin
+  WIRES.push({ id: 'start', cam: 'control', labels: [['D2 start', [22, 124, 20.5]], ['START switch', [50, 106, -30]]],
+    strands: [{ color: 'sig', pts: [[15.21, PIN_Y, 20.5], [15.21, 118, 20.5], [30, 122, 4], [40, 118, -20], [46, 104, -28], [46, 99.5, -30]] },
+              { color: 'gnd', pts: [[20.71, PIN_Y, 20.5], [20.71, 116, 20.5], [34, 120, 6], [50, 112, -14], [52, 104, -20], [52, 99.5, -22]] }] });
   WIRES.push({ id: 'bat', cam: 'battery', labels: [['battery +', [40, 92, -56]], ['switch', [62, 72, -40]], ['12V', [25, 112, 46]]],
     strands: [{ color: 'vcc', pts: [[35.5, 78, -44.5], [40, 78, -44.5], [52, 78, -44.5], [60, 92, -10], [38, 114, 32], [25, 110, 41.5], [25, 104.2, 41.5]] }] });
   WIRES.push({ id: 'batg', cam: 'battery', labels: [['battery -', [40, 60, -56]], ['GND', [20, 96, 52]]],

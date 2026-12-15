@@ -15,7 +15,7 @@
     { cam: 'iso' },                                                            // 0 overview
     { base: ['Component8'], add: [['Component11', [0, 50, 0]], ['LEFT_MOTOR', [-40, 40, 0]], ['RIGHT_MOTOR', [40, 40, 0]]], cam: 'iso' },
     { add: [['Component13', [0, -35, 0]], ['M3 Dome Nut', [0, -55, 0]]], cam: 'below' },
-    { add: [['Temp', [0, -30, 25]], ['Sensor:', [0, -30, 25]]], cam: 'sensors', labels: true },
+    { add: [['Sensor:', [0, -30, 25]]], cam: 'sensors', labels: true },
     { add: [['Component12', [0, 50, 0]], ['L298N Driver', [0, 80, 0]]], cam: 'front' },
     { add: [['Component14', [0, 60, 0]]], cam: 'iso' },
     { add: [['Component9', [0, 0, -60]], ['BATTERY', [0, 0, -90]]], cam: 'rear' },
@@ -50,8 +50,8 @@
   var BOLTS = [
     { g: 'motor',  step: 1, a: 'x', at: [[64.92, 1.77], [82.42, 1.77]], head: -37.4, dir: 1, len: 30, nut: -12.6 },
     { g: 'motor',  step: 1, a: 'x', at: [[64.92, 1.77], [82.42, 1.77]], head: 60.0, dir: -1, len: 30, nut: 35.2 },
-    { g: 'holder', step: 1, a: 'y', at: [[-7.58, -10.23], [30.2, -10.23], [-7.58, 13.77], [30.2, 13.77]], head: 54.42, dir: 1, len: 12, nut: 62.42 },
-    { g: 'skid',   step: 2, a: 'y', at: [[-30, -48.83], [52.62, -48.83], [-42.38, 81.17], [65, 81.17]], head: 57.42, dir: -1, len: 15, nut: null },
+    { g: 'holder', step: 1, a: 'y', at: [[-7.58, -10.23], [30.2, -10.23], [-7.58, 13.77], [30.2, 13.77]], head: 54.42, dir: 1, len: 15, nut: 62.42 },
+    { g: 'skid',   step: 2, a: 'y', at: [[-30, -48.83], [52.62, -48.83], [-42.38, 81.17], [65, 81.17]], head: 57.42, dir: -1, len: 12, nut: null },
     { g: 'sensor', step: 3, a: 'y', at: [[31.31, 71.6], [21.31, 71.6], [11.31, 71.6], [1.31, 71.6], [-8.69, 71.6]], head: 57.42, dir: -1, len: 12, nut: 50.42 },
     { g: 'drvbase', step: 4, a: 'y', at: [[-5.73, 30.89], [30.97, 30.89]], head: 54.42, dir: 1, len: 12, nut: 60.42 },
     { g: 'drv',    step: 4, a: 'z', at: [[-5.73, 65.82], [30.97, 65.82]], head: 40.57, dir: -1, len: 12, nut: 36.37 },

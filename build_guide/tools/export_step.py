@@ -111,6 +111,9 @@ RENAME = {"Body1 (4)": "Component8",      # bottom plate
           "Button Module v1": "Button Module v1",
           "Temp": "Temp"}                 # sensor bar (new in this CAD)
 
+# Parts in the CAD that the build does not use. "Temp" is a plate between the sensors and the base; the real robot has none.
+EXCLUDE = ("Temp",)
+
 def rename(pname):
     base, _, num = pname.partition(":")
     base = RENAME.get(base, base)
@@ -141,6 +144,9 @@ blob = bytearray()
 tot_tris = 0
 for src_name, items in sources:
     pname = rename(src_name)
+    if pname.partition(":")[0] in EXCLUDE:
+        print(f"skipped {pname} (not part of the build)")
+        continue
     groups = {}
     elec = any(k in pname for k in ("Shield", "arduino", "L298N Driver"))
     lin, ang, minsize = (0.9, 1.0, 2.2) if elec else (LIN, 0.5, 1.2)

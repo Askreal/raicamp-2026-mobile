@@ -198,6 +198,21 @@ def build():
     batg = [("c-gnd thick", path((76, 300), (76, 166), (tg[0] - 12, 166), (tg[0] - 12, tg[1] + 4), (tg[0], tg[1] + 4)))]
     out_svg.append(wire("bat", bat, "Battery + through the switch to L298N 12V"))
     out_svg.append(wire("batg", batg, "Battery - to L298N GND"))
+
+    # ---- START switch (logic switch module, on the top plate): D2 S pin and its G (GND) pin, both on the shield's D2 row ----
+    S2 = P("board", 15.21, PIN_Y, 20.5)     # D2 signal pin
+    G2 = P("board", 20.71, PIN_Y, 20.5)     # D2 row GND pin
+    sw_x, sw_y, sw_w, sw_h = 290, 92, 92, 26
+    out_svg.append('      <rect class="box" x="%g" y="%g" width="%g" height="%g" rx="5"/>\n'
+                   '      <text x="%g" y="%g" text-anchor="middle" class="t-small">START switch</text>\n'
+                   % (sw_x, sw_y, sw_w, sw_h, sw_x + sw_w / 2, sw_y + 17))
+    sig_end = (sw_x + sw_w, sw_y + 13)        # right side of the switch
+    gnd_end = (sw_x + sw_w / 2, sw_y + sw_h)   # bottom of the switch
+    s_path = path(S2, (S2[0] + 27, S2[1]), (S2[0] + 27, sig_end[1]), sig_end)
+    g_path = path(G2, (G2[0] - 15, G2[1]), (G2[0] - 15, gnd_end[1] + 14), (gnd_end[0], gnd_end[1] + 14), gnd_end)
+    out_svg.append(wire("start", [("c-sig", s_path), ("c-gnd", g_path)], "Start switch: D2 to one side, GND to the other side"))
+    out_svg.append(tag(S2[0] + 8, S2[1] + 4, "D2", anchor="start", cls="tag pin side"))
+    out_svg.append(tag(G2[0] + 8, G2[1] + 4, "GND", anchor="start", cls="tag pin side"))
     out_svg.append('    </svg>\n')
     return "".join(out_svg)
 
