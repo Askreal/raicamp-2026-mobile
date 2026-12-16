@@ -21,7 +21,6 @@
     { add: [['Component9', [0, 0, -60]], ['BATTERY', [0, 0, -90]], ['POWER SWITCH', [0, 0, -90]]], cam: 'rear' },
     { add: [['Component10', [0, 130, 0]], ['arduino uno', [0, 160, 0]]], pose: { 'Component10': LIFT, 'arduino uno': LIFT, 'BOLT-uno': LIFT, 'NUT-uno': LIFT }, cam: 'above' },
     { add: [['Sensor Shield', [0, 120, 0]]], pose: { 'Component10': LIFT, 'arduino uno': LIFT, 'Sensor Shield': LIFT, 'BOLT-uno': LIFT, 'NUT-uno': LIFT }, cam: 'above' },
-    { add: [['Button Module', [0, 60, 0]], ['Lock_button', [0, 60, 0]]], pose: { 'Component10': LIFT, 'arduino uno': LIFT, 'Sensor Shield': LIFT, 'Button Module': LIFT, 'Lock_button': LIFT, 'BOLT-uno': LIFT, 'NUT-uno': LIFT }, hl: ['Button Module', 'Lock_button'], cam: 'top' },
     { hl: ['Component10', 'arduino uno', 'Sensor Shield'], cam: 'top' },
     { add: [['LEFT_WHEEL', [-60, 0, 0]], ['RIGHT_WHEEL', [60, 0, 0]]], cam: 'side' }
   ];
@@ -59,7 +58,7 @@
     { g: 'tower',  step: 5, a: 'y', at: [[-31.88, -41.06], [54.5, -41.06], [-31.88, 42.61], [54.5, 42.61]], head: 54.42, dir: 1, len: 12, nut: null },
     { g: 'cradle', step: 6, a: 'y', at: [[-10.69, -44.83], [33.31, -44.83]], head: 54.42, dir: 1, len: 12, nut: 58.92 },
     { g: 'uno',    step: 7, a: 'y', at: [[-12.84, -19.86], [20.18, 32.21], [35.42, -18.59], [-7.76, 32.21]], head: 89.62, dir: -1, len: 12, nut: 84.92 },
-    { g: 'top',    step: 10, a: 'y', at: [[-31.88, -41.06], [54.5, -41.06], [-31.88, 42.61], [54.5, 42.61]], head: 87.92, dir: -1, len: 12, nut: null }
+    { g: 'top',    step: 9, a: 'y', at: [[-31.88, -41.06], [54.5, -41.06], [-31.88, 42.61], [54.5, 42.61]], head: 87.92, dir: -1, len: 12, nut: null }
   ];
 
   var root = document.getElementById('viewer');
@@ -382,6 +381,8 @@
   ]).then(function (res) {
     var man = res[0], buf = res[1];
     man.parts.forEach(function (pd) {
+      // the CAD has a start-switch module on the top plate, but the final firmware has no start switch: leave it out
+      if (pd.name.indexOf('Button Module') === 0 || pd.name.indexOf('Lock_button') === 0) return;
       var meshes = pd.prims.map(function (pr) {
         var q = new Int16Array(buf, pr.vOff, pr.vCount * 3), pos = new Float32Array(q.length);
         for (var i = 0; i < q.length; i++) pos[i] = q[i] * 0.01;

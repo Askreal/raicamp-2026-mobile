@@ -41,8 +41,8 @@ def size(view):
 # ---- pins (CAD mm, same numbers as wiring.js) ----
 PIN_Y = 109.6
 A_Z = [-5.9, -3.4, -1.0, 1.5, 4.0]
-SENS_A = [4, 3, 2, 1, 0]   # sensor S1..S5 -> analog pin A4..A0 (S5 on A0, S1 on A4)
-D_Z = {2: 20.5, 3: 18.0, 4: 15.6, 5: 13.1, 6: 10.6, 7: 8.2, 8: 3.23}   # pin map of the final firmware; D3 is estimated (no D3 row in the CAD)
+SENS_A = [0, 1, 2, 3, 4]   # sensor S1..S5 -> analog pin A0..A4 (S1 on A0, S5 on A4), as the final firmware reads them
+D_Z = {2: 20.5, 3: 18.0, 4: 15.6, 5: 13.1, 6: 10.6, 7: 8.2}   # pin map of the final firmware; D3 is estimated (no D3 row in the CAD)
 L_X = {"ENA": 11.1, "IN1": 8.55, "IN2": 6.05, "IN3": 3.5, "IN4": 0.95, "ENB": -1.55}
 SENSOR_X = [-8.69, 1.31, 11.31, 21.31, 31.31]   # S1 (robot RIGHT, -X) ... S5 (robot LEFT, +X); 2026-12-14 CAD
 ANALOG_X = {"G": 6.71, "V": 3.96, "S": 1.21}
@@ -96,7 +96,7 @@ def build():
     W, H = 1160, 770
     out_svg.append('    <svg class="diagram real" id="diagram" viewBox="0 0 %d %d" role="img" aria-labelledby="dg-title">\n' % (W, H))
     out_svg.append('      <title id="dg-title">Wiring map drawn on the real boards from the CAD model, seen from above with the robot front to the right: '
-                   'five sensors to A0-A4 (S5 on A0, S1 on A4), D5, D2, D3, D4, D7, D6 to the L298N ENA, IN1, IN2, IN3, IN4, ENB pins, motors to OUT1-OUT4, battery through the switch to 12V and GND, '
+                   'five sensors to A0-A4 (S1 on A0, S5 on A4), D5, D2, D3, D4, D7, D6 to the L298N ENA, IN1, IN2, IN3, IN4, ENB pins, motors to OUT1-OUT4, battery through the switch to 12V and GND, '
                    'and L298N 5V and GND to the shield VCC/GND screw terminal.</title>\n')
     # pictures
     for name in ["motorL", "motorR", "board", "driver", "sensors"]:
@@ -200,25 +200,6 @@ def build():
     out_svg.append(wire("bat", bat, "Battery + through the switch to L298N 12V"))
     out_svg.append(wire("batg", batg, "Battery - to L298N GND"))
 
-    # ---- START switch: 3-pin module (S signal, + 5V, - GND) on the shield's D8 row: S, V (5V), G pins ----
-    S8 = P("board", 15.21, PIN_Y, 3.23)    # D8 signal pin
-    V8 = P("board", 17.96, PIN_Y, 3.23)    # 5V pin of the same row
-    G8 = P("board", 20.71, PIN_Y, 3.23)    # GND pin of the same row
-    box_x, box_y, box_w, box_h = 150, 110, 92, 26   # rear-left of the top plate (CAD): top of the map = robot left, rear = map left
-    out_svg.append('      <rect class="box" x="%g" y="%g" width="%g" height="%g" rx="5"/>\n'
-                   '      <text x="%g" y="%g" text-anchor="middle" class="t-small">START switch</text>\n'
-                   % (box_x, box_y, box_w, box_h, box_x + box_w / 2, box_y + 17))
-    # module pins along the bottom edge: G at the left, then 5V, then S at the right
-    tG, tV, tS = (box_x + 22, box_y + box_h), (box_x + 46, box_y + box_h), (box_x + 70, box_y + box_h)
-    # lanes and lanes' heights are chosen so no two wires cross
-    g_path = path(G8, (G8[0] + 12, G8[1]), (G8[0] + 12, 176), (tG[0], 176), (tG[0], tG[1] + 2), tG)
-    v_path = path(V8, (V8[0] + 12, V8[1]), (V8[0] + 12, 182), (tV[0], 182), (tV[0], tV[1] + 2), tV)
-    s_path = path(S8, (S8[0] + 12, S8[1]), (S8[0] + 12, 188), (tS[0], 188), (tS[0], tS[1] + 2), tS)
-    out_svg.append(wire("start", [("c-gnd", g_path), ("c-vcc", v_path), ("c-sig", s_path)],
-                        "Start switch: S to D8 signal, + to the 5V pin, - to GND"))
-    out_svg.append(tag(S8[0] + 8, S8[1] + 4, "D8", anchor="start", cls="tag pin side"))
-    out_svg.append(tag(V8[0] + 8, V8[1] + 4, "5V", anchor="start", cls="tag pin side"))
-    out_svg.append(tag(G8[0] + 8, G8[1] + 4, "GND", anchor="start", cls="tag pin side"))
     out_svg.append('    </svg>\n')
     return "".join(out_svg)
 

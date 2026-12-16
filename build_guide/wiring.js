@@ -21,8 +21,8 @@
 
   var PIN_Y = 109.6, TIP_L = 48.6;
   var A_Z = [-5.9, -3.4, -1.0, 1.5, 4.0];
-  var SENS_A = [4, 3, 2, 1, 0];   // sensor S1..S5 -> analog pin A4..A0 (S5 on A0, S1 on A4); same as make_schematic.py
-  var D_Z = { 2: 20.5, 3: 18.0, 4: 15.6, 5: 13.1, 6: 10.6, 7: 8.2, 8: 3.23 };   // final firmware pins; D3 estimated
+  var SENS_A = [0, 1, 2, 3, 4];   // sensor S1..S5 -> analog pin A0..A4 (S1 on A0, S5 on A4), as the final firmware reads them; same as make_schematic.py
+  var D_Z = { 2: 20.5, 3: 18.0, 4: 15.6, 5: 13.1, 6: 10.6, 7: 8.2 };   // final firmware pins; D3 estimated
   var L_X = { ENA: 11.1, IN1: 8.55, IN2: 6.05, IN3: 3.5, IN4: 0.95, ENB: -1.55 };
   var SENSOR_X = [-8.69, 1.31, 11.31, 21.31, 31.31];   // S1 (robot RIGHT, -X) ... S5 (robot LEFT, +X); 10 mm pitch in the 2026-12-14 CAD
   var C = { gnd: '--w-gnd', vcc: '--w-vcc', sig: '--w-sig', ctl: '--w-ctl', mot: '--w-mot' };
@@ -32,7 +32,7 @@
   // ---------- Wire definitions (ids match the table rows' data-w) ----------
   var WIRES = [];
   SENSOR_X.forEach(function (sx, i) {
-    var z = A_Z[SENS_A[i]], mx = (sx + 4) / 2;   // S1..S5 -> A4..A0
+    var z = A_Z[SENS_A[i]], mx = (sx + 4) / 2;   // S1..S5 -> A0..A4
     var strands = [['gnd', 6.71, 1.3], ['vcc', 3.96, 0], ['sig', 1.21, -1.3]].map(function (s) {
       return { color: s[0], pts: [[sx + s[2] * 1.5, 50, 68.1], [sx + s[2] * 1.5, 51, 60.4], [sx + s[2], 60, 58.4], [sx + s[2], 98, 58.4], [mx + s[2], 124, 50], [s[1], 120, z], [s[1], PIN_Y, z]] };
     });
@@ -55,12 +55,6 @@
     strands: [{ color: 'vcc', pts: [[15, 104.2, 41.5], [15, 114, 41], [0, 126, 10], [-15.4, 118, -26], [-15.4, 105, -24], [-15.4, 104.5, -18.6]] }] });
   WIRES.push({ id: 'gnd', cam: 'power', labels: [['L298N GND', [22, 116, 50]], ['GND', [-10.2, 112, -24]]],
     strands: [{ color: 'gnd', pts: [[20, 104.2, 41.5], [20, 116, 41], [5, 129, 10], [-10.2, 120, -27], [-10.2, 105, -24], [-10.2, 104.5, -18.6]] }] });
-  // START switch: 3-pin module (S signal, + 5V, - GND) plugged into the shield's D8 row (S, V = 5V, G pins).
-  // Ends sit on the real CAD module 'Button Module v1' (x 43..56, y 88..99, z -38..-15), pins at y 92.
-  WIRES.push({ id: 'start', cam: 'control', labels: [['D8 start', [22, 124, 3.23]], ['START switch', [49, 104, -26]]],
-    strands: [{ color: 'sig', pts: [[15.21, PIN_Y, 3.23], [15.21, 120, 3.23], [28, 124, -4], [38, 116, -16], [45, 104, -22], [45, 92, -26]] },
-              { color: 'vcc', pts: [[17.96, PIN_Y, 3.23], [17.96, 122, 3.23], [30, 126, -2], [42, 116, -14], [49, 104, -22], [49, 92, -26]] },
-              { color: 'gnd', pts: [[20.71, PIN_Y, 3.23], [20.71, 116, 3.23], [34, 120, 0], [46, 112, -10], [53, 104, -18], [53, 92, -26]] }] });
   WIRES.push({ id: 'bat', cam: 'battery', labels: [['battery +', [40, 92, -56]], ['switch', [62, 66, -40]], ['12V', [25, 112, 46]]],
     strands: [{ color: 'vcc', pts: [[35.5, 78, -44.5], [38, 70, -44.5], [40, 59.9, -44.5], [52, 59.9, -44.5], [60, 92, -10], [38, 114, 32], [25, 110, 41.5], [25, 104.2, 41.5]] }] });
   WIRES.push({ id: 'batg', cam: 'battery', labels: [['battery -', [40, 60, -56]], ['GND', [20, 96, 52]]],
