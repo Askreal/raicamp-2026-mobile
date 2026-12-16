@@ -3,7 +3,7 @@
  * CAD frame: Y up, +Z = robot front, +X = robot LEFT. All pin coordinates below are CAD world mm.
  *
  * Pin positions come from the STEP file:
- *  - Shield digital G-V-S block: columns G x=20.71, V 17.96, S 15.21; rows (z) D0 27.9, D1 25.4, D2 23.0, D3 20.5, D4 15.6, D5 13.1, D6 10.6, D7 8.2, D8 3.2
+ *  - Shield digital G-V-S block: columns G x=20.71, V 17.96, S 15.21; rows (z) D0 27.9, D1 25.4, D2 23.0, D3 20.5, D4 15.6, D5 13.1, D6 10.6, D7 8.2, D8 3.2, D9 0.8, D10 -1.7, D11 -4.2
  *    (the CAD header has an empty spacer row every 5th position, at z 18.1 and 5.75: no pins there, so they are skipped)
  *  - Shield analog G-V-S block: columns G x=6.71, V 3.96, S 1.21; rows (z) A0 -5.9, A1 -3.4, A2 -1.0, A3 1.5, A4 4.0
  *  - Shield VCC/GND screw terminal: openings face the rear at z -18.6; VCC x -15.4, GND x -10.2; SEL jumper at x -5.8
@@ -23,7 +23,7 @@
   var PIN_Y = 109.6, TIP_L = 48.6;
   var A_Z = [-5.9, -3.4, -1.0, 1.5, 4.0];
   var SENS_A = [4, 3, 2, 1, 0];   // sensor S1..S5 -> analog pin A4..A0 (S5 on A0, S1 on A4): firmware pins {A0..A4}, index 0 = left; same as make_schematic.py
-  var D_Z = { 2: 23.0, 3: 20.5, 4: 15.6, 5: 13.1, 6: 10.6, 7: 8.2 };   // final firmware pins; counted on real pin rows from D0 at the front
+  var D_Z = { 2: 23.0, 3: 20.5, 4: 15.6, 5: 13.1, 6: 10.6, 7: 8.2, 11: -4.2 };   // final firmware pins; counted on real pin rows from D0 at the front
   var L_X = { ENA: 11.1, IN1: 8.55, IN2: 6.05, IN3: 3.5, IN4: 0.95, ENB: -1.55 };
   var SENSOR_X = [-8.69, 1.31, 11.31, 21.31, 31.31];   // S1 (robot RIGHT, -X) ... S5 (robot LEFT, +X); 10 mm pitch in the 2026-12-14 CAD
   var C = { gnd: '--w-gnd', vcc: '--w-vcc', sig: '--w-sig', ctl: '--w-ctl', mot: '--w-mot' };
@@ -56,6 +56,12 @@
     strands: [{ color: 'vcc', pts: [[15, 104.2, 41.5], [15, 114, 41], [0, 126, 10], [-15.4, 118, -26], [-15.4, 105, -24], [-15.4, 104.5, -18.6]] }] });
   WIRES.push({ id: 'gnd', cam: 'power', labels: [['L298N GND', [22, 116, 50]], ['GND', [-10.2, 112, -24]]],
     strands: [{ color: 'gnd', pts: [[20, 104.2, 41.5], [20, 116, 41], [5, 129, 10], [-10.2, 120, -27], [-10.2, 105, -24], [-10.2, 104.5, -18.6]] }] });
+  // START (logic) switch: 3-pin module (S signal, + 5V, - GND) plugged into the shield's D11 row (S, V = 5V, G pins).
+  // The firmware sets SW = 11 with INPUT_PULLUP. Ends sit on the real CAD module 'Button Module v1' (x 43..56, y 88..99, z -38..-15), pins at y 92.
+  WIRES.push({ id: 'start', cam: 'control', labels: [['D11 start', [22, 124, -4.2]], ['START switch', [49, 104, -26]]],
+    strands: [{ color: 'sig', pts: [[15.21, PIN_Y, -4.2], [15.21, 120, -4.2], [28, 124, -10], [38, 116, -18], [45, 104, -22], [45, 92, -26]] },
+              { color: 'vcc', pts: [[17.96, PIN_Y, -4.2], [17.96, 122, -4.2], [30, 126, -8], [42, 116, -16], [49, 104, -22], [49, 92, -26]] },
+              { color: 'gnd', pts: [[20.71, PIN_Y, -4.2], [20.71, 116, -4.2], [34, 120, -6], [46, 112, -14], [53, 104, -20], [53, 92, -26]] }] });
   WIRES.push({ id: 'bat', cam: 'battery', labels: [['battery +', [40, 92, -56]], ['switch', [62, 66, -40]], ['12V', [25, 112, 46]]],
     strands: [{ color: 'vcc', pts: [[35.5, 78, -44.5], [38, 70, -44.5], [40, 59.9, -44.5], [52, 59.9, -44.5], [60, 92, -10], [38, 114, 32], [25, 110, 41.5], [25, 104.2, 41.5]] }] });
   WIRES.push({ id: 'batg', cam: 'battery', labels: [['battery -', [40, 60, -56]], ['GND', [20, 96, 52]]],
