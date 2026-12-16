@@ -41,7 +41,7 @@ def size(view):
 # ---- pins (CAD mm, same numbers as wiring.js) ----
 PIN_Y = 109.6
 A_Z = [-5.9, -3.4, -1.0, 1.5, 4.0]
-SENS_A = [0, 1, 2, 3, 4]   # sensor S1..S5 -> analog pin A0..A4 (S1 on A0, S5 on A4), as the final firmware reads them
+SENS_A = [4, 3, 2, 1, 0]   # sensor S1..S5 -> analog pin A4..A0 (S5 on A0, S1 on A4): firmware pins {A0..A4}, index 0 = left
 D_Z = {2: 20.5, 3: 18.0, 4: 15.6, 5: 13.1, 6: 10.6, 7: 8.2}   # pin map of the final firmware; D3 is estimated (no D3 row in the CAD)
 L_X = {"ENA": 11.1, "IN1": 8.55, "IN2": 6.05, "IN3": 3.5, "IN4": 0.95, "ENB": -1.55}
 SENSOR_X = [-8.69, 1.31, 11.31, 21.31, 31.31]   # S1 (robot RIGHT, -X) ... S5 (robot LEFT, +X); 2026-12-14 CAD
@@ -96,7 +96,7 @@ def build():
     W, H = 1160, 770
     out_svg.append('    <svg class="diagram real" id="diagram" viewBox="0 0 %d %d" role="img" aria-labelledby="dg-title">\n' % (W, H))
     out_svg.append('      <title id="dg-title">Wiring map drawn on the real boards from the CAD model, seen from above with the robot front to the right: '
-                   'five sensors to A0-A4 (S1 on A0, S5 on A4), D5, D2, D3, D4, D7, D6 to the L298N ENA, IN1, IN2, IN3, IN4, ENB pins, motors to OUT1-OUT4, battery through the switch to 12V and GND, '
+                   'five sensors to A0-A4 (S5 on A0, S1 on A4), D5, D2, D3, D4, D7, D6 to the L298N ENA, IN1, IN2, IN3, IN4, ENB pins, motors to OUT1-OUT4, battery through the switch to 12V and GND, '
                    'and L298N 5V and GND to the shield VCC/GND screw terminal.</title>\n')
     # pictures
     for name in ["motorL", "motorR", "board", "driver", "sensors"]:

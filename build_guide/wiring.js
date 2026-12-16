@@ -21,7 +21,7 @@
 
   var PIN_Y = 109.6, TIP_L = 48.6;
   var A_Z = [-5.9, -3.4, -1.0, 1.5, 4.0];
-  var SENS_A = [0, 1, 2, 3, 4];   // sensor S1..S5 -> analog pin A0..A4 (S1 on A0, S5 on A4), as the final firmware reads them; same as make_schematic.py
+  var SENS_A = [4, 3, 2, 1, 0];   // sensor S1..S5 -> analog pin A4..A0 (S5 on A0, S1 on A4): firmware pins {A0..A4}, index 0 = left; same as make_schematic.py
   var D_Z = { 2: 20.5, 3: 18.0, 4: 15.6, 5: 13.1, 6: 10.6, 7: 8.2 };   // final firmware pins; D3 estimated
   var L_X = { ENA: 11.1, IN1: 8.55, IN2: 6.05, IN3: 3.5, IN4: 0.95, ENB: -1.55 };
   var SENSOR_X = [-8.69, 1.31, 11.31, 21.31, 31.31];   // S1 (robot RIGHT, -X) ... S5 (robot LEFT, +X); 10 mm pitch in the 2026-12-14 CAD
@@ -32,7 +32,7 @@
   // ---------- Wire definitions (ids match the table rows' data-w) ----------
   var WIRES = [];
   SENSOR_X.forEach(function (sx, i) {
-    var z = A_Z[SENS_A[i]], mx = (sx + 4) / 2;   // S1..S5 -> A0..A4
+    var z = A_Z[SENS_A[i]], mx = (sx + 4) / 2;   // S1..S5 -> A4..A0
     var strands = [['gnd', 6.71, 1.3], ['vcc', 3.96, 0], ['sig', 1.21, -1.3]].map(function (s) {
       return { color: s[0], pts: [[sx + s[2] * 1.5, 50, 68.1], [sx + s[2] * 1.5, 51, 60.4], [sx + s[2], 60, 58.4], [sx + s[2], 98, 58.4], [mx + s[2], 124, 50], [s[1], 120, z], [s[1], PIN_Y, z]] };
     });
