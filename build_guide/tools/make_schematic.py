@@ -42,7 +42,7 @@ def size(view):
 PIN_Y = 109.6
 A_Z = [-5.9, -3.4, -1.0, 1.5, 4.0]
 SENS_A = [4, 3, 2, 1, 0]   # sensor S1..S5 -> analog pin A4..A0 (S5 on A0, S1 on A4): firmware pins {A0..A4}, index 0 = left
-D_Z = {2: 20.5, 3: 18.0, 4: 15.6, 5: 13.1, 6: 10.6, 7: 8.2}   # pin map of the final firmware; D3 is estimated (no D3 row in the CAD)
+D_Z = {2: 23.0, 3: 20.5, 4: 15.6, 5: 13.1, 6: 10.6, 7: 8.2}   # final firmware pins; real pin rows counted from D0 (z 27.9) at the front, skipping the CAD's empty spacer rows (z 18.1, 5.75)
 L_X = {"ENA": 11.1, "IN1": 8.55, "IN2": 6.05, "IN3": 3.5, "IN4": 0.95, "ENB": -1.55}
 SENSOR_X = [-8.69, 1.31, 11.31, 21.31, 31.31]   # S1 (robot RIGHT, -X) ... S5 (robot LEFT, +X); 2026-12-14 CAD
 ANALOG_X = {"G": 6.71, "V": 3.96, "S": 1.21}

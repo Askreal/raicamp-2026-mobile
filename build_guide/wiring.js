@@ -3,7 +3,8 @@
  * CAD frame: Y up, +Z = robot front, +X = robot LEFT. All pin coordinates below are CAD world mm.
  *
  * Pin positions come from the STEP file:
- *  - Shield digital G-V-S block: columns G x=20.71, V 17.96, S 15.21; rows (z) D7 8.2, D6 10.6, D5 13.1, D4 15.6, D3 18.0 (estimated), D2 20.5
+ *  - Shield digital G-V-S block: columns G x=20.71, V 17.96, S 15.21; rows (z) D0 27.9, D1 25.4, D2 23.0, D3 20.5, D4 15.6, D5 13.1, D6 10.6, D7 8.2, D8 3.2
+ *    (the CAD header has an empty spacer row every 5th position, at z 18.1 and 5.75: no pins there, so they are skipped)
  *  - Shield analog G-V-S block: columns G x=6.71, V 3.96, S 1.21; rows (z) A0 -5.9, A1 -3.4, A2 -1.0, A3 1.5, A4 4.0
  *  - Shield VCC/GND screw terminal: openings face the rear at z -18.6; VCC x -15.4, GND x -10.2; SEL jumper at x -5.8
  *  - L298N control row (pins face the front): ENA x 11.1, IN1 8.55, IN2 6.05, IN3 3.5, IN4 0.95, ENB -1.55
@@ -22,7 +23,7 @@
   var PIN_Y = 109.6, TIP_L = 48.6;
   var A_Z = [-5.9, -3.4, -1.0, 1.5, 4.0];
   var SENS_A = [4, 3, 2, 1, 0];   // sensor S1..S5 -> analog pin A4..A0 (S5 on A0, S1 on A4): firmware pins {A0..A4}, index 0 = left; same as make_schematic.py
-  var D_Z = { 2: 20.5, 3: 18.0, 4: 15.6, 5: 13.1, 6: 10.6, 7: 8.2 };   // final firmware pins; D3 estimated
+  var D_Z = { 2: 23.0, 3: 20.5, 4: 15.6, 5: 13.1, 6: 10.6, 7: 8.2 };   // final firmware pins; counted on real pin rows from D0 at the front
   var L_X = { ENA: 11.1, IN1: 8.55, IN2: 6.05, IN3: 3.5, IN4: 0.95, ENB: -1.55 };
   var SENSOR_X = [-8.69, 1.31, 11.31, 21.31, 31.31];   // S1 (robot RIGHT, -X) ... S5 (robot LEFT, +X); 10 mm pitch in the 2026-12-14 CAD
   var C = { gnd: '--w-gnd', vcc: '--w-vcc', sig: '--w-sig', ctl: '--w-ctl', mot: '--w-mot' };
