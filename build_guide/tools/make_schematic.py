@@ -210,16 +210,19 @@ def build():
     S11 = P("board", 15.21, PIN_Y, -4.2)   # D11 signal pin
     V11 = P("board", 17.96, PIN_Y, -4.2)   # 5V pin of the same row
     G11 = P("board", 20.71, PIN_Y, -4.2)   # GND pin of the same row
-    box_x, box_y, box_w, box_h = 150, 110, 92, 26   # rear-left of the top plate (CAD): top of the map = robot left, rear = map left
+    # Drawn at the bottom-left of the map, below the LiPo, to keep the drawing clear. (On the robot it sits at the
+    # rear-left corner of the top plate; the build step says so.)
+    box_x, box_y, box_w, box_h = 14, 690, 120, 26
     out_svg.append('      <rect class="box" x="%g" y="%g" width="%g" height="%g" rx="5"/>\n'
                    '      <text x="%g" y="%g" text-anchor="middle" class="t-small">START switch</text>\n'
                    % (box_x, box_y, box_w, box_h, box_x + box_w / 2, box_y + 17))
-    # module pins along the bottom edge: G at the left, then 5V, then S at the right
-    tG, tV, tS = (box_x + 22, box_y + box_h), (box_x + 46, box_y + box_h), (box_x + 70, box_y + box_h)
-    # lanes and lanes' heights are chosen so no two wires cross
-    g_path = path(G11, (G11[0] + 12, G11[1]), (G11[0] + 12, 176), (tG[0], 176), (tG[0], tG[1] + 2), tG)
-    v_path = path(V11, (V11[0] + 12, V11[1]), (V11[0] + 12, 182), (tV[0], 182), (tV[0], tV[1] + 2), tV)
-    s_path = path(S11, (S11[0] + 12, S11[1]), (S11[0] + 12, 188), (tS[0], 188), (tS[0], tS[1] + 2), tS)
+    # module pins along the top edge: G at the left, then 5V, then S at the right
+    tG, tV, tS = (box_x + 22, box_y), (box_x + 46, box_y), (box_x + 70, box_y)
+    # each wire runs left from its pin, down a lane at the left of the board, then left again to its tab.
+    # G (top pin) takes the outer lanes, S (bottom pin) the inner ones, so no two wires cross.
+    g_path = path(G11, (130, G11[1]), (130, 650), (tG[0], 650), tG)
+    v_path = path(V11, (138, V11[1]), (138, 658), (tV[0], 658), tV)
+    s_path = path(S11, (146, S11[1]), (146, 666), (tS[0], 666), tS)
     out_svg.append(wire("start", [("c-gnd", g_path), ("c-vcc", v_path), ("c-sig", s_path)],
                         "Start switch: S to D11 signal, + to the 5V pin, - to GND"))
     out_svg.append(tag(S11[0] + 8, S11[1] + 4, "D11", anchor="start", cls="tag pin side"))
