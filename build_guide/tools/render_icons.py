@@ -6,6 +6,7 @@ ICONS = {
   "tower":        dict(parts=["Component14:1"], dir=[0.9, 0.7, 1.0]),
   "holders":      dict(parts=["Component11", "Component12", "Component9"], dir=[0.8, 1.1, 1.0]),
   "spacer":       dict(parts=["Component13:1"], dir=[0.9, 0.9, 1.0]),
+  "spacing-stick": dict(parts=["Spacing stick"], dir=[0.5, 1.2, 1.0]),
   "motor":        dict(parts=["LEFT_MOTOR"], dir=[-1.0, 0.8, 0.7]),
   "wheel":        dict(parts=["LEFT_WHEEL_HUB", "LEFT_WHEEL_TIRE"], dir=[-1.0, 0.5, 0.6]),
   "sensor":       dict(parts=["Sensor:1"], dir=[0.7, -0.9, 1.0]),

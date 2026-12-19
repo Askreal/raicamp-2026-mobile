@@ -27,7 +27,7 @@ Final bill of materials: the `new_version_components` tab of the budget sheet (G
 
 - Arduino **Uno** + **Sensor Shield V5**, **L298N** driver, 2 TT gear motors (differential drive), 5 single Artron line sensors (3-wire: black G, red V, yellow S).
 - **LiPo 2S 550 mAh**, with a second one per robot as a charging spare. The KCD1 switch is spliced into the battery lead.
-- Chassis is two printed plates. The mint bottom plate holds the motor holder + motors, the L298N on its holder, 5 sensors bolted under the front edge, dome-nut skids on spacers and the battery cradle. The grey top plate sits on 4 towers (~27.5 mm in CAD) and holds the Uno, with USB facing the rear.
+- Chassis is two printed plates. The mint bottom plate holds the motor holder + motors, the L298N on its holder, 5 sensors bolted under the front edge with a 2 mm printed **spacing stick** between plate and sensors (`build_guide/spacing_stick.3mf`; added to the viewer meshes by `build_guide/tools/add_3mf_part.py`, re-run it after re-exporting the CAD), dome-nut skids on spacers and the battery cradle. The grey top plate sits on 4 towers (~27.5 mm in CAD) and holds the Uno, with USB facing the rear.
 - Hardware per robot, from the CAD's M3 holes: 4 × M3 30 (motors), 4 × M3 15 (skids), 27 × M3 12, 23 nuts, 4 dome nuts. The budget sheet's 25 × M3 12 is 2 short. The prototype photos show sensors on set screws in a slot; the CAD bolts them through holes, and the guide follows the CAD.
 - The Sensor Shield's POWER and ANALOG IN headers are bare pads with no pins on top, so power goes into its blue **VCC/GND screw terminal**, and the **SEL** jumper must stay on.
 - Staff pre-do: soldering the motor wires and splicing the switch. Campers do everything else.

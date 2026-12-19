@@ -15,6 +15,7 @@
     { cam: 'iso' },                                                            // 0 overview
     { base: ['Component8'], add: [['Component11', [0, 50, 0]], ['LEFT_MOTOR', [-40, 40, 0]], ['RIGHT_MOTOR', [40, 40, 0]]], cam: 'iso' },
     { add: [['Component13', [0, -35, 0]], ['M3 Dome Nut', [0, -55, 0]]], cam: 'below' },
+    { add: [['Spacing stick', [0, -30, 0]]], cam: 'below' },                   // 3 spacing stick under the front edge, held by the sensor bolts
     { add: [['Sensor:', [0, -30, 25]]], cam: 'sensors', labels: true },
     { add: [['Component12', [0, 50, 0]], ['L298N Driver', [0, 80, 0]]], cam: 'front' },
     { add: [['Component14', [0, 60, 0]]], cam: 'iso' },
@@ -39,7 +40,7 @@
   // Display colours (sRGB) chosen to match the real printed robot; null = keep the CAD colour
   var COLORS = [
     ['Component8', '#4F9580'], ['Component11', '#4F9580'], ['Component9', '#4F9580'], ['Component14', '#3F8370'],
-    ['Component10', '#6C757B'], ['Component12', '#6C757B'], ['Component13', '#575E63'],
+    ['Component10', '#6C757B'], ['Component12', '#6C757B'], ['Component13', '#575E63'], ['Spacing stick', '#6C757B'],
     ['M3 Dome Nut', '#8E959C'], ['Sensor Shield', '#173A86'], ['BATTERY', '#2F383F'],
     ['LEFT_MOTOR', '#C28A00'], ['RIGHT_MOTOR', '#C28A00'], ['LEFT_WHEEL_HUB', '#B88200'], ['RIGHT_WHEEL_HUB', '#B88200'],
     ['BOLT', '#3E4449'], ['NUT', '#5A6066']
@@ -53,15 +54,15 @@
     { g: 'motor',  step: 1, a: 'x', at: [[64.92, 1.77], [82.42, 1.77]], head: 60.0, dir: -1, len: 30, nut: 35.2 },
     { g: 'holder', step: 1, a: 'y', at: [[-7.58, -10.23], [30.2, -10.23], [-7.58, 13.77], [30.2, 13.77]], head: 54.42, dir: 1, len: 15, nut: 62.42 },
     { g: 'skid',   step: 2, a: 'y', at: [[-30, -48.83], [52.62, -48.83], [-42.38, 81.17], [65, 81.17]], head: 57.42, dir: -1, len: 12, nut: null },
-    { g: 'sensor', step: 3, a: 'y', at: [[31.31, 71.6], [21.31, 71.6], [11.31, 71.6], [1.31, 71.6], [-8.69, 71.6]], head: 57.42, dir: -1, len: 12, nut: 50.42 },
-    { g: 'drvbase', step: 4, a: 'y', at: [[-5.73, 30.89], [30.97, 30.89]], head: 54.42, dir: 1, len: 12, nut: 60.42 },
-    { g: 'drv',    step: 4, a: 'z', at: [[-5.73, 65.82], [30.97, 65.82]], head: 40.57, dir: -1, len: 12, nut: 36.37 },
-    { g: 'tower',  step: 5, a: 'y', at: [[-31.88, -41.06], [54.5, -41.06], [-31.88, 42.61], [54.5, 42.61]], head: 54.42, dir: 1, len: 12, nut: null },
-    { g: 'cradle', step: 6, a: 'y', at: [[-10.69, -44.83], [33.31, -44.83]], head: 54.42, dir: 1, len: 12, nut: 58.92 },
-    { g: 'uno',    step: 7, a: 'y', at: [[-12.84, -19.86], [20.18, 32.21], [35.42, -18.59], [-7.76, 32.21]], head: 89.62, dir: -1, len: 12, nut: 84.92 },
-    { g: 'top',    step: 10, a: 'y', at: [[-31.88, -41.06], [-31.88, 42.61], [54.5, 42.61]], head: 87.92, dir: -1, len: 12, nut: null },
+    { g: 'sensor', step: 3, nutStep: 4, a: 'y', at: [[31.31, 71.6], [21.31, 71.6], [11.31, 71.6], [1.31, 71.6], [-8.69, 71.6]], head: 57.42, dir: -1, len: 12, nut: 50.42 },
+    { g: 'drvbase', step: 5, a: 'y', at: [[-5.73, 30.89], [30.97, 30.89]], head: 54.42, dir: 1, len: 12, nut: 60.42 },
+    { g: 'drv',    step: 5, a: 'z', at: [[-5.73, 65.82], [30.97, 65.82]], head: 40.57, dir: -1, len: 12, nut: 36.37 },
+    { g: 'tower',  step: 6, a: 'y', at: [[-31.88, -41.06], [54.5, -41.06], [-31.88, 42.61], [54.5, 42.61]], head: 54.42, dir: 1, len: 12, nut: null },
+    { g: 'cradle', step: 7, a: 'y', at: [[-10.69, -44.83], [33.31, -44.83]], head: 54.42, dir: 1, len: 12, nut: 58.92 },
+    { g: 'uno',    step: 8, a: 'y', at: [[-12.84, -19.86], [20.18, 32.21], [35.42, -18.59], [-7.76, 32.21]], head: 89.62, dir: -1, len: 12, nut: 84.92 },
+    { g: 'top',    step: 11, a: 'y', at: [[-31.88, -41.06], [-31.88, 42.61], [54.5, 42.61]], head: 87.92, dir: -1, len: 12, nut: null },
     // rear-left tower: this screw also holds the logic switch bracket ('Lock_button', 5.6 mm thick), so its head sits on the bracket top
-    { g: 'topsw',  step: 10, a: 'y', at: [[54.5, -41.06]], head: 93.52, dir: -1, len: 12, nut: null }
+    { g: 'topsw',  step: 11, a: 'y', at: [[54.5, -41.06]], head: 93.52, dir: -1, len: 12, nut: null }
   ];
 
   var root = document.getElementById('viewer');
@@ -236,7 +237,7 @@
         if (b.nut !== null) {
           var nut = new T.Mesh(nutGeo, mNut());
           nut.quaternion.copy(q); nut.position.copy(axisPoint(b, at, b.nut));
-          addPart('NUT-' + b.g + '-' + i, [nut], { step: b.step, from: dirV.clone().multiplyScalar(30).toArray(), delay: 900 });
+          addPart('NUT-' + b.g + '-' + i, [nut], { step: b.nutStep || b.step, from: dirV.clone().multiplyScalar(30).toArray(), delay: 900 });
         }
         // dashed guide line: from where the bolt starts, through the hole, to where the nut comes from
         var start = headPt.clone().addScaledVector(dirV, -44);
@@ -245,7 +246,7 @@
         var line = new T.Line(g, new T.LineDashedMaterial({ color: 0xff8a00, dashSize: 2.2, gapSize: 1.6, depthTest: false, transparent: true, opacity: 0.95 }));
         line.computeLineDistances(); line.renderOrder = 8; line.visible = false;
         robot.add(line);
-        guideLines.push({ step: b.step, g: b.g, line: line });
+        guideLines.push({ step: b.step, step2: b.nutStep || b.step, g: b.g, line: line });
       });
     });
   }
@@ -313,7 +314,7 @@
     });
     labelSprites.concat(leaders).forEach(function (l) { l.visible = !!st.labels; });
     guideLines.forEach(function (gl) {
-      gl.line.visible = s > 0 && gl.step === s;
+      gl.line.visible = s > 0 && (gl.step === s || gl.step2 === s);
       var lifted = poseFor(st, 'BOLT-' + gl.g);
       gl.line.position.fromArray(lifted);
     });

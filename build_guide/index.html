@@ -264,6 +264,7 @@ html { scroll-behavior: smooth; }
     <div><img src="kit/tower.png" alt="" loading="lazy"><span class="q">4</span><p>Towers<small>printed posts that hold the top plate</small></p></div>
     <div><img src="kit/holders.png" alt="" loading="lazy"><span class="q">3</span><p>Printed holders<small>motor holder, driver holder, battery cradle</small></p></div>
     <div><img src="kit/spacer.png" alt="" loading="lazy"><span class="q">4</span><p>Skid spacers<small>short grey printed tubes</small></p></div>
+    <div><img src="kit/spacing-stick.png" alt="" loading="lazy"><span class="q">1</span><p>Spacing stick<small>grey printed bar with 5 holes, goes between plate and sensors</small></p></div>
     <div><img src="kit/motor.png" alt="" loading="lazy"><span class="q">2</span><p>TT gear motors<small>wires already soldered</small></p></div>
     <div><img src="kit/wheel.png" alt="" loading="lazy"><span class="q">2</span><p>Wheels</p></div>
     <div><img src="kit/sensor.png" alt="" loading="lazy"><span class="q">5</span><p>Line sensors<small>each with a 3-wire cable</small></p></div>
@@ -314,7 +315,7 @@ html { scroll-behavior: smooth; }
         </article>
 
         <article class="step-card" data-step="b1" hidden>
-          <p class="eyebrow">Step 1 of 11</p>
+          <p class="eyebrow">Step 1 of 12</p>
           <h3>Mount the motors</h3>
           <ul>
             <li>Start with the mint bottom plate, the big flat one.</li>
@@ -327,7 +328,7 @@ html { scroll-behavior: smooth; }
         </article>
 
         <article class="step-card" data-step="b2" hidden>
-          <p class="eyebrow">Step 2 of 11</p>
+          <p class="eyebrow">Step 2 of 12</p>
           <h3>Add the four skids</h3>
           <ul>
             <li>Turn the plate over. At each corner, push a screw down through the plate and a short grey spacer.</li>
@@ -339,20 +340,33 @@ html { scroll-behavior: smooth; }
         </article>
 
         <article class="step-card" data-step="b3" hidden>
-          <p class="eyebrow">Step 3 of 11</p>
-          <h3>Hang the five line sensors</h3>
+          <p class="eyebrow">Step 3 of 12</p>
+          <h3>Fit the spacing stick</h3>
           <ul>
-            <li>Hold each sensor under the front edge of the plate, <b>LEDs facing down</b>.</li>
-            <li>Push a bolt down from the top through the plate and the sensor, and add a nut underneath.</li>
-            <li>Label the cables <span class="pin">S1</span> to <span class="pin">S5</span>, matching the tags on the model.</li>
+            <li>Hold the grey <b>spacing stick</b> flat under the front edge of the bottom plate, so its 5 holes sit right under the plate's 5 sensor holes.</li>
+            <li>Push a bolt down from the top through each hole: through the plate first, then through the stick.</li>
+            <li>Keep a finger under the stick so it doesn't slide down the bolts.</li>
           </ul>
-          <div class="parts"><span>5 × M3 12 mm</span><span>5 × nut</span></div>
-          <p class="tip">The orange dashed lines show where each bolt goes in. All five sensors must sit flat against the plate.</p>
+          <div class="parts"><span>1 × spacing stick</span><span>5 × M3 12 mm</span></div>
+          <p class="tip">The stick keeps a 2 mm gap between the plate and the sensors, so all five sensors sit at the same height above the floor.</p>
           <label class="check"><input type="checkbox" id="chk-b3"> Done</label>
         </article>
 
         <article class="step-card" data-step="b4" hidden>
-          <p class="eyebrow">Step 4 of 11</p>
+          <p class="eyebrow">Step 4 of 12</p>
+          <h3>Hang the five line sensors</h3>
+          <ul>
+            <li>Slide each sensor onto its bolt under the stick, <b>LEDs facing down</b>.</li>
+            <li>Screw a nut onto each bolt and tighten, so plate, stick and sensor are pressed together.</li>
+            <li>Label the cables <span class="pin">S1</span> to <span class="pin">S5</span>, matching the tags on the model.</li>
+          </ul>
+          <div class="parts"><span>5 × nut</span></div>
+          <p class="tip">The orange dashed lines show where each nut goes. All five sensors must sit flat against the stick.</p>
+          <label class="check"><input type="checkbox" id="chk-b4"> Done</label>
+        </article>
+
+        <article class="step-card" data-step="b5" hidden>
+          <p class="eyebrow">Step 5 of 12</p>
           <h3>Mount the L298N motor driver</h3>
           <ul>
             <li>Fix the grey driver holder just behind the sensors.</li>
@@ -360,22 +374,22 @@ html { scroll-behavior: smooth; }
           </ul>
           <div class="parts"><span>holder: 2 × M3 12 mm + 2 nuts</span><span>board: 2 × M3 12 mm + 2 nuts</span></div>
           <p class="tip">The black heatsink gets warm when the motors run. Keep wires away from its fins.</p>
-          <label class="check"><input type="checkbox" id="chk-b4"> Done</label>
+          <label class="check"><input type="checkbox" id="chk-b5"> Done</label>
         </article>
 
-        <article class="step-card" data-step="b5" hidden>
-          <p class="eyebrow">Step 5 of 11</p>
+        <article class="step-card" data-step="b6" hidden>
+          <p class="eyebrow">Step 6 of 12</p>
           <h3>Stand up the four towers</h3>
           <ul>
             <li>Fix a tower in each of the four tower holes, two in front of the motors and two behind.</li>
             <li>Screw them from underneath the plate. The bolt threads straight into the printed tower, so no nut is needed.</li>
           </ul>
           <div class="parts"><span>4 × tower</span><span>4 × M3 12 mm</span></div>
-          <label class="check"><input type="checkbox" id="chk-b5"> Done</label>
+          <label class="check"><input type="checkbox" id="chk-b6"> Done</label>
         </article>
 
-        <article class="step-card" data-step="b6" hidden>
-          <p class="eyebrow">Step 6 of 11</p>
+        <article class="step-card" data-step="b7" hidden>
+          <p class="eyebrow">Step 7 of 12</p>
           <h3>Place the battery</h3>
           <ul>
             <li>Fix the battery cradle at the back of the plate: bolts from underneath, nuts inside the cradle.</li>
@@ -383,11 +397,11 @@ html { scroll-behavior: smooth; }
           </ul>
           <div class="parts"><span>2 × M3 12 mm</span><span>2 × nut</span></div>
           <p class="tip">The battery isn't in the CAD file, so the model shows it as a plain dark box. <b>Leave it unplugged</b> with the switch OFF until Chapter 4.</p>
-          <label class="check"><input type="checkbox" id="chk-b6"> Done</label>
+          <label class="check"><input type="checkbox" id="chk-b7"> Done</label>
         </article>
 
-        <article class="step-card" data-step="b7" hidden>
-          <p class="eyebrow">Step 7 of 11</p>
+        <article class="step-card" data-step="b8" hidden>
+          <p class="eyebrow">Step 8 of 12</p>
           <h3>Mount the Arduino Uno on the top plate</h3>
           <ul>
             <li>Keep the grey top plate off the robot for now. The model shows it floating above.</li>
@@ -395,11 +409,11 @@ html { scroll-behavior: smooth; }
             <li>Bolt it down from the top through its four mounting holes, with a nut under the plate.</li>
           </ul>
           <div class="parts"><span>4 × M3 12 mm</span><span>4 × nut</span></div>
-          <label class="check"><input type="checkbox" id="chk-b7"> Done</label>
+          <label class="check"><input type="checkbox" id="chk-b8"> Done</label>
         </article>
 
-        <article class="step-card" data-step="b8" hidden>
-          <p class="eyebrow">Step 8 of 11</p>
+        <article class="step-card" data-step="b9" hidden>
+          <p class="eyebrow">Step 9 of 12</p>
           <h3>Stack the Sensor Shield on the Uno</h3>
           <ul>
             <li>Line up every pin under the blue shield with the black sockets on the Uno.</li>
@@ -407,41 +421,41 @@ html { scroll-behavior: smooth; }
             <li>Look along both sides: every pin must be inside a socket.</li>
           </ul>
           <p class="tip"><b>Most common mistake:</b> the shield sits one socket to the side. Then every pin is wrong. Check before you go on.</p>
-          <label class="check"><input type="checkbox" id="chk-b8"> Done</label>
-        </article>
-
-
-        <article class="step-card" data-step="b9" hidden>
-          <p class="eyebrow">Step 9 of 11</p>
-          <h3>Fit the logic switch</h3>
-          <ul>
-            <li>Keep the grey top plate off the robot for now, as in step 7.</li>
-            <li>Bolt the <b>logic switch module</b> to the rear-left corner of the top plate (the left side, toward the back), switch facing up. The model shows it in place.</li>
-          </ul>
-          <div class="parts"><span>1 × logic switch module</span></div>
           <label class="check"><input type="checkbox" id="chk-b9"> Done</label>
         </article>
 
+
         <article class="step-card" data-step="b10" hidden>
-          <p class="eyebrow">Step 10 of 11</p>
+          <p class="eyebrow">Step 10 of 12</p>
+          <h3>Fit the logic switch</h3>
+          <ul>
+            <li>Keep the grey top plate off the robot for now, as in step 8.</li>
+            <li>Bolt the <b>logic switch module</b> to the rear-left corner of the top plate (the left side, toward the back), switch facing up. The model shows it in place.</li>
+          </ul>
+          <div class="parts"><span>1 × logic switch module</span></div>
+          <label class="check"><input type="checkbox" id="chk-b10"> Done</label>
+        </article>
+
+        <article class="step-card" data-step="b11" hidden>
+          <p class="eyebrow">Step 11 of 12</p>
           <h3>Close the robot</h3>
           <ul>
             <li>Pull the motor wires, sensor cables and battery lead out to the sides, so nothing gets trapped.</li>
             <li>Lower the top plate onto the four towers and screw down into each tower from the top.</li>
           </ul>
           <div class="parts"><span>4 × M3 12 mm</span></div>
-          <label class="check"><input type="checkbox" id="chk-b10"> Done</label>
+          <label class="check"><input type="checkbox" id="chk-b11"> Done</label>
         </article>
 
-        <article class="step-card" data-step="b11" hidden>
-          <p class="eyebrow">Step 11 of 11</p>
+        <article class="step-card" data-step="b12" hidden>
+          <p class="eyebrow">Step 12 of 12</p>
           <h3>Push on the wheels</h3>
           <ul>
             <li>Line up the flat sides of the motor shaft with the hole in the wheel.</li>
             <li>Push straight on while you hold the motor from the other side.</li>
           </ul>
           <p class="tip">Spin each wheel by hand. It should turn freely without rubbing on the plate.</p>
-          <label class="check"><input type="checkbox" id="chk-b11"> Done</label>
+          <label class="check"><input type="checkbox" id="chk-b12"> Done</label>
         </article>
       </div>
 

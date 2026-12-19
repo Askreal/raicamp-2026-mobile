@@ -96,7 +96,7 @@
   function cssVar(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
 
   // parts drawn see-through so the wires stay visible
-  var GHOST = ['Component8', 'Component9', 'Component10', 'Component11', 'Component12', 'Component13', 'Component14', 'Temp', 'M3 Dome Nut', 'LEFT_WHEEL', 'RIGHT_WHEEL', 'arduino uno'];
+  var GHOST = ['Component8', 'Component9', 'Component10', 'Component11', 'Component12', 'Component13', 'Component14', 'Spacing stick', 'Temp', 'M3 Dome Nut', 'LEFT_WHEEL', 'RIGHT_WHEEL', 'arduino uno'];
   function isGhost(n) { return GHOST.some(function (k) { return n.indexOf(k) === 0; }); }
 
   var wires = [], labelSprites = [], selected = null;
