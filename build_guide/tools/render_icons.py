@@ -12,6 +12,7 @@ ICONS = {
   "l298n":        dict(parts=["L298N"], dir=[0.6, 0.6, 1.0]),
   "uno":          dict(parts=["arduino uno"], dir=[0.5, 1.4, 0.8]),
   "shield":       dict(parts=["Sensor Shield"], dir=[0.5, 1.4, 0.8]),
+  "logic-switch": dict(parts=["Button Module", "Lock_button"], dir=[0.7, 1.2, 0.9]),
   "battery":      dict(custom="battery", dir=[0.6, 0.9, 1.0]),
   "jumpers":      dict(custom="jumpers", dir=[0.2, 1.0, 0.9]),
   "dome-nut":     dict(parts=["M3 Dome Nut_uni_5721 v1:15"], dir=[0.9, 0.6, 1.0]),

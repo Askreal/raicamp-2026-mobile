@@ -21,7 +21,7 @@
     { add: [['Component9', [0, 0, -60]], ['BATTERY', [0, 0, -90]], ['POWER SWITCH', [0, 0, -90]]], cam: 'rear' },
     { add: [['Component10', [0, 130, 0]], ['arduino uno', [0, 160, 0]]], pose: { 'Component10': LIFT, 'arduino uno': LIFT, 'BOLT-uno': LIFT, 'NUT-uno': LIFT }, cam: 'above' },
     { add: [['Sensor Shield', [0, 120, 0]]], pose: { 'Component10': LIFT, 'arduino uno': LIFT, 'Sensor Shield': LIFT, 'BOLT-uno': LIFT, 'NUT-uno': LIFT }, cam: 'above' },
-    { add: [['Button Module', [0, 60, 0]], ['Lock_button', [0, 60, 0]]], pose: { 'Component10': LIFT, 'arduino uno': LIFT, 'Sensor Shield': LIFT, 'Button Module': LIFT, 'Lock_button': LIFT, 'BOLT-uno': LIFT, 'NUT-uno': LIFT }, hl: ['Button Module', 'Lock_button'], cam: 'top' },
+    { add: [['Button Module', [0, 60, 0]], ['Lock_button', [0, 60, 0]]], pose: { 'Component10': LIFT, 'arduino uno': LIFT, 'Sensor Shield': LIFT, 'Button Module': LIFT, 'Lock_button': LIFT, 'BOLT-uno': LIFT, 'NUT-uno': LIFT }, hl: ['Button Module', 'Lock_button'], cam: 'above' },
     { hl: ['Component10', 'arduino uno', 'Sensor Shield'], cam: 'top' },
     { add: [['LEFT_WHEEL', [-60, 0, 0]], ['RIGHT_WHEEL', [60, 0, 0]]], cam: 'side' }
   ];
@@ -112,26 +112,33 @@
     floorMat.color.set(cssVar('--floor') || '#ffffff');
     accent.set(cssVar('--hl') || '#1F6FEB');
     parts.forEach(function (p) { if (p.hl) setHighlight(p, true); });
-    labelSprites.concat([frontSprite]).forEach(function (s) { if (s) s.material.map = makeLabelTexture(s.userData.text); });
+    labelSprites.concat([frontSprite, switchSprite]).forEach(function (s) { if (s) s.material.map = makeLabelTexture(s.userData.text); });
   }
 
   // ---------- Labels (sprites) ----------
+  var LABEL_FONT = '600 56px "IBM Plex Mono", monospace';
+  function labelWidth(text) {
+    // canvas width for a tag: 256 px for short tags (S1, FRONT), wider for long ones (LOGIC SWITCH)
+    var g = document.createElement('canvas').getContext('2d'); g.font = LABEL_FONT;
+    return Math.max(256, Math.ceil(g.measureText(text).width) + 72);
+  }
   function makeLabelTexture(text) {
-    var c = document.createElement('canvas'); c.width = 256; c.height = 112;
+    var W = labelWidth(text);
+    var c = document.createElement('canvas'); c.width = W; c.height = 112;
     var g = c.getContext('2d');
     g.fillStyle = cssVar('--surface') || '#fff';
     g.strokeStyle = cssVar('--hl') || '#1F6FEB'; g.lineWidth = 8;
-    var r = 26; g.beginPath();
-    g.moveTo(r, 6); g.arcTo(250, 6, 250, 106, r); g.arcTo(250, 106, 6, 106, r); g.arcTo(6, 106, 6, 6, r); g.arcTo(6, 6, 250, 6, r);
+    var r = 26, R = W - 6; g.beginPath();
+    g.moveTo(r, 6); g.arcTo(R, 6, R, 106, r); g.arcTo(R, 106, 6, 106, r); g.arcTo(6, 106, 6, 6, r); g.arcTo(6, 6, R, 6, r);
     g.closePath(); g.fill(); g.stroke();
     g.fillStyle = cssVar('--ink') || '#111';
-    g.font = '600 56px "IBM Plex Mono", monospace'; g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.fillText(text, 128, 60);
+    g.font = LABEL_FONT; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText(text, W / 2, 60);
     var tex = new T.CanvasTexture(c); tex.encoding = T.sRGBEncoding; return tex;
   }
   function makeLabel(text, pos, scale) {
     var s = new T.Sprite(new T.SpriteMaterial({ map: makeLabelTexture(text), depthTest: false, transparent: true, sizeAttenuation: false }));
-    s.userData.text = text; s.position.set(pos[0], pos[1], pos[2]); s.scale.set(scale * 2.3, scale, 1); s.renderOrder = 10;
+    s.userData.text = text; s.position.set(pos[0], pos[1], pos[2]); s.scale.set(scale * 2.3 * labelWidth(text) / 256, scale, 1); s.renderOrder = 10;
     scene.add(s); return s;
   }
   var frontSprite = makeLabel('FRONT', [0, 4, 118], 0.06);
@@ -147,6 +154,14 @@
     l.renderOrder = 9; l.visible = false; scene.add(l); leaders.push(l);
     return s;
   });
+  // Logic (start) switch tag. The CAD 'Button Module' top centre is at CAD (49.3, 99.4, -26.5) = scene (38, 58.3, -48.5).
+  // The tag sits out to the robot's left (+X) and rear (-Z); both follow the module when it is lifted with the top plate.
+  var SWITCH_TOP = [38, 58.3, -48.5], SWITCH_TAG = [66, 70, -66];
+  var switchSprite = makeLabel('LOGIC SWITCH', SWITCH_TAG, 0.045);
+  switchSprite.visible = false;
+  var switchLeader = new T.Line(new T.BufferGeometry().setFromPoints([new T.Vector3().fromArray(SWITCH_TOP), new T.Vector3(SWITCH_TAG[0], SWITCH_TAG[1] - 4, SWITCH_TAG[2])]),
+    new T.LineBasicMaterial({ color: 0x1F6FEB, depthTest: false, transparent: true }));
+  switchLeader.renderOrder = 9; switchLeader.visible = false; scene.add(switchLeader);
 
   // ---------- Parts ----------
   var parts = [];   // {name, group, mats:[], step, from, offset(Vector3), visible}
@@ -302,6 +317,12 @@
     });
     frontSprite.visible = !st.labels;
     leaders.forEach(function (l) { l.material.color.copy(accent); });
+    // logic switch tag: in the step that fits the switch and the next one (closing the robot); lifted with the module
+    var swStep = stepOf('Button Module').step, swShow = s === swStep || s === swStep + 1;
+    var swLift = new T.Vector3().fromArray(poseFor(st, 'Button Module'));
+    switchSprite.visible = switchLeader.visible = swShow;
+    switchSprite.position.fromArray(SWITCH_TAG).add(swLift); switchLeader.position.copy(swLift);
+    switchLeader.material.color.copy(accent);
     anim = { t0: performance.now(), dur: instant ? 0 : 900, tweens: tweens };
     var c = CAMS[st.cam];
     if (prev !== s && c) {
