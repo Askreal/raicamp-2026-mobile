@@ -59,7 +59,9 @@
     { g: 'tower',  step: 5, a: 'y', at: [[-31.88, -41.06], [54.5, -41.06], [-31.88, 42.61], [54.5, 42.61]], head: 54.42, dir: 1, len: 12, nut: null },
     { g: 'cradle', step: 6, a: 'y', at: [[-10.69, -44.83], [33.31, -44.83]], head: 54.42, dir: 1, len: 12, nut: 58.92 },
     { g: 'uno',    step: 7, a: 'y', at: [[-12.84, -19.86], [20.18, 32.21], [35.42, -18.59], [-7.76, 32.21]], head: 89.62, dir: -1, len: 12, nut: 84.92 },
-    { g: 'top',    step: 10, a: 'y', at: [[-31.88, -41.06], [54.5, -41.06], [-31.88, 42.61], [54.5, 42.61]], head: 87.92, dir: -1, len: 12, nut: null }
+    { g: 'top',    step: 10, a: 'y', at: [[-31.88, -41.06], [-31.88, 42.61], [54.5, 42.61]], head: 87.92, dir: -1, len: 12, nut: null },
+    // rear-left tower: this screw also holds the logic switch bracket ('Lock_button', 5.6 mm thick), so its head sits on the bracket top
+    { g: 'topsw',  step: 10, a: 'y', at: [[54.5, -41.06]], head: 93.52, dir: -1, len: 12, nut: null }
   ];
 
   var root = document.getElementById('viewer');
